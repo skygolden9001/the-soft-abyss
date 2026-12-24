@@ -164,8 +164,20 @@
     });
   }
 
+  /* The speaker's tooltip says what pressing it will do. */
+  function wireSpeaker() {
+    var speaker = document.getElementById("header-mute");
+    if (!speaker) return;
+    function sync() {
+      speaker.title = speaker.getAttribute("aria-pressed") === "true" ? "Turn sound on" : "Turn sound off";
+    }
+    new MutationObserver(sync).observe(speaker, { attributes: true, attributeFilter: ["aria-pressed"] });
+    sync();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     buildComfort();
+    wireSpeaker();
     wireMenu();
   });
 })();
