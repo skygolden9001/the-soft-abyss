@@ -3,3 +3,4 @@
 .od-skills/
 .file-versions/
 *.artifact.json
+dist/

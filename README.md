@@ -25,6 +25,15 @@ Every page loads `prototypes/sanctuary.css` and `prototypes/sanctuary.js` (comfo
 
 Open any file in a browser. Audio is always user-initiated.
 
+## Publishing
+```bash
+node tools/publish.mjs --url https://your-site.example --support https://your-payment-link
+```
+Writes a ready-to-host copy to `dist/` (needs Node 18.3 or newer, nothing to install). Each page there is self-contained, so any single file can be shared on its own, and the homepage becomes `index.html`. Both options can be left out:
+
+- `--url` adds link-preview images (from `prototypes/previews/`) and canonical addresses.
+- `--support` adds a "Fuel the Archive" link beside the homepage's share button.
+
 ## Open Design
 Project id: `the-soft-abyss`  
 Design system: `user:the-soft-abyss-design-system` (in `~/.od`)
