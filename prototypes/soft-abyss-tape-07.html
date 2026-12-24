@@ -7,6 +7,13 @@
   <meta name="theme-color" content="#0c0c0f" />
   <meta name="description" content="Tape 07 — The Quiet Frequency. A short branching found-tape for The Soft Abyss. ~6–9 min · low stimulation · optional soft audio." />
   <title>Tape 07 — The Quiet Frequency · The Soft Abyss</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Soft Abyss" />
+  <meta property="og:title" content="Tape 07 — The Quiet Frequency · The Soft Abyss" />
+  <meta property="og:description" content="Tape 07 — The Quiet Frequency. A short branching found-tape for The Soft Abyss. ~6–9 min · low stimulation · optional soft audio." />
+  <meta name="twitter:card" content="summary" />
+  <script src="sanctuary.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" />
@@ -17,7 +24,7 @@
       --bg-soft: #1a1a20;
       --fg: #e8e4df;
       --muted: #9a9590;
-      --text-tertiary: #6b6662;
+      --text-tertiary: #87827d;
       --border: #2a2833;
       --border-soft: #3d3a4a;
       --accent: #8b7aa8;
@@ -541,7 +548,7 @@
       background: var(--bg-soft);
       border-color: var(--border-soft);
     }
-    .btn--subtle[aria-pressed="true"] {
+    .btn--subtle.is-on {
       border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
       background: color-mix(in srgb, var(--accent) 12%, var(--surface));
     }
@@ -702,6 +709,17 @@
       align-items: center;
     }
 
+    .step-back {
+      align-self: flex-start;
+      margin-top: var(--space-5);
+      min-height: var(--control-h);
+      padding: 0 var(--space-2);
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .step-back:hover { color: var(--fg); }
+    .ending-count { font-size: 0.875rem; color: var(--muted); }
+
     /* Ending */
     .ending-seal {
       margin-bottom: var(--space-6);
@@ -737,43 +755,23 @@
 
     /* Soft audio bar — only after enter, never autoplay */
     .audio-bar {
-      position: fixed;
-      left: var(--space-4);
-      right: var(--space-4);
-      bottom: var(--space-4);
-      z-index: 45;
       display: none;
       align-items: center;
       gap: var(--space-3);
       min-height: var(--control-h);
-      padding: 0 var(--space-3) 0 var(--space-4);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--surface) 94%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 8px 28px color-mix(in srgb, var(--bg) 50%, transparent);
-      max-width: 420px;
-      margin-inline: auto;
+      width: calc(100% - 2 * var(--space-5));
+      max-width: 40rem;
+      margin: 0 auto var(--space-7);
+      padding: var(--space-3) 0;
+      border-top: 1px solid var(--border);
     }
     body.is-inside .audio-bar { display: flex; }
-    @media (min-width: 640px) {
-      .audio-bar {
-        left: auto;
-        right: var(--space-5);
-        bottom: var(--space-5);
-        margin-inline: 0;
-      }
-    }
     .audio-bar__status {
       flex: 1;
       min-width: 0;
       font-size: 0.75rem;
       letter-spacing: 0.02em;
       color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .audio-bar__dot {
       width: 6px;
@@ -786,17 +784,11 @@
       background: var(--accent);
     }
     .audio-bar .btn {
-      min-height: 36px;
+      min-height: var(--control-h);
       padding: 0 var(--space-3);
       font-size: 0.8125rem;
       flex-shrink: 0;
     }
-    .audio-bar .icon-btn {
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0;
-    }
-    .audio-bar .icon-btn svg { width: 16px; height: 16px; }
 
     /* Live region for screen readers */
     .sr-only {
@@ -868,6 +860,7 @@
       .cassette-reel { animation: none !important; }
     }
   </style>
+  <link rel="stylesheet" href="sanctuary.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -889,7 +882,7 @@
           <span class="header-tape-id" id="header-tape-id" aria-hidden="true">TAPE · 07</span>
         </div>
         <div class="header-actions">
-          <button type="button" class="icon-btn" id="header-mute" aria-pressed="true" aria-label="Tape sound is muted. Activate to unmute." title="Mute">
+          <button type="button" class="icon-btn" id="header-mute" aria-pressed="true" aria-label="Mute tape sound" title="Mute">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M11 5L6 9H3v6h3l5 4V5z"/>
               <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
@@ -907,6 +900,18 @@
           <h1 class="gate__title" id="gate-title">Tape 07 — The Quiet Frequency</h1>
           <p class="gate__subtitle">A short branching piece. Soft choices. Something hums just under hearing.</p>
 
+          <div class="session-chips">
+            <span class="chip chip--gold">~6–9 min</span>
+            <span class="chip">Low stimulation</span>
+            <span class="chip">Optional soft audio</span>
+          </div>
+          <noscript><p class="no-script-note">This tape branches with JavaScript, which is off in this browser. <a href="soft-abyss-letter-from-the-edge.html">A Letter from the Edge</a> can be read without it.</p></noscript>
+          <div class="gate__actions">
+            <button type="button" class="btn btn--primary" id="btn-resume" hidden></button>
+            <button type="button" class="btn btn--primary needs-js" id="btn-begin" data-od-id="begin-tape">Begin the tape</button>
+            <a class="btn btn--subtle" href="soft-abyss-experiences.html">All experiences</a>
+          </div>
+
           <div class="gate__cassette" aria-hidden="true">
             <div class="gate__cassette-inner">
               <div class="cassette-visual">
@@ -922,32 +927,20 @@
             </div>
           </div>
 
-          <div class="session-notes" role="region" aria-label="Session notes for neurodivergent visitors">
-            <p class="session-notes__title">Before you enter</p>
-            <div class="session-chips">
-              <span class="chip chip--gold">~6–9 min</span>
-              <span class="chip">Low stimulation</span>
-              <span class="chip">Optional soft audio</span>
-            </div>
-            <p>Session length is approximate. There is no timer, no score, and nothing that punishes leaving mid-way. Branches are gentle and contemplative.</p>
+          <div class="session-notes" role="region" aria-labelledby="notes-title">
+            <h2 class="session-notes__title" id="notes-title">Good to know</h2>
+            <p>You read a passage, then choose where it goes next. Every branch is gentle, and there are five endings.</p>
             <ul class="session-list">
-              <li>Motion is slow and ceremonial; reduced-motion is fully honored</li>
-              <li>Audio never autoplays — soft tape hiss only if you invite it</li>
-              <li>Mute stays within reach; exit returns you to the sanctuary</li>
-              <li>No jump scares, no horror assault language, no countdown pressure</li>
+              <li>Leave whenever you like. Your place is kept on this device</li>
+              <li>It is silent unless you invite the tape hiss</li>
+              <li>No jump scares, no timers, no score</li>
             </ul>
-          </div>
-
-          <div class="gate__actions">
-            <button type="button" class="btn btn--primary" id="btn-begin" data-od-id="begin-tape">Begin the tape</button>
-            <a class="btn btn--ghost" href="soft-abyss-homepage.html">Back to sanctuary</a>
-            <a class="btn btn--subtle" href="soft-abyss-experiences.html">All experiences</a>
           </div>
         </div>
       </section>
 
       <!-- Dynamic narrative host -->
-      <section class="panel" id="panel-story" data-panel="story" aria-live="polite" hidden>
+      <section class="panel" id="panel-story" data-panel="story" aria-labelledby="story-title" hidden>
         <article class="tape-frame" id="story-root">
           <!-- filled by script -->
         </article>
@@ -957,14 +950,8 @@
     <div class="audio-bar" id="audio-bar" role="region" aria-label="Optional tape audio">
       <span class="audio-bar__dot" aria-hidden="true"></span>
       <span class="audio-bar__status" id="audio-status">Tape rests silent until invited.</span>
-      <button type="button" class="btn btn--subtle" id="btn-hiss" aria-pressed="false">
+      <button type="button" class="btn btn--subtle" id="btn-hiss">
         Invite soft hiss
-      </button>
-      <button type="button" class="icon-btn" id="bar-mute" aria-pressed="true" aria-label="Tape sound is muted. Activate to unmute." title="Mute">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M11 5L6 9H3v6h3l5 4V5z"/>
-          <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
-        </svg>
       </button>
     </div>
 
@@ -980,19 +967,16 @@
           <a href="soft-abyss-house-that-remembers.html">House</a>
           <a href="soft-abyss-letter-from-the-edge.html">Letter</a>
           <a href="soft-abyss-mixer.html">Mixer</a>
+          <a href="soft-abyss-library.html">Library</a>
         </nav>
       </div>
     </footer>
   </div>
 
-  <div class="sr-only" id="announce" aria-live="polite"></div>
-
   <script>
 (function () {
   "use strict";
 
-  var prefersReduced =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Narrative graph ----------
      Gentle Archive 81-inspired found tape.
@@ -1267,11 +1251,10 @@
     panelStory: document.getElementById("panel-story"),
     storyRoot: document.getElementById("story-root"),
     btnBegin: document.getElementById("btn-begin"),
+    btnResume: document.getElementById("btn-resume"),
     btnHiss: document.getElementById("btn-hiss"),
     headerMute: document.getElementById("header-mute"),
-    barMute: document.getElementById("bar-mute"),
     audioStatus: document.getElementById("audio-status"),
-    announce: document.getElementById("announce"),
     exitLabel: document.getElementById("exit-label")
   };
 
@@ -1290,7 +1273,7 @@
   function rampGain(g, value, seconds) {
     if (!g || !audioCtx) return;
     var now = audioCtx.currentTime;
-    var t = prefersReduced ? 0.05 : (seconds || 0.55);
+    var t = Sanctuary.still() ? 0.05 : (seconds || 0.55);
     g.gain.cancelScheduledValues(now);
     g.gain.setValueAtTime(g.gain.value, now);
     g.gain.linearRampToValueAtTime(value, now + t);
@@ -1352,7 +1335,7 @@
     if (!masterGain) return;
     var level = 0;
     if (state.audioOn && !state.muted) {
-      level = 0.28;
+      level = 0.7 * Sanctuary.volume();
     }
     rampGain(masterGain, level, 0.6);
     document.body.classList.toggle("is-audio-live", state.audioOn);
@@ -1372,17 +1355,10 @@
       }
     }
     if (el.btnHiss) {
-      el.btnHiss.setAttribute("aria-pressed", state.audioOn ? "true" : "false");
+      el.btnHiss.classList.toggle("is-on", state.audioOn);
       el.btnHiss.textContent = state.audioOn ? "Release hiss" : "Invite soft hiss";
     }
-    var muteLabel = state.muted
-      ? "Tape sound is muted. Activate to unmute."
-      : "Tape sound is on. Activate to mute.";
-    [el.headerMute, el.barMute].forEach(function (btn) {
-      if (!btn) return;
-      btn.setAttribute("aria-pressed", state.muted ? "true" : "false");
-      btn.setAttribute("aria-label", muteLabel);
-    });
+    el.headerMute.setAttribute("aria-pressed", String(state.muted || !state.audioOn));
   }
 
   function toggleHiss() {
@@ -1396,6 +1372,7 @@
       state.muted = false;
     } else {
       state.audioOn = false;
+      state.muted = true;
     }
     applyAudioLevel();
   }
@@ -1405,12 +1382,13 @@
     if (!state.muted && state.audioOn && audioCtx && audioCtx.state === "suspended") {
       audioCtx.resume();
     }
-    /* If unmuting without audio ever invited, stay silent until invite */
     applyAudioLevel();
   }
 
   function toggleMute() {
-    setMuted(!state.muted);
+    /* Unmuting before anything was invited is an invitation */
+    if (!state.audioOn) toggleHiss();
+    else setMuted(!state.muted);
   }
 
   /* ---------- Render ---------- */
@@ -1437,19 +1415,25 @@
     if (!node) return;
 
     state.node = nodeId;
-    if (state.path[state.path.length - 1] !== nodeId) {
-      state.path.push(nodeId);
-    }
+    /* No passage repeats within one listening, so meeting a known one means going back */
+    var seenAt = state.path.indexOf(nodeId);
+    if (seenAt === -1) state.path.push(nodeId);
+    else state.path.length = seenAt + 1;
 
     var isEnding = !!node.ending;
     document.body.classList.toggle("is-ended", isEnding);
+
+    var endings = heardEndings();
+    if (isEnding && endings.indexOf(nodeId) === -1) endings.push(nodeId);
+    Sanctuary.remember("tape", { path: isEnding ? [] : state.path, endings: endings });
     document.body.classList.add("is-inside");
 
     if (el.exitLabel) {
       el.exitLabel.textContent = isEnding ? "Sanctuary" : "Leave quietly";
     }
 
-    var html = "";
+    var html = '<h1 class="sr-only" id="story-title" tabindex="-1">' +
+      escapeHtml(isEnding ? "Ending: " + node.seal : "Tape 07, " + node.stamp) + "</h1>";
     html += '<div class="tape-meta">';
     html += '<span class="tape-meta__id">TAPE-07 · Quiet Frequency</span>';
     html += '<span class="tape-meta__stamp">' + escapeHtml(node.stamp || "") + "</span>";
@@ -1494,13 +1478,17 @@
       html += "</div>";
     } else if (isEnding) {
       html += '<hr class="tape-break" />';
+      html += '<p class="ending-count">' + (endings.length === ENDINGS_TOTAL
+        ? "You have heard all " + ENDINGS_TOTAL + " endings of this tape."
+        : "You have heard " + endings.length + " of " + ENDINGS_TOTAL + " endings. None is the right one.") + "</p>";
+      var next = Sanctuary.next("tape");
       html += '<div class="ending-actions">';
       html +=
         '<button type="button" class="btn btn--primary" data-action="restart">Begin the tape again</button>';
       html +=
-        '<a class="btn btn--ghost" href="soft-abyss-homepage.html">Return to sanctuary</a>';
+        '<a class="btn btn--ghost" href="' + next.href + '">' + escapeHtml(next.label) + "</a>";
       html +=
-        '<a class="btn btn--subtle" href="soft-abyss-mixer.html">Open the mixer</a>';
+        '<a class="btn btn--subtle" href="soft-abyss-experiences.html">All experiences</a>';
       html += "</div>";
     } else {
       html += '<div class="continue-row">';
@@ -1509,27 +1497,18 @@
       html += "</div>";
     }
 
+    if (state.path.length > 1) {
+      html += '<button type="button" class="step-back" data-action="back"><span aria-hidden="true">←</span> Step back a passage</button>';
+    }
+
     el.storyRoot.innerHTML = html;
 
     /* Focus management */
     window.setTimeout(function () {
-      var focusTarget =
-        el.storyRoot.querySelector(".choice") ||
-        el.storyRoot.querySelector("[data-action]") ||
-        el.storyRoot.querySelector(".tape-prose");
-      if (focusTarget && focusTarget.focus) {
-        try {
-          focusTarget.focus({ preventScroll: true });
-        } catch (e) {
-          focusTarget.focus();
-        }
-      }
-      if (el.announce) {
-        el.announce.textContent = isEnding
-          ? "Ending: " + (node.seal || "soft close")
-          : "Tape continues.";
-      }
-    }, prefersReduced ? 0 : 80);
+      /* Start at the top of the passage, so it is read before the choices */
+      var title = document.getElementById("story-title");
+      if (title) title.focus({ preventScroll: true });
+    }, Sanctuary.still() ? 0 : 80);
 
     /* Bind choices */
     el.storyRoot.querySelectorAll(".choice").forEach(function (btn) {
@@ -1542,6 +1521,7 @@
       btn.addEventListener("click", function () {
         var action = btn.getAttribute("data-action");
         if (action === "restart") restartTape();
+        if (action === "back") goToNode(state.path[state.path.length - 2]);
       });
     });
 
@@ -1549,7 +1529,8 @@
     try {
       var hash = "#/" + nodeId;
       if (window.location.hash !== hash) {
-        history.replaceState(null, "", hash);
+        /* A real history entry, so the browser Back button retraces the tape */
+        history.pushState(null, "", hash);
       }
     } catch (e) { /* ignore */ }
   }
@@ -1563,6 +1544,7 @@
       if (el.exitLabel) el.exitLabel.textContent = "Sanctuary";
       story.classList.remove("is-active", "is-visible");
       story.hidden = true;
+      updateResume();
       gate.hidden = false;
       gate.classList.add("is-active", "is-visible");
       try {
@@ -1582,11 +1564,33 @@
     showPanel("story");
     renderNode(nodeId);
     /* Scroll story to top gently */
-    if (prefersReduced) {
+    if (Sanctuary.still()) {
       window.scrollTo(0, 0);
     } else {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+  }
+
+  var ENDINGS_TOTAL = Object.keys(NODES).filter(function (id) { return NODES[id].ending; }).length;
+
+  function heardEndings() {
+    var saved = Sanctuary.journey("tape").endings;
+    return (Array.isArray(saved) ? saved : []).filter(function (id) { return NODES[id] && NODES[id].ending; });
+  }
+
+  function pausedPath() {
+    var saved = Sanctuary.journey("tape").path;
+    return (Array.isArray(saved) ? saved : []).filter(function (id) { return NODES[id]; });
+  }
+
+  function resumeTape() {
+    state.path = pausedPath();
+    goToNode(state.path[state.path.length - 1]);
+  }
+
+  function updateResume() {
+    el.btnResume.textContent = "Continue where you paused";
+    Sanctuary.offerReturn(el.btnResume, el.btnBegin, pausedPath().length > 1);
   }
 
   function beginTape() {
@@ -1604,25 +1608,27 @@
   if (el.btnBegin) {
     el.btnBegin.addEventListener("click", beginTape);
   }
+  el.btnResume.addEventListener("click", resumeTape);
   if (el.btnHiss) {
     el.btnHiss.addEventListener("click", toggleHiss);
   }
   if (el.headerMute) {
     el.headerMute.addEventListener("click", toggleMute);
   }
-  if (el.barMute) {
-    el.barMute.addEventListener("click", toggleMute);
-  }
 
   /* Deep link / restore from hash */
   function bootFromHash() {
     var h = (window.location.hash || "").replace(/^#\/?/, "");
     if (h && NODES[h]) {
+      /* Reloading mid-tape keeps the way back; a shared link starts fresh */
+      var saved = pausedPath();
+      if (saved[saved.length - 1] === h) state.path = saved;
       goToNode(h);
       return;
     }
     showPanel("gate");
     updateAudioUI();
+    if (h === "resume" && !el.btnResume.hidden) resumeTape();
   }
 
   bootFromHash();
@@ -1631,6 +1637,10 @@
     if (h && NODES[h]) goToNode(h);
     else if (!h) showPanel("gate");
   });
+
+  Sanctuary.onVolume(applyAudioLevel);
+  /* The Back button can restore this page after pagehide faded it out */
+  window.addEventListener("pageshow", function (e) { if (e.persisted) applyAudioLevel(); });
 
   /* Cleanup audio on leave (best effort) */
   window.addEventListener("pagehide", function () {

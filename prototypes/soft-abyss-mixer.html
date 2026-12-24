@@ -7,6 +7,13 @@
   <meta name="theme-color" content="#0c0c0f" />
   <meta name="description" content="Ambient Sanctuary Mixer — layered soundscape for The Soft Abyss. Low stimulation by default. Never autoplays. Shareable state." />
   <title>Ambient Sanctuary Mixer — The Soft Abyss</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Soft Abyss" />
+  <meta property="og:title" content="Ambient Sanctuary Mixer — The Soft Abyss" />
+  <meta property="og:description" content="Ambient Sanctuary Mixer — layered soundscape for The Soft Abyss. Low stimulation by default. Never autoplays. Shareable state." />
+  <meta name="twitter:card" content="summary" />
+  <script src="sanctuary.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" />
@@ -17,7 +24,7 @@
       --bg-soft: #1a1a20;
       --fg: #e8e4df;
       --muted: #9a9590;
-      --text-tertiary: #6b6662;
+      --text-tertiary: #87827d;
       --border: #2a2833;
       --border-soft: #3d3a4a;
       --accent: #8b7aa8;
@@ -182,13 +189,8 @@
       align-items: center;
     }
     .nav-quiet {
-      display: none;
       align-items: center;
       gap: var(--space-1);
-    }
-    @media (min-width: 640px) {
-      .nav-quiet { display: flex; }
-      .nav-toggle { display: none !important; }
     }
     .nav-quiet a {
       font-size: 0.875rem;
@@ -238,38 +240,6 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
-    .nav-toggle { display: inline-flex; }
-    .nav-mobile {
-      position: fixed;
-      inset: var(--header-h) 0 auto 0;
-      z-index: 35;
-      background: color-mix(in srgb, var(--bg) 96%, transparent);
-      border-bottom: 1px solid var(--border);
-      padding: var(--space-4) var(--space-5) var(--space-5);
-      display: none;
-      flex-direction: column;
-      gap: var(--space-1);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-    .nav-mobile.is-open { display: flex; }
-    .nav-mobile a {
-      font-size: 1rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--fg);
-      min-height: var(--control-h);
-      display: flex;
-      align-items: center;
-      padding: 0 var(--space-3);
-      border-radius: var(--radius);
-    }
-    .nav-mobile a:hover { background: var(--bg-soft); }
-    .nav-mobile a[aria-current="page"] {
-      color: var(--fg);
-      background: var(--bg-soft);
-    }
-    @media (min-width: 640px) { .nav-mobile { display: none !important; } }
 
     /* Main mixer */
     main {
@@ -586,6 +556,7 @@
     .stem:last-child { border-bottom: 0; padding-bottom: 0; }
     .stem:first-of-type { padding-top: 0; }
     .stem.is-muted .stem__title,
+    .stem.is-muted .slider,
     .stem.is-muted .stem__desc {
       opacity: 0.55;
     }
@@ -728,6 +699,22 @@
       background: var(--fg);
     }
 
+    @media (min-width: 640px) { .option-card--wide { grid-column: 1 / -1; } }
+    .rest-select {
+      min-height: var(--control-h); padding: 0 var(--space-3); font: inherit; font-size: 0.875rem;
+      color: var(--fg); background: var(--bg); border: 1px solid var(--border-soft); border-radius: var(--radius);
+    }
+    .presets { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
+    .preset {
+      min-height: var(--control-h); padding: 0 var(--space-4); border: 1px solid var(--border); border-radius: var(--radius);
+      font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; color: var(--muted);
+      transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+    }
+    .preset:hover { color: var(--fg); border-color: var(--border-soft); background: var(--bg-soft); }
+    .preset[aria-pressed="true"] {
+      color: var(--fg); border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+      background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    }
     .share-actions {
       display: flex;
       flex-wrap: wrap;
@@ -809,50 +796,6 @@
       margin-top: var(--space-2);
     }
 
-    /* Float mute */
-    .float-mute {
-      position: fixed;
-      right: var(--space-4);
-      bottom: var(--space-4);
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      min-height: var(--control-h);
-      padding: 0 var(--space-4) 0 var(--space-3);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: var(--muted);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      box-shadow: 0 8px 28px color-mix(in srgb, var(--bg) 55%, transparent);
-      transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
-    }
-    .float-mute:hover {
-      color: var(--fg);
-      border-color: var(--border-soft);
-      background: var(--bg-soft);
-    }
-    .float-mute[aria-pressed="true"] {
-      color: var(--fg);
-      border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
-    }
-    .float-mute svg {
-      width: 16px;
-      height: 16px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      flex-shrink: 0;
-    }
-    .float-mute__label { display: none; }
-    @media (min-width: 480px) { .float-mute__label { display: inline; } }
 
     /* Motion */
     @media (prefers-reduced-motion: no-preference) {
@@ -889,6 +832,7 @@
       border: 0;
     }
   </style>
+  <link rel="stylesheet" href="sanctuary.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to mixer</a>
@@ -907,9 +851,10 @@
           <a href="soft-abyss-homepage.html">Homepage</a>
           <a href="soft-abyss-experiences.html">Experiences</a>
           <a href="soft-abyss-mixer.html" aria-current="page">Mixer</a>
+          <a href="soft-abyss-library.html">Library</a>
         </nav>
         <div class="header-actions">
-          <button type="button" class="icon-btn" id="header-mute" aria-pressed="true" aria-label="Sanctuary sound is muted. Activate to unmute." title="Global mute">
+          <button type="button" class="icon-btn" id="header-mute" aria-pressed="true" aria-label="Mute sanctuary sound" title="Mute sanctuary sound">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M11 5L6 9H3v6h3l5 4V5z"/>
               <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
@@ -926,36 +871,37 @@
       <a href="soft-abyss-homepage.html">Homepage</a>
       <a href="soft-abyss-experiences.html">Experiences</a>
       <a href="soft-abyss-mixer.html" aria-current="page">Mixer</a>
+      <a href="soft-abyss-library.html">Library</a>
     </nav>
 
     <main id="main">
+      <noscript><p class="no-script-note">The mixer makes its sound in your browser, so it needs JavaScript. The Library and the letter can be read without it.</p></noscript>
       <header class="hero soft-in">
-        <p class="hero__kicker">Flagship return</p>
+        <p class="hero__kicker">Ambient sound</p>
         <h1 class="hero__title">Ambient Sanctuary Mixer</h1>
-        <p class="hero__line">Layer quiet frequencies until the room feels held. Your mix lives in the address bar. Mute stays within reach.</p>
+        <p class="hero__line">Layer quiet sounds until the room feels held. Your mix is remembered for next time.</p>
         <div class="status-row" id="status-row">
           <span class="live-dot" aria-hidden="true"></span>
-          <span class="status-text" id="status-text">Stems rest until you invite them.</span>
-          <span class="status-hint" id="status-hint">Ambient placeholders · never autoplays</span>
+          <span class="status-text" id="status-text" role="status">Silent until you invite sound.</span>
+          <span class="status-hint" id="status-hint">Nothing plays on its own</span>
         </div>
       </header>
 
       <section class="transport soft-in soft-in-d1" aria-labelledby="transport-title">
         <div class="transport__inner">
-          <h2 class="sr-only" id="transport-title">Transport</h2>
+          <h2 class="sr-only" id="transport-title">Play and volume</h2>
           <div class="transport__top">
-            <button type="button" class="btn btn--primary" id="invite-btn" aria-pressed="false">
+            <button type="button" class="btn btn--primary" id="invite-btn">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
               <span id="invite-label">Invite sound</span>
             </button>
-            <button type="button" class="btn btn--ghost" id="global-mute-btn" aria-pressed="true">
+            <button type="button" class="btn btn--ghost" id="global-mute-btn">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M11 5L6 9H3v6h3l5 4V5z"/>
                 <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
               </svg>
-              <span id="global-mute-label">Muted</span>
+              <span id="global-mute-label">Unmute</span>
             </button>
-            <span class="transport__meta" id="placeholder-badge">Procedural placeholders</span>
           </div>
 
           <div class="master-row">
@@ -988,9 +934,10 @@
 
       <section class="stems-panel soft-in soft-in-d2" aria-labelledby="stems-title">
         <div class="stems-panel__head">
-          <h2 class="stems-panel__title" id="stems-title">Curated stems</h2>
-          <p class="stems-panel__note">Independent layers</p>
+          <h2 class="stems-panel__title" id="stems-title">Your mix</h2>
+          <p class="stems-panel__note">Start with one, then adjust</p>
         </div>
+        <div class="presets needs-js" role="group" aria-label="Starting mixes" id="presets"></div>
         <div id="stems" role="list"></div>
       </section>
 
@@ -1011,20 +958,36 @@
           </div>
         </section>
 
-        <section class="option-card" aria-labelledby="share-title">
+        <section class="option-card" aria-labelledby="rest-title">
+          <h2 class="option-card__title" id="rest-title">Let it rest</h2>
+          <p class="option-card__desc">For falling asleep, or for losing track of the hour. The sound thins out over half a minute, then stops.</p>
+          <div class="switch-row">
+            <label class="switch-row__label" for="rest-select">Rest after</label>
+            <select class="rest-select" id="rest-select">
+              <option value="0">Never</option>
+              <option value="15">15 minutes</option>
+              <option value="30">30 minutes</option>
+              <option value="60">1 hour</option>
+              <option value="120">2 hours</option>
+            </select>
+          </div>
+          <p class="share-feedback" id="rest-status" role="status"></p>
+        </section>
+
+        <section class="option-card option-card--wide" aria-labelledby="share-title">
           <h2 class="option-card__title" id="share-title">Share this mix</h2>
-          <p class="option-card__desc">The address already holds your volumes and mute states. Copy a link for later, or for someone who needs the same quiet.</p>
+          <p class="option-card__desc">Copy a link that opens with exactly these settings, for later or for someone who needs the same quiet.</p>
           <div class="share-actions">
             <button type="button" class="btn btn--ghost" id="copy-link-btn">Copy mix link</button>
-            <button type="button" class="btn btn--subtle" id="clear-url-btn">Clear URL state</button>
+            <button type="button" class="btn btn--subtle" id="clear-url-btn">Use a plain address</button>
           </div>
           <p class="share-feedback" id="share-feedback" aria-live="polite"></p>
         </section>
       </div>
 
       <aside class="footnote" aria-label="Sensory notes">
-        <p>Sensory: soft procedural drones and noise beds stand in for real stems. Nothing jumps. Motion is ceremonial (300–600ms) and honors reduced motion.</p>
-        <p>Preferences remember you on this device. Sound begins only when you invite it.</p>
+        <p>Sensory: soft drones and filtered noise. Nothing jumps, and every change fades in.</p>
+        <p>Your mix is kept on this device only.</p>
       </aside>
     </main>
 
@@ -1039,6 +1002,7 @@
             <a href="soft-abyss-homepage.html">Homepage</a>
             <a href="soft-abyss-experiences.html">Experiences</a>
             <a href="soft-abyss-mixer.html" aria-current="page">Mixer</a>
+            <a href="soft-abyss-library.html">Library</a>
             <a href="soft-abyss-homepage.html#support">Support</a>
           </nav>
           <p class="site-footer__meta">Keep the lights low.</p>
@@ -1047,22 +1011,11 @@
     </footer>
   </div>
 
-  <button type="button" class="float-mute" id="float-mute" aria-pressed="true" aria-label="Sanctuary sound is muted. Activate to unmute.">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M11 5L6 9H3v6h3l5 4V5z"/>
-      <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
-    </svg>
-    <span class="float-mute__label" id="float-mute-label">Muted</span>
-  </button>
-
   <script>
   (function () {
     "use strict";
 
     var STORAGE_KEY = "soft-abyss-mixer-v1";
-    var prefersReduced =
-      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var RAMP = prefersReduced ? 0.04 : 0.45;
 
     var STEM_DEFS = [
       {
@@ -1097,6 +1050,14 @@
       }
     ];
 
+    var PRESETS = [
+      { name: "Calm default", vols: { lofi: 42, synthwave: 18, drones: 28, environmental: 35, cosmic: 12 } },
+      { name: "Rain room", vols: { lofi: 8, synthwave: 0, drones: 18, environmental: 72, cosmic: 0 } },
+      { name: "Late archive", vols: { lofi: 62, synthwave: 10, drones: 20, environmental: 20, cosmic: 0 } },
+      { name: "Distant synths", vols: { lofi: 20, synthwave: 52, drones: 26, environmental: 8, cosmic: 14 } },
+      { name: "Edge of the map", vols: { lofi: 0, synthwave: 8, drones: 54, environmental: 14, cosmic: 40 } }
+    ];
+
     var state = {
       playing: false,
       globalMute: true,
@@ -1128,15 +1089,14 @@
       masterVal: document.getElementById("master-val"),
       resetBtn: document.getElementById("reset-btn"),
       stems: document.getElementById("stems"),
+      presets: document.getElementById("presets"),
+      restSelect: document.getElementById("rest-select"),
+      restStatus: document.getElementById("rest-status"),
       richerToggle: document.getElementById("richer-toggle"),
       copyLinkBtn: document.getElementById("copy-link-btn"),
       clearUrlBtn: document.getElementById("clear-url-btn"),
       shareFeedback: document.getElementById("share-feedback"),
-      headerMute: document.getElementById("header-mute"),
-      floatMute: document.getElementById("float-mute"),
-      floatMuteLabel: document.getElementById("float-mute-label"),
-      navToggle: document.getElementById("nav-toggle"),
-      navMobile: document.getElementById("nav-mobile")
+      headerMute: document.getElementById("header-mute")
     };
 
     /* ---------- State load / save ---------- */
@@ -1187,10 +1147,12 @@
       clean.split("&").forEach(function (pair) {
         var i = pair.indexOf("=");
         if (i === -1) return;
-        var k = decodeURIComponent(pair.slice(0, i));
-        var v = decodeURIComponent(pair.slice(i + 1));
-        params[k] = v;
+        try {
+          params[decodeURIComponent(pair.slice(0, i))] = decodeURIComponent(pair.slice(i + 1));
+        } catch (e) { /* malformed pair; skip it */ }
       });
+      /* "#main" or "?utm_source=…" is not a mix; leave saved preferences in charge */
+      if (!["m", "g", "r", "s"].some(function (k) { return params[k] !== undefined; })) return false;
       if (params.m !== undefined) state.master = clamp(parseIntSafe(params.m, state.master), 0, 100);
       if (params.g !== undefined) state.globalMute = params.g === "1" || params.g === "true";
       if (params.r !== undefined) state.richer = params.r === "1" || params.r === "true";
@@ -1264,11 +1226,12 @@
     }
 
     function clearUrlState() {
+      clearTimeout(urlWriteTimer);
       try {
         history.replaceState(null, "", window.location.pathname);
       } catch (e) {}
       if (el.shareFeedback) {
-        el.shareFeedback.textContent = "URL state cleared. Local preferences remain.";
+        el.shareFeedback.textContent = "The address is plain again. Your mix is still remembered here.";
         el.shareFeedback.classList.add("is-ok");
       }
     }
@@ -1298,7 +1261,7 @@
     function rampGain(g, value, t) {
       if (!g || !audioCtx) return;
       var now = audioCtx.currentTime;
-      var time = t != null ? t : RAMP;
+      var time = t != null ? t : Sanctuary.still() ? 0.04 : 0.45;
       g.gain.cancelScheduledValues(now);
       g.gain.setValueAtTime(g.gain.value, now);
       g.gain.linearRampToValueAtTime(value, now + time);
@@ -1448,6 +1411,8 @@
 
     function applyMasterGain() {
       if (!masterGain) return;
+      /* Touching the volume or mute mid-fade means someone is still here */
+      if (resting) armRest();
       var level = 0;
       if (state.playing && !state.globalMute) {
         level = (state.master / 100) * 0.35;
@@ -1470,32 +1435,15 @@
       input.setAttribute("aria-valuetext", value + " percent");
     }
 
-    function updateMuteIcons() {
-      var muted = state.globalMute || !state.playing;
-      document.querySelectorAll(".mute-slash").forEach(function (path) {
-        path.style.opacity = muted || state.globalMute ? "1" : "0";
-      });
-    }
-
     function updateMuteUI() {
-      var pressed = state.globalMute;
-      var label = pressed
-        ? "Sanctuary sound is muted. Activate to unmute."
-        : "Sanctuary sound is on. Activate to mute.";
-      [el.headerMute, el.floatMute, el.globalMuteBtn].forEach(function (btn) {
-        if (!btn) return;
-        btn.setAttribute("aria-pressed", pressed ? "true" : "false");
-        btn.setAttribute("aria-label", label);
+      var silent = state.globalMute || !state.playing;
+      el.headerMute.setAttribute("aria-pressed", String(silent));
+      /* Before anything plays, "Invite sound" is the only button needed */
+      el.globalMuteBtn.hidden = !state.playing;
+      el.globalMuteLabel.textContent = silent ? "Unmute" : "Mute";
+      document.querySelectorAll(".mute-slash").forEach(function (path) {
+        path.style.opacity = silent ? "1" : "0";
       });
-      if (el.globalMuteLabel) {
-        el.globalMuteLabel.textContent = pressed ? "Muted" : "Sound open";
-      }
-      if (el.floatMuteLabel) {
-        if (pressed) el.floatMuteLabel.textContent = "Muted";
-        else if (state.playing) el.floatMuteLabel.textContent = "Sound on";
-        else el.floatMuteLabel.textContent = "Muted";
-      }
-      updateMuteIcons();
     }
 
     function updateStatus() {
@@ -1504,7 +1452,7 @@
       document.body.classList.toggle("is-live", live);
       if (!el.statusText) return;
       if (!state.playing) {
-        el.statusText.textContent = "Stems rest until you invite them.";
+        el.statusText.textContent = "Silent until you invite sound.";
       } else if (state.globalMute) {
         el.statusText.textContent = "The mix is ready, but the room is muted.";
       } else {
@@ -1514,7 +1462,6 @@
 
     function updateInviteUI() {
       if (!el.inviteBtn) return;
-      el.inviteBtn.setAttribute("aria-pressed", state.playing ? "true" : "false");
       if (el.inviteLabel) {
         el.inviteLabel.textContent = state.playing ? "Release sound" : "Invite sound";
       }
@@ -1551,7 +1498,6 @@
       var muteBtn = row.querySelector(".stem-mute");
       if (slider) {
         setSliderFill(slider, t.vol);
-        slider.disabled = t.mute;
       }
       if (val) val.textContent = String(t.vol);
       if (muteBtn) {
@@ -1572,20 +1518,58 @@
       STEM_DEFS.forEach(function (s) {
         updateStemUI(s.id);
       });
+      updatePresets();
     }
 
     /* ---------- Stem list render ---------- */
+    function renderPresets() {
+      PRESETS.forEach(function (preset) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "preset";
+        btn.textContent = preset.name;
+        btn.addEventListener("click", function () {
+          /* Only the layers change; volume, mute and playback stay as they were */
+          STEM_DEFS.forEach(function (s) {
+            state.stems[s.id] = { vol: preset.vols[s.id], mute: false };
+            updateStemUI(s.id);
+          });
+          applyAllStemGains();
+          mixChanged();
+          if (!state.playing) el.statusText.textContent = preset.name + " is ready. Invite sound to hear it.";
+        });
+        preset.btn = btn;
+        el.presets.appendChild(btn);
+      });
+    }
+
+    function updatePresets() {
+      PRESETS.forEach(function (preset) {
+        var match = STEM_DEFS.every(function (s) {
+          var t = state.stems[s.id];
+          return !t.mute && t.vol === preset.vols[s.id];
+        });
+        preset.btn.setAttribute("aria-pressed", String(match));
+      });
+    }
+
+    function mixChanged() {
+      updatePresets();
+      schedulePersist();
+      scheduleUrlWrite();
+    }
+
     function renderStems() {
       if (!el.stems) return;
       var frag = document.createDocumentFragment();
       STEM_DEFS.forEach(function (s) {
         var t = state.stems[s.id];
-        var article = document.createElement("article");
-        article.className = "stem" + (t.mute ? " is-muted" : "");
-        article.setAttribute("data-stem", s.id);
-        article.setAttribute("role", "listitem");
+        var stem = document.createElement("div");
+        stem.className = "stem" + (t.mute ? " is-muted" : "");
+        stem.setAttribute("data-stem", s.id);
+        stem.setAttribute("role", "listitem");
 
-        article.innerHTML =
+        stem.innerHTML =
           '<div class="stem__header">' +
             '<div class="stem__identity">' +
               '<h3 class="stem__title">' + s.name + "</h3>" +
@@ -1598,7 +1582,6 @@
               'aria-label="' + s.name + ' volume" ' +
               'aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + t.vol + '" ' +
               'aria-valuetext="' + t.vol + ' percent" ' +
-              (t.mute ? "disabled " : "") +
             "/>" +
             '<span class="stem__val" aria-hidden="true">' + t.vol + "</span>" +
             '<button type="button" class="stem-mute" aria-pressed="' + (t.mute ? "true" : "false") + '" ' +
@@ -1610,7 +1593,7 @@
             "</button>" +
           "</div>";
 
-        frag.appendChild(article);
+        frag.appendChild(stem);
       });
       el.stems.innerHTML = "";
       el.stems.appendChild(frag);
@@ -1629,8 +1612,7 @@
             var val = row.querySelector(".stem__val");
             if (val) val.textContent = String(v);
             applyStemGain(s.id);
-            schedulePersist();
-            scheduleUrlWrite();
+            mixChanged();
           });
         }
         if (muteBtn) {
@@ -1638,11 +1620,43 @@
             state.stems[s.id].mute = !state.stems[s.id].mute;
             updateStemUI(s.id);
             applyStemGain(s.id);
-            schedulePersist();
-            scheduleUrlWrite();
+            mixChanged();
           });
         }
       });
+    }
+
+    /* ---------- Rest timer ---------- */
+    var REST_FADE = 30;
+    var restTimer = null;
+    var resting = false;
+
+    function armRest() {
+      clearTimeout(restTimer);
+      resting = false;
+      var minutes = Number(el.restSelect.value);
+      if (!minutes) {
+        el.restStatus.textContent = "";
+        return;
+      }
+      if (!state.playing) {
+        el.restStatus.textContent = "Begins when you invite sound.";
+        return;
+      }
+      var at = new Date(Date.now() + minutes * 60000);
+      el.restStatus.textContent = "Sound will rest around " +
+        at.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ".";
+      restTimer = setTimeout(beginRest, minutes * 60000);
+    }
+
+    function beginRest() {
+      resting = true;
+      rampGain(masterGain, 0, REST_FADE);
+      restTimer = setTimeout(function () {
+        resting = false;
+        releaseSound();
+        el.restStatus.textContent = "The sound has rested. Invite it again whenever you like.";
+      }, REST_FADE * 1000);
     }
 
     /* ---------- Actions ---------- */
@@ -1657,6 +1671,7 @@
         audioCtx.resume();
       }
       state.playing = true;
+      armRest();
       if (state.globalMute) {
         /* inviting sound opens the mute as well — user intent is clear */
         state.globalMute = false;
@@ -1669,6 +1684,7 @@
 
     function releaseSound() {
       state.playing = false;
+      armRest();
       applyAllAudio();
       updateAllUI();
       schedulePersist();
@@ -1691,26 +1707,18 @@
     }
 
     function toggleGlobalMute() {
-      if (state.globalMute) {
-        /* Unmute: if not playing, invite */
-        if (!state.playing) {
-          inviteSound();
-          return;
-        }
-        setGlobalMute(false);
-      } else {
-        setGlobalMute(true);
-      }
+      /* Unmuting a mix that was never started means "let me hear it" */
+      if (!state.playing) inviteSound();
+      else setGlobalMute(!state.globalMute);
     }
 
     function resetToCalm() {
       state.master = 60;
-      state.globalMute = true;
       state.richer = false;
       STEM_DEFS.forEach(function (s) {
         state.stems[s.id] = { vol: s.defaultVol, mute: false };
       });
-      /* Keep playing state as-is so levels apply calmly if sound is already invited */
+      /* Keep playing and mute as they are so levels apply calmly if sound is already invited */
       applyAllAudio();
       updateAllUI();
       STEM_DEFS.forEach(function (s) {
@@ -1739,7 +1747,7 @@
         if (!el.shareFeedback) return;
         el.shareFeedback.textContent = ok
           ? "Mix link copied. Share it gently."
-          : "Could not copy — the address bar holds your mix.";
+          : "Copying is not available here. The page address holds your mix.";
         el.shareFeedback.classList.toggle("is-ok", ok);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1773,7 +1781,10 @@
       if (el.inviteBtn) el.inviteBtn.addEventListener("click", toggleInvite);
       if (el.globalMuteBtn) el.globalMuteBtn.addEventListener("click", toggleGlobalMute);
       if (el.headerMute) el.headerMute.addEventListener("click", toggleGlobalMute);
-      if (el.floatMute) el.floatMute.addEventListener("click", toggleGlobalMute);
+      el.restSelect.addEventListener("change", function () {
+        armRest();
+        applyMasterGain();
+      });
       if (el.resetBtn) el.resetBtn.addEventListener("click", resetToCalm);
       if (el.richerToggle) el.richerToggle.addEventListener("click", toggleRicher);
       if (el.copyLinkBtn) el.copyLinkBtn.addEventListener("click", copyMixLink);
@@ -1789,24 +1800,9 @@
         });
       }
 
-      if (el.navToggle && el.navMobile) {
-        el.navToggle.addEventListener("click", function () {
-          var open = el.navMobile.classList.toggle("is-open");
-          el.navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-          el.navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-        });
-        el.navMobile.querySelectorAll("a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            el.navMobile.classList.remove("is-open");
-            el.navToggle.setAttribute("aria-expanded", "false");
-            el.navToggle.setAttribute("aria-label", "Open menu");
-          });
-        });
-      }
-
       window.addEventListener("hashchange", function () {
         if (window.location.hash && window.location.hash.length > 1) {
-          decodeState(window.location.hash);
+          if (!decodeState(window.location.hash)) return;
           applyAllAudio();
           updateAllUI();
           STEM_DEFS.forEach(function (s) {
@@ -1820,6 +1816,7 @@
 
     /* ---------- Boot ---------- */
     loadPreferences();
+    renderPresets();
     renderStems();
     updateAllUI();
     wire();

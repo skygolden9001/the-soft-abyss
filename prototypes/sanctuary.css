@@ -1,0 +1,130 @@
+/* The Soft Abyss — styles shared by every room. Load after the page's own <style>. */
+
+[hidden] { display: none !important; }
+
+/* Programmatic focus targets (headings, main) are not controls; no ring. */
+[tabindex="-1"]:focus-visible { box-shadow: none; }
+
+/* Fully off-screen until focused, at any text size. */
+.skip-link { transform: translateY(calc(-100% - 2 * var(--space-4))); }
+
+/* ---------- Comfort settings ---------- */
+html.sa-large { font-size: 118.75%; }
+
+html.sa-dim {
+  --accent: #857c98;
+  --gold: #a99b80;
+  --fg: #d6d2cc;
+}
+html.sa-dim .atmosphere__haze { opacity: 0.35; }
+html.sa-dim .atmosphere__grain { display: none; }
+
+html.sa-still *, html.sa-still *::before, html.sa-still *::after {
+  animation-delay: 0s !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+.header-actions { position: relative; display: flex; align-items: center; gap: var(--space-2); }
+.icon-btn {
+  width: var(--control-h); height: var(--control-h); flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;
+  border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+}
+.icon-btn:hover { color: var(--fg); border-color: var(--border-soft); background: var(--bg-soft); }
+.icon-btn svg {
+  width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* The panel hangs from .header-actions, so it stays on screen beside the menu button. */
+.wordmark { min-height: var(--control-h); display: inline-flex; align-items: center; }
+.comfort__panel {
+  position: absolute; top: calc(100% + var(--space-2)); right: 0; z-index: 60;
+  width: min(300px, calc(100vw - 2 * var(--space-5)));
+  max-height: calc(100dvh - var(--header-h) - var(--space-4)); overflow-y: auto;
+  padding: var(--space-5); border: 1px solid var(--border-soft); border-radius: var(--radius);
+  background: var(--surface); box-shadow: 0 12px 36px color-mix(in srgb, var(--bg) 70%, transparent);
+}
+.comfort__title { font-family: var(--font-display); font-weight: 600; margin-bottom: var(--space-2); }
+.comfort__row {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  width: 100%; min-height: var(--control-h); padding: var(--space-2) 0; text-align: left; cursor: pointer;
+  font: inherit; color: var(--fg); background: none; border: 0;
+}
+.comfort__row:disabled { cursor: default; }
+.comfort__label { display: block; font-size: 0.875rem; font-weight: 500; line-height: 1.4; }
+.comfort__note { display: block; font-size: 0.75rem; line-height: 1.4; color: var(--muted); }
+.comfort__track {
+  position: relative; flex-shrink: 0; width: 40px; height: 24px; border-radius: 999px;
+  border: 1px solid var(--border-soft); background: var(--bg);
+  transition: background var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+}
+.comfort__track::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--muted); transition: transform var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+}
+[aria-checked="true"] > .comfort__track {
+  background: color-mix(in srgb, var(--accent) 35%, var(--bg)); border-color: var(--accent);
+}
+[aria-checked="true"] > .comfort__track::after { transform: translateX(16px); background: var(--fg); }
+.comfort__volume { display: block; padding-top: var(--space-2); }
+.comfort__volume input { width: 100%; height: var(--control-h); margin: 0; accent-color: var(--accent); cursor: pointer; }
+.comfort__foot { margin-top: var(--space-2); font-size: 0.75rem; color: var(--text-tertiary); }
+
+/* ---------- Experience entrances: the way in comes before the detail ---------- */
+.gate { justify-content: flex-start; }
+.gate__title { max-width: 18ch; text-wrap: balance; }
+.gate__subtitle { margin-bottom: var(--space-5); }
+.gate > .session-chips { margin-bottom: var(--space-5); }
+.gate__actions { margin-bottom: var(--space-7); }
+
+/* ---------- Experience cards: the whole card is one link ---------- */
+.exp-card { position: relative; }
+.exp-card__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+@media (max-width: 719px) { .exp-card__visual { aspect-ratio: 16 / 5; } }
+
+/* ---------- Traces of earlier visits ---------- */
+.trace { font-size: 0.8125rem; line-height: 1.5; color: var(--gold); }
+.forget { margin-top: var(--space-6); font-size: 0.8125rem; color: var(--text-tertiary); }
+.forget button {
+  font: inherit; color: var(--muted); background: none; border: 0; padding: var(--space-2); cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.forget button:hover { color: var(--fg); }
+
+.exit-link { white-space: nowrap; }
+@media (max-width: 479px) { .header-left > [id^="header-"] { display: none; } }
+
+/* ---------- Header navigation ---------- */
+.nav-toggle { display: inline-flex; }
+.nav-mobile {
+  position: fixed; inset: var(--header-h) 0 auto 0; z-index: 35;
+  display: none; flex-direction: column; gap: var(--space-1);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  background: color-mix(in srgb, var(--bg) 96%, transparent); border-bottom: 1px solid var(--border);
+}
+.nav-mobile.is-open { display: flex; }
+.nav-mobile a {
+  display: flex; align-items: center; min-height: var(--control-h); padding: 0 var(--space-3);
+  border-radius: var(--radius); font-weight: 500; letter-spacing: 0.02em; color: var(--fg);
+}
+.nav-mobile a:hover, .nav-mobile a[aria-current="page"] { background: var(--bg-soft); }
+.nav-quiet { display: none; }
+@media (min-width: 860px) {
+  .nav-quiet { display: flex; }
+  .nav-toggle, .nav-mobile, .nav-mobile.is-open { display: none; }
+}
+
+/* ---------- Without JavaScript ---------- */
+.no-script-note {
+  margin: 0 auto var(--space-6); max-width: 36rem; padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border-soft); border-radius: var(--radius); background: var(--surface); color: var(--muted);
+}
+html:not(.js) .reveal { opacity: 1; transform: none; }
+@media (max-width: 859px) { html:not(.js) .nav-mobile { display: flex; position: static; } }
+html:not(.js) .needs-js { display: none !important; }

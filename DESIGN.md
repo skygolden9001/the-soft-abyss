@@ -28,7 +28,7 @@ This DESIGN.md is the single source of truth for visual language, interaction pr
 
 --text-primary:   #e8e4df;   /* warm cream / off-white — main readable text */
 --text-secondary: #9a9590;   /* muted warm gray — secondary, captions, meta */
---text-tertiary:  #6b6662;   /* low-emphasis labels, placeholders */
+--text-tertiary:  #87827d;   /* low-emphasis labels, placeholders — holds 4.5:1 on every surface */
 
 --accent-violet:  #8b7aa8;   /* soft muted violet — primary accent, links, focus */
 --accent-gold:    #c9a66b;   /* soft warm gold / amber — literary highlights, special moments */
@@ -47,7 +47,7 @@ This DESIGN.md is the single source of truth for visual language, interaction pr
 - Text contrast must remain excellent (cream on near-black).
 - Gold is reserved for literary moments, special labels, and gentle emphasis — never for primary buttons.
 - Violet is the interactive accent (links, focus rings, active states).
-- Provide a lower-stimulation option that reduces accent intensity and motion.
+- The Comfort panel (`prototypes/sanctuary.js`) provides lower stimulation, stillness, larger text, and volume on every page.
 
 ---
 
@@ -102,6 +102,7 @@ Small / Meta:       0.8125–0.875rem
 - Audio is always user-initiated. Never autoplay.
 - Clear, persistent mute control.
 - Volume preference remembered in localStorage.
+- Rooms sit at a similar, soft loudness, so moving between them never brings a jump in volume.
 - Mixing is intentional and professional even with a small stem set.
 - The Ambient Sanctuary Mixer is a first-class citizen of the design system — its UI must feel as calm and crafted as the rest of the site.
 

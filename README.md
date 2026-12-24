@@ -19,8 +19,20 @@ High-fidelity interactive HTML, dark theme only:
 | [`prototypes/soft-abyss-tape-07.html`](./prototypes/soft-abyss-tape-07.html) | Experience: Tape 07 — The Quiet Frequency |
 | [`prototypes/soft-abyss-house-that-remembers.html`](./prototypes/soft-abyss-house-that-remembers.html) | Experience: The House That Remembers |
 | [`prototypes/soft-abyss-letter-from-the-edge.html`](./prototypes/soft-abyss-letter-from-the-edge.html) | Experience: A Letter from the Edge |
+| [`prototypes/soft-abyss-library.html`](./prototypes/soft-abyss-library.html) | Library: public-domain Poe and soft-horror recommendations |
+
+Every page loads `prototypes/sanctuary.css` and `prototypes/sanctuary.js` (comfort settings, small-screen menu, remembered progress), so keep the folder together.
 
 Open any file in a browser. Audio is always user-initiated.
+
+## Publishing
+```bash
+node tools/publish.mjs --url https://your-site.example --support https://your-payment-link
+```
+Writes a ready-to-host copy to `dist/` (needs Node 18.3 or newer, nothing to install). Each page there is self-contained, so any single file can be shared on its own, and the homepage becomes `index.html`. Both options can be left out:
+
+- `--url` adds link-preview images (from `prototypes/previews/`) and canonical addresses.
+- `--support` adds a "Fuel the Archive" link beside the homepage's share button.
 
 ## Open Design
 Project id: `the-soft-abyss`  

@@ -7,6 +7,13 @@
   <meta name="theme-color" content="#0c0c0f" />
   <meta name="description" content="Experiences gallery — The Soft Abyss. Finished atmospheric pieces with session lengths and sensory notes." />
   <title>Experiences · The Soft Abyss</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Soft Abyss" />
+  <meta property="og:title" content="Experiences · The Soft Abyss" />
+  <meta property="og:description" content="Experiences gallery — The Soft Abyss. Finished atmospheric pieces with session lengths and sensory notes." />
+  <meta name="twitter:card" content="summary" />
+  <script src="sanctuary.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" />
@@ -17,7 +24,7 @@
       --bg-soft: #1a1a20;
       --fg: #e8e4df;
       --muted: #9a9590;
-      --text-tertiary: #6b6662;
+      --text-tertiary: #87827d;
       --border: #2a2833;
       --border-soft: #3d3a4a;
       --accent: #8b7aa8;
@@ -26,7 +33,7 @@
       --font-body: Inter, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
       --font-mono: "IBM Plex Mono", SFMono-Regular, Menlo, Consolas, monospace;
       --radius: 8px;
-      --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
       --space-6: 24px; --space-7: 32px; --space-8: 40px; --space-9: 48px; --space-10: 64px;
       --control-h: 44px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -79,7 +86,7 @@
       font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em;
     }
     .wordmark:hover { color: color-mix(in srgb, var(--fg) 90%, var(--accent)); }
-    .nav-quiet { display: flex; align-items: center; gap: var(--space-1); flex-wrap: wrap; }
+    .nav-quiet { align-items: center; gap: var(--space-1); }
     .nav-quiet a {
       font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em; color: var(--muted);
       min-height: var(--control-h); display: inline-flex; align-items: center;
@@ -168,7 +175,7 @@
       font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em; color: var(--fg);
       display: inline-flex; align-items: center; gap: 0.35rem; min-height: var(--control-h);
     }
-    .exp-card__link:hover { color: color-mix(in srgb, var(--fg) 85%, var(--accent)); }
+    .exp-card:hover .exp-card__link { color: color-mix(in srgb, var(--fg) 85%, var(--accent)); }
     .exp-card__link span[aria-hidden] { color: var(--muted); }
 
     .back-row {
@@ -216,6 +223,7 @@
     }
     .skip-link:focus { transform: none; }
   </style>
+  <link rel="stylesheet" href="sanctuary.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -231,9 +239,21 @@
           <a href="soft-abyss-homepage.html">Homepage</a>
           <a href="soft-abyss-experiences.html" aria-current="page">Experiences</a>
           <a href="soft-abyss-mixer.html">Mixer</a>
+          <a href="soft-abyss-library.html">Library</a>
         </nav>
+        <div class="header-actions">
+          <button type="button" class="icon-btn nav-toggle needs-js" id="nav-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
       </div>
     </header>
+    <nav class="nav-mobile" id="nav-mobile" aria-label="Mobile">
+      <a href="soft-abyss-homepage.html">Homepage</a>
+      <a href="soft-abyss-experiences.html" aria-current="page">Experiences</a>
+      <a href="soft-abyss-mixer.html">Mixer</a>
+      <a href="soft-abyss-library.html">Library</a>
+    </nav>
 
     <main id="main">
       <p class="eyebrow">Archive</p>
@@ -258,7 +278,8 @@
             <h2 class="exp-card__title"><a href="soft-abyss-tape-07.html">Tape 07 — The Quiet Frequency</a></h2>
             <p class="exp-card__desc">A short branching found-tape. Soft choices. Something hums just under hearing.</p>
             <p class="exp-card__sensory">Sensory: soft audio layers, low contrast visuals, gentle branches. Reduced-motion friendly.</p>
-            <a class="exp-card__link" href="soft-abyss-tape-07.html">Begin the tape <span aria-hidden="true">→</span></a>
+            <p class="trace" data-journey="tape" hidden></p>
+            <span class="exp-card__link"><span class="exp-card__cta">Begin the tape</span> <span aria-hidden="true">→</span></span>
           </div>
         </article>
 
@@ -276,7 +297,8 @@
             <h2 class="exp-card__title"><a href="soft-abyss-house-that-remembers.html">The House That Remembers</a></h2>
             <p class="exp-card__desc">One navigable interior. Warm practical light in a house that keeps its own counsel.</p>
             <p class="exp-card__sensory">Sensory: clickable details, optional ambient layers, self-paced exploration.</p>
-            <a class="exp-card__link" href="soft-abyss-house-that-remembers.html">Step inside <span aria-hidden="true">→</span></a>
+            <p class="trace" data-journey="house" hidden></p>
+            <span class="exp-card__link"><span class="exp-card__cta">Step inside</span> <span aria-hidden="true">→</span></span>
           </div>
         </article>
 
@@ -288,16 +310,19 @@
           </div>
           <div class="exp-card__body">
             <div class="exp-card__meta">
-              <span class="chip chip--gold">Contemplative</span>
-              <span class="chip">Literary</span>
+              <span class="chip chip--gold">~8–12 min</span>
+              <span class="chip">Reader-paced</span>
             </div>
             <h2 class="exp-card__title"><a href="soft-abyss-letter-from-the-edge.html">A Letter from the Edge</a></h2>
             <p class="exp-card__desc">Layered text that reveals at your pace. A letter written from farther than maps go.</p>
-            <p class="exp-card__sensory">Sensory: reading-forward, low motion, quiet typography. Replayable without force.</p>
-            <a class="exp-card__link" href="soft-abyss-letter-from-the-edge.html">Open the letter <span aria-hidden="true">→</span></a>
+            <p class="exp-card__sensory">Sensory: reading-forward, low motion, quiet typography. Replayable, never rushed.</p>
+            <p class="trace" data-journey="letter" hidden></p>
+            <span class="exp-card__link"><span class="exp-card__cta">Open the letter</span> <span aria-hidden="true">→</span></span>
           </div>
         </article>
       </div>
+
+      <p class="forget" id="forget-journey" hidden>Your place in each room is kept only on this device. <button type="button">Forget my place</button></p>
 
       <div class="back-row">
         <a class="btn btn--ghost" href="soft-abyss-homepage.html">← Back to homepage</a>
@@ -315,6 +340,7 @@
           <a href="soft-abyss-homepage.html">Homepage</a>
           <a href="soft-abyss-experiences.html" aria-current="page">Experiences</a>
           <a href="soft-abyss-mixer.html">Mixer</a>
+          <a href="soft-abyss-library.html">Library</a>
         </nav>
       </div>
     </footer>

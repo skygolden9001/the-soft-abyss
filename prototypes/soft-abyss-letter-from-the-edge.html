@@ -7,6 +7,13 @@
   <meta name="theme-color" content="#0c0c0f" />
   <meta name="description" content="A Letter from the Edge — a layered interactive literary piece for The Soft Abyss. Contemplative · reader-paced · low stimulation." />
   <title>A Letter from the Edge · The Soft Abyss</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Soft Abyss" />
+  <meta property="og:title" content="A Letter from the Edge · The Soft Abyss" />
+  <meta property="og:description" content="A Letter from the Edge — a layered interactive literary piece for The Soft Abyss. Contemplative · reader-paced · low stimulation." />
+  <meta name="twitter:card" content="summary" />
+  <script src="sanctuary.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" />
@@ -17,7 +24,7 @@
       --bg-soft: #1a1a20;
       --fg: #e8e4df;
       --muted: #9a9590;
-      --text-tertiary: #6b6662;
+      --text-tertiary: #87827d;
       --border: #2a2833;
       --border-soft: #3d3a4a;
       --accent: #8b7aa8;
@@ -516,7 +523,7 @@
       background: var(--bg-soft);
       border-color: var(--border-soft);
     }
-    .btn--subtle[aria-pressed="true"] {
+    .btn--subtle.is-on {
       border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
       background: color-mix(in srgb, var(--accent) 12%, var(--surface));
     }
@@ -679,6 +686,7 @@
       color: color-mix(in srgb, var(--fg) 92%, var(--gold));
     }
 
+    .letter-layer, .letter-signature { scroll-margin-block: 96px 220px; }
     .letter-layer {
       display: none;
     }
@@ -728,6 +736,14 @@
       line-height: 1.55;
       max-width: 36ch;
     }
+
+    .letter-actions { margin-top: var(--space-5); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    body.is-complete .letter-actions { display: none; }
+    @media (hover: none) { .letter-hint .letter-hint__keys { display: none; } }
+
+    /* Without JavaScript the whole letter is simply open */
+    html:not(.js) #panel-letter, html:not(.js) .letter-layer { display: block !important; opacity: 1; }
+    html:not(.js) #letter-signature { display: block !important; }
 
     .letter-hint {
       margin-top: var(--space-5);
@@ -783,43 +799,23 @@
 
     /* Soft audio bar */
     .audio-bar {
-      position: fixed;
-      left: var(--space-4);
-      right: var(--space-4);
-      bottom: var(--space-4);
-      z-index: 45;
       display: none;
       align-items: center;
       gap: var(--space-3);
       min-height: var(--control-h);
-      padding: 0 var(--space-3) 0 var(--space-4);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--surface) 94%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 8px 28px color-mix(in srgb, var(--bg) 50%, transparent);
-      max-width: 420px;
-      margin-inline: auto;
+      width: calc(100% - 2 * var(--space-5));
+      max-width: 40rem;
+      margin: 0 auto var(--space-7);
+      padding: var(--space-3) 0;
+      border-top: 1px solid var(--border);
     }
     body.is-inside .audio-bar { display: flex; }
-    @media (min-width: 640px) {
-      .audio-bar {
-        left: auto;
-        right: var(--space-5);
-        bottom: var(--space-5);
-        margin-inline: 0;
-      }
-    }
     .audio-bar__status {
       flex: 1;
       min-width: 0;
       font-size: 0.75rem;
       letter-spacing: 0.02em;
       color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .audio-bar__dot {
       width: 6px;
@@ -832,17 +828,11 @@
       background: var(--accent);
     }
     .audio-bar .btn {
-      min-height: 36px;
+      min-height: var(--control-h);
       padding: 0 var(--space-3);
       font-size: 0.8125rem;
       flex-shrink: 0;
     }
-    .audio-bar .icon-btn {
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0;
-    }
-    .audio-bar .icon-btn svg { width: 16px; height: 16px; }
 
     .sr-only {
       position: absolute;
@@ -910,6 +900,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="sanctuary.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -931,7 +922,7 @@
           <span class="header-letter-id" id="header-letter-id" aria-hidden="true">LETTER · EDGE</span>
         </div>
         <div class="header-actions">
-          <button type="button" class="icon-btn" id="header-mute" aria-pressed="true" aria-label="Ambient sound is muted. Activate to unmute." title="Mute">
+          <button type="button" class="icon-btn" id="header-mute" aria-pressed="true" aria-label="Mute ambient sound" title="Mute">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M11 5L6 9H3v6h3l5 4V5z"/>
               <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
@@ -949,6 +940,17 @@
           <h1 class="gate__title" id="gate-title">A Letter from the Edge</h1>
           <p class="gate__subtitle">A layered reading. The page opens only as far as you ask. Nothing hurries you.</p>
 
+          <div class="session-chips">
+            <span class="chip chip--gold">~8–12 min</span>
+            <span class="chip">Reader-paced</span>
+            <span class="chip">Optional ambient</span>
+          </div>
+          <div class="gate__actions">
+            <button type="button" class="btn btn--primary" id="btn-resume" hidden></button>
+            <button type="button" class="btn btn--primary needs-js" id="btn-begin" data-od-id="begin-letter">Open the letter</button>
+            <a class="btn btn--subtle" href="soft-abyss-experiences.html">All experiences</a>
+          </div>
+
           <div class="gate__letter-preview" aria-hidden="true">
             <div class="letter-preview-inner">
               <div class="letter-preview__seal"><span>E</span></div>
@@ -958,34 +960,21 @@
             </div>
           </div>
 
-          <div class="session-notes" role="region" aria-label="Session notes for neurodivergent visitors">
-            <p class="session-notes__title">Before you enter</p>
-            <div class="session-chips">
-              <span class="chip chip--gold">Contemplative</span>
-              <span class="chip">~8–12 min</span>
-              <span class="chip">Reader-paced</span>
-              <span class="chip">Optional ambient</span>
-            </div>
-            <p>Session feel: contemplative. There is no timer, no score, and nothing that punishes leaving mid-way. Text arrives only when you advance it.</p>
+          <div class="session-notes" role="region" aria-labelledby="notes-title">
+            <h2 class="session-notes__title" id="notes-title">Good to know</h2>
+            <p>The letter opens one passage at a time. Use the button, tap the page, or press Space. You can also open it all at once.</p>
             <ul class="session-list">
-              <li>Advance by click, tap, Space, Enter, or → — never by auto-scroll or countdown</li>
-              <li>Motion is slow and ceremonial; reduced-motion is fully honored</li>
-              <li>Audio never autoplays — soft room tone only if you invite it</li>
-              <li>Mute stays within reach; exit returns you to the sanctuary</li>
-              <li>No jump scares, no horror assault language, no pressure to finish</li>
+              <li>Leave whenever you like. Your place is kept on this device</li>
+              <li>It is silent unless you invite the room tone</li>
+              <li>No jump scares, no timers, no score</li>
             </ul>
-          </div>
-
-          <div class="gate__actions">
-            <button type="button" class="btn btn--primary" id="btn-begin" data-od-id="begin-letter">Open the letter</button>
-            <a class="btn btn--ghost" href="soft-abyss-homepage.html">Back to sanctuary</a>
-            <a class="btn btn--subtle" href="soft-abyss-experiences.html">All experiences</a>
           </div>
         </div>
       </section>
 
       <!-- LETTER -->
-      <section class="panel" id="panel-letter" data-panel="letter" aria-live="polite" hidden>
+      <section class="panel" id="panel-letter" data-panel="letter" aria-labelledby="letter-title" hidden>
+        <h1 class="sr-only" id="letter-title">A Letter from the Edge</h1>
         <div class="letter-shell" id="letter-shell">
           <div class="letter-progress" aria-hidden="true">
             <span class="letter-progress__meta" id="progress-label">Fold 1 of 8</span>
@@ -995,9 +984,6 @@
           <article
             class="letter-doc"
             id="letter-doc"
-            role="button"
-            tabindex="0"
-            aria-label="A letter. Press Space, Enter, or click to reveal the next passage."
           >
             <div class="letter-doc__edge" aria-hidden="true"></div>
             <div class="letter-doc__grain" aria-hidden="true"></div>
@@ -1036,7 +1022,7 @@
                 </div>
               </div>
 
-              <footer class="letter-signature" id="letter-signature" hidden>
+              <footer class="letter-signature" id="letter-signature" tabindex="-1" hidden>
                 <p class="letter-signature__close">Yours, from the quiet brink,</p>
                 <p class="letter-signature__name">E.</p>
                 <p class="letter-signature__post">Postscript — If the room feels slightly larger after reading, that is only the edge noticing you back. Keep the lights low.</p>
@@ -1044,7 +1030,12 @@
             </div>
           </article>
 
-          <div class="letter-hint">
+          <div class="letter-actions needs-js" id="letter-actions">
+            <button type="button" class="btn btn--primary" id="btn-advance">Unfold the next passage</button>
+            <button type="button" class="btn btn--subtle" id="btn-unfold">Unfold the whole letter</button>
+          </div>
+
+          <div class="letter-hint needs-js">
             <p class="letter-hint__text" id="hint-text">Tap the letter or press Space to continue.</p>
             <div class="letter-hint__keys letter-hint__advance" aria-hidden="true">
               <span class="kbd">Space</span>
@@ -1054,9 +1045,8 @@
           </div>
 
           <div class="ending-actions" id="ending-actions">
-            <button type="button" class="btn btn--primary" id="btn-replay" data-od-id="replay-letter">Read the letter again</button>
-            <a class="btn btn--ghost" href="soft-abyss-homepage.html">Return to sanctuary</a>
-            <a class="btn btn--subtle" href="soft-abyss-mixer.html">Open the mixer</a>
+            <a class="btn btn--primary" id="next-room" href="soft-abyss-experiences.html">All experiences</a>
+            <button type="button" class="btn btn--ghost" id="btn-replay" data-od-id="replay-letter">Read the letter again</button>
           </div>
         </div>
       </section>
@@ -1065,14 +1055,8 @@
     <div class="audio-bar" id="audio-bar" role="region" aria-label="Optional ambient sound">
       <span class="audio-bar__dot" aria-hidden="true"></span>
       <span class="audio-bar__status" id="audio-status">Room rests silent until invited.</span>
-      <button type="button" class="btn btn--subtle" id="btn-ambient" aria-pressed="false">
+      <button type="button" class="btn btn--subtle" id="btn-ambient">
         Invite soft room
-      </button>
-      <button type="button" class="icon-btn" id="bar-mute" aria-pressed="true" aria-label="Ambient sound is muted. Activate to unmute." title="Mute">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M11 5L6 9H3v6h3l5 4V5z"/>
-          <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
-        </svg>
       </button>
     </div>
 
@@ -1088,6 +1072,7 @@
           <a href="soft-abyss-tape-07.html">Tape 07</a>
           <a href="soft-abyss-house-that-remembers.html">House</a>
           <a href="soft-abyss-mixer.html">Mixer</a>
+          <a href="soft-abyss-library.html">Library</a>
         </nav>
       </div>
     </footer>
@@ -1099,8 +1084,6 @@
 (function () {
   "use strict";
 
-  var prefersReduced =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var TOTAL_LAYERS = 8; /* body folds; signature is final seal after last */
 
@@ -1108,6 +1091,9 @@
     panelGate: document.getElementById("panel-gate"),
     panelLetter: document.getElementById("panel-letter"),
     btnBegin: document.getElementById("btn-begin"),
+    btnResume: document.getElementById("btn-resume"),
+    btnAdvance: document.getElementById("btn-advance"),
+    btnUnfold: document.getElementById("btn-unfold"),
     btnReplay: document.getElementById("btn-replay"),
     letterDoc: document.getElementById("letter-doc"),
     letterSignature: document.getElementById("letter-signature"),
@@ -1118,13 +1104,12 @@
     announce: document.getElementById("announce"),
     btnAmbient: document.getElementById("btn-ambient"),
     headerMute: document.getElementById("header-mute"),
-    barMute: document.getElementById("bar-mute"),
     audioStatus: document.getElementById("audio-status"),
     endingActions: document.getElementById("ending-actions")
   };
 
   var state = {
-    layer: 0, /* 0 = head only, 1..8 body, 9 = signature complete */
+    layer: 0, /* 0 = not opened yet, 1..8 body, 9 = signature complete */
     audioOn: false,
     muted: true
   };
@@ -1165,7 +1150,9 @@
     }
     if (el.hintText) {
       if (state.layer === 0) {
-        el.hintText.textContent = "Tap the letter or press Space to begin reading.";
+        el.hintText.textContent = "";
+      } else if (state.layer === 1) {
+        el.hintText.textContent = "Use the button, tap the letter, or press Space for more.";
       } else if (state.layer < TOTAL_LAYERS) {
         el.hintText.textContent = "Continue when you are ready — nothing advances alone.";
       } else if (state.layer === TOTAL_LAYERS) {
@@ -1174,27 +1161,9 @@
         el.hintText.textContent = "The letter is whole. You may read again, or leave quietly.";
       }
     }
-    if (el.letterDoc) {
-      if (state.layer > TOTAL_LAYERS) {
-        el.letterDoc.setAttribute(
-          "aria-label",
-          "A letter from the edge. Reading complete. Use the buttons below to replay or return."
-        );
-        el.letterDoc.removeAttribute("role");
-        el.letterDoc.removeAttribute("tabindex");
-      } else {
-        el.letterDoc.setAttribute("role", "button");
-        el.letterDoc.setAttribute("tabindex", "0");
-        el.letterDoc.setAttribute(
-          "aria-label",
-          "A letter. Press Space, Enter, or click to reveal the next passage. Fold " +
-            Math.max(state.layer, 0) +
-            " of " +
-            TOTAL_LAYERS +
-            "."
-        );
-      }
-    }
+    el.btnAdvance.textContent = state.layer === TOTAL_LAYERS
+      ? "Reveal the signature"
+      : "Unfold the next passage";
   }
 
   function clearFresh() {
@@ -1238,15 +1207,18 @@
     state.layer = targetLayer;
     updateProgress();
 
-    if (el.announce) {
-      if (complete) {
-        el.announce.textContent = "Letter complete. Signature revealed.";
-      } else if (targetLayer === 0) {
-        el.announce.textContent = "Letter opened. Header visible.";
-      } else {
-        el.announce.textContent = "Fold " + targetLayer + " of " + TOTAL_LAYERS + " revealed.";
-      }
-    }
+    /* Read the new passage aloud rather than only saying that one appeared */
+    var fresh = document.querySelector(".is-fresh");
+    el.announce.textContent = fresh ? fresh.textContent.replace(/\s+/g, " ").trim() : "";
+
+    /* Finishing clears the bookmark but remembers that the letter was read */
+    if (complete) {
+      Sanctuary.remember("letter", { layer: 0, complete: true });
+      var next = Sanctuary.next("letter");
+      var nextLink = document.getElementById("next-room");
+      nextLink.href = next.href;
+      nextLink.textContent = next.label;
+    } else if (targetLayer > 0) Sanctuary.remember("letter", { layer: targetLayer });
   }
 
   function advance() {
@@ -1259,7 +1231,7 @@
       if (layerEl && layerEl.scrollIntoView) {
         try {
           layerEl.scrollIntoView({
-            behavior: prefersReduced ? "auto" : "smooth",
+            behavior: Sanctuary.still() ? "auto" : "smooth",
             block: "nearest"
           });
         } catch (e) {
@@ -1269,13 +1241,36 @@
     } else if (state.layer > TOTAL_LAYERS && el.letterSignature) {
       try {
         el.letterSignature.scrollIntoView({
-          behavior: prefersReduced ? "auto" : "smooth",
+          behavior: Sanctuary.still() ? "auto" : "smooth",
           block: "nearest"
         });
       } catch (e) {
         el.letterSignature.scrollIntoView(true);
       }
+      /* The advance button is gone; keep keyboard readers beside the ending */
+      el.letterSignature.focus({ preventScroll: true });
     }
+  }
+
+  function unfoldAll() {
+    var from = state.layer;
+    revealTo(TOTAL_LAYERS + 1);
+    el.announce.textContent = "The whole letter is open.";
+    var next = document.querySelector('.letter-layer[data-layer="' + Math.min(from + 1, TOTAL_LAYERS) + '"]');
+    next.setAttribute("tabindex", "-1");
+    next.focus({ preventScroll: true });
+    next.scrollIntoView({ behavior: Sanctuary.still() ? "auto" : "smooth", block: "nearest" });
+  }
+
+  function savedLayer() {
+    var layer = Sanctuary.journey("letter").layer;
+    return layer >= 1 && layer <= TOTAL_LAYERS ? Math.floor(layer) : 0;
+  }
+
+  function updateResume() {
+    var layer = savedLayer();
+    el.btnResume.textContent = "Continue at fold " + layer;
+    Sanctuary.offerReturn(el.btnResume, el.btnBegin, layer > 1);
   }
 
   /* ---------- Panels ---------- */
@@ -1289,6 +1284,7 @@
       if (el.exitLabel) el.exitLabel.textContent = "Sanctuary";
       letter.classList.remove("is-active", "is-visible");
       letter.hidden = true;
+      updateResume();
       gate.hidden = false;
       gate.classList.add("is-active", "is-visible");
       try {
@@ -1303,47 +1299,29 @@
     }
   }
 
-  function beginLetter() {
+  function beginLetter(layer) {
     showPanel("letter");
-    revealTo(0);
-    if (prefersReduced) {
-      window.scrollTo(0, 0);
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    revealTo(layer || 1);
+    if (!layer) window.scrollTo({ top: 0, behavior: Sanctuary.still() ? "auto" : "smooth" });
     window.setTimeout(function () {
-      if (el.letterDoc && el.letterDoc.focus) {
-        try {
-          el.letterDoc.focus({ preventScroll: true });
-        } catch (e) {
-          el.letterDoc.focus();
-        }
-      }
-    }, prefersReduced ? 0 : 80);
+      el.btnAdvance.focus({ preventScroll: !layer });
+    }, Sanctuary.still() ? 0 : 80);
     try {
-      history.replaceState(null, "", "#/letter");
+      if (window.location.hash !== "#/letter") history.pushState(null, "", "#/letter");
     } catch (e) { /* ignore */ }
   }
 
   function replayLetter() {
     document.body.classList.remove("is-complete");
-    revealTo(0);
-    if (prefersReduced) {
+    revealTo(1);
+    if (Sanctuary.still()) {
       window.scrollTo(0, 0);
     } else {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     window.setTimeout(function () {
-      if (el.letterDoc) {
-        el.letterDoc.setAttribute("role", "button");
-        el.letterDoc.setAttribute("tabindex", "0");
-        try {
-          el.letterDoc.focus({ preventScroll: true });
-        } catch (e) {
-          el.letterDoc.focus();
-        }
-      }
-    }, prefersReduced ? 0 : 60);
+      el.btnAdvance.focus({ preventScroll: true });
+    }, Sanctuary.still() ? 0 : 60);
     if (el.announce) el.announce.textContent = "Letter returned to the first fold.";
   }
 
@@ -1416,8 +1394,8 @@
 
   function applyAudioLevel() {
     if (!masterGain) return;
-    var target = state.audioOn && !state.muted ? 0.85 : 0;
-    rampGain(masterGain, target, prefersReduced ? 0.05 : 0.9);
+    var target = state.audioOn && !state.muted ? 0.5 * Sanctuary.volume() : 0;
+    rampGain(masterGain, target, Sanctuary.still() ? 0.05 : 0.9);
     document.body.classList.toggle("is-audio-live", state.audioOn);
     updateAudioUI();
   }
@@ -1433,17 +1411,10 @@
       }
     }
     if (el.btnAmbient) {
-      el.btnAmbient.setAttribute("aria-pressed", state.audioOn ? "true" : "false");
+      el.btnAmbient.classList.toggle("is-on", state.audioOn);
       el.btnAmbient.textContent = state.audioOn ? "Release room" : "Invite soft room";
     }
-    var muteLabel = state.muted
-      ? "Ambient sound is muted. Activate to unmute."
-      : "Ambient sound is on. Activate to mute.";
-    [el.headerMute, el.barMute].forEach(function (btn) {
-      if (!btn) return;
-      btn.setAttribute("aria-pressed", state.muted ? "true" : "false");
-      btn.setAttribute("aria-label", muteLabel);
-    });
+    el.headerMute.setAttribute("aria-pressed", String(state.muted || !state.audioOn));
     document.body.classList.toggle("is-muted", state.muted);
     document.body.classList.toggle("is-audio-live", state.audioOn);
   }
@@ -1460,6 +1431,7 @@
       state.muted = false;
     } else {
       state.audioOn = false;
+      state.muted = true;
     }
     applyAudioLevel();
   }
@@ -1473,7 +1445,9 @@
   }
 
   function toggleMute() {
-    setMuted(!state.muted);
+    /* Unmuting before anything was invited is an invitation */
+    if (!state.audioOn) toggleAmbient();
+    else setMuted(!state.muted);
   }
 
   /* ---------- Events ---------- */
@@ -1485,31 +1459,33 @@
     advance();
   }
 
-  if (el.btnBegin) el.btnBegin.addEventListener("click", beginLetter);
+  if (el.btnBegin) el.btnBegin.addEventListener("click", function () { beginLetter(0); });
+  el.btnResume.addEventListener("click", function () { beginLetter(savedLayer()); });
+  el.btnAdvance.addEventListener("click", advance);
+  el.btnUnfold.addEventListener("click", unfoldAll);
   if (el.btnReplay) el.btnReplay.addEventListener("click", replayLetter);
   if (el.btnAmbient) el.btnAmbient.addEventListener("click", toggleAmbient);
   if (el.headerMute) el.headerMute.addEventListener("click", toggleMute);
-  if (el.barMute) el.barMute.addEventListener("click", toggleMute);
 
   if (el.letterDoc) {
     el.letterDoc.addEventListener("click", function (e) {
       /* Ignore clicks on nested interactive if any */
       if (e.target.closest && e.target.closest("a, button")) return;
+      /* Selecting a line to keep should not turn the page */
+      if (String(window.getSelection())) return;
       onLetterActivate(e);
-    });
-    el.letterDoc.addEventListener("keydown", function (e) {
-      if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") {
-        onLetterActivate(e);
-      }
     });
   }
 
   /* Global keys when inside letter (not when typing elsewhere) */
   document.addEventListener("keydown", function (e) {
     if (!document.body.classList.contains("is-inside")) return;
-    if (document.body.classList.contains("is-complete") && e.key !== " ") return;
+    if (state.layer > TOTAL_LAYERS) return;
+    if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var tag = (e.target && e.target.tagName) || "";
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON" || tag === "A") return;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    /* Space and Enter already mean something on a control */
+    if ((tag === "BUTTON" || tag === "A") && e.key !== "ArrowRight") return;
     if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") {
       if (state.layer <= TOTAL_LAYERS) {
         onLetterActivate(e);
@@ -1522,10 +1498,11 @@
     updateAudioUI();
     var h = (window.location.hash || "").replace(/^#\/?/, "");
     if (h === "letter" || h === "read") {
-      beginLetter();
+      beginLetter(savedLayer());
     } else {
       showPanel("gate");
       updateProgress();
+      if (h === "resume" && !el.btnResume.hidden) beginLetter(savedLayer());
     }
   }
 
@@ -1534,11 +1511,15 @@
   window.addEventListener("hashchange", function () {
     var h = (window.location.hash || "").replace(/^#\/?/, "");
     if (h === "letter" || h === "read") {
-      if (!document.body.classList.contains("is-inside")) beginLetter();
+      if (!document.body.classList.contains("is-inside")) beginLetter(savedLayer());
     } else if (!h) {
       showPanel("gate");
     }
   });
+
+  Sanctuary.onVolume(applyAudioLevel);
+  /* The Back button can restore this page after pagehide faded it out */
+  window.addEventListener("pageshow", function (e) { if (e.persisted) applyAudioLevel(); });
 
   window.addEventListener("pagehide", function () {
     if (audioCtx && audioCtx.state !== "closed") {
