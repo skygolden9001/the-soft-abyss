@@ -76,6 +76,16 @@ html.sa-still *, html.sa-still *::before, html.sa-still *::after {
 .comfort__volume input { width: 100%; height: var(--control-h); margin: 0; accent-color: var(--accent); cursor: pointer; }
 .comfort__foot { margin-top: var(--space-2); font-size: 0.75rem; color: var(--text-tertiary); }
 
+/* ---------- Experience entrances: the way in comes before the detail ---------- */
+.gate { justify-content: flex-start; }
+.gate__title { max-width: 18ch; text-wrap: balance; }
+.gate__subtitle { margin-bottom: var(--space-5); }
+.gate > .session-chips { margin-bottom: var(--space-5); }
+.gate__actions { margin-bottom: var(--space-7); }
+
+.exit-link { white-space: nowrap; }
+@media (max-width: 479px) { .header-left > [id^="header-"] { display: none; } }
+
 /* ---------- Header navigation ---------- */
 .nav-toggle { display: inline-flex; }
 .nav-mobile {

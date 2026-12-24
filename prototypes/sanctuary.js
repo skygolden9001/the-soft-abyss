@@ -5,7 +5,16 @@
   "use strict";
 
   var COMFORT_KEY = "soft-abyss-comfort-v1";
+  var JOURNEY_KEY = "soft-abyss-journey-v1";
   var DEFAULT_VOLUME = 70;
+  var MEMORIES_TOTAL = 15;
+  var FOLDS_TOTAL = 8;
+
+  var ROOMS = {
+    tape: { name: "Tape 07", href: "soft-abyss-tape-07.html" },
+    house: { name: "The House That Remembers", href: "soft-abyss-house-that-remembers.html" },
+    letter: { name: "A Letter from the Edge", href: "soft-abyss-letter-from-the-edge.html" }
+  };
 
   var root = document.documentElement;
   var motionQuery = window.matchMedia
@@ -41,11 +50,51 @@
     root.classList.toggle("sa-large", comfort.large);
   }
 
+  function journey(room) {
+    var entry = read(JOURNEY_KEY)[room];
+    return entry && typeof entry === "object" ? entry : {};
+  }
+  function count(list) { return Array.isArray(list) ? list.length : 0; }
+
+  /* Left partway, so there is a place to return to. */
+  function isPaused(room) {
+    var j = journey(room);
+    if (room === "tape") return count(j.path) > 1;
+    if (room === "house") return !!j.room && j.room !== "foyer" && count(j.found) < MEMORIES_TOTAL;
+    return j.layer > 1 && j.layer <= FOLDS_TOTAL;
+  }
+  function isUnvisited(room) {
+    var j = journey(room);
+    return !Object.keys(j).some(function (k) { return k !== "at" && (Array.isArray(j[k]) ? j[k].length : j[k]); });
+  }
+
   window.Sanctuary = {
     still: isStill,
     /* Multiplier on each room's own level; 1 at the default volume. */
     volume: function () { return comfort.volume / DEFAULT_VOLUME; },
-    onVolume: function (fn) { volumeListeners.push(fn); }
+    onVolume: function (fn) { volumeListeners.push(fn); },
+    journey: journey,
+    remember: function (room, patch) {
+      var all = read(JOURNEY_KEY);
+      var entry = all[room] && typeof all[room] === "object" ? all[room] : {};
+      Object.keys(patch).forEach(function (k) { entry[k] = patch[k]; });
+      entry.at = Date.now();
+      all[room] = entry;
+      write(JOURNEY_KEY, all);
+    },
+    /* Returning visitors get the way back first, and starting over second. */
+    offerReturn: function (returnBtn, startBtn, offer) {
+      returnBtn.hidden = !offer;
+      startBtn.classList.toggle("btn--primary", !offer);
+      startBtn.classList.toggle("btn--ghost", offer);
+    },
+    /* Somewhere to go after finishing a room: one not seen yet, or the mixer. */
+    next: function (current) {
+      var room = Object.keys(ROOMS).filter(function (r) { return r !== current && isUnvisited(r); })[0];
+      return room
+        ? { href: ROOMS[room].href, label: "Next: " + ROOMS[room].name }
+        : { href: "soft-abyss-mixer.html", label: "Rest in the mixer" };
+    }
   };
 
   root.classList.add("js");
