@@ -7,6 +7,13 @@
   <meta name="theme-color" content="#0c0c0f" />
   <meta name="description" content="The House That Remembers — a navigable interior for The Soft Abyss. Hill House hush + soft Halloween warmth. Exploratory · unhurried · low stimulation." />
   <title>The House That Remembers · The Soft Abyss</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Soft Abyss" />
+  <meta property="og:title" content="The House That Remembers · The Soft Abyss" />
+  <meta property="og:description" content="The House That Remembers — a navigable interior for The Soft Abyss. Hill House hush + soft Halloween warmth. Exploratory · unhurried · low stimulation." />
+  <meta name="twitter:card" content="summary" />
+  <script src="sanctuary.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" />
@@ -17,7 +24,7 @@
       --bg-soft: #1a1a20;
       --fg: #e8e4df;
       --muted: #9a9590;
-      --text-tertiary: #6b6662;
+      --text-tertiary: #87827d;
       --border: #2a2833;
       --border-soft: #3d3a4a;
       --accent: #8b7aa8;
@@ -910,6 +917,24 @@
       border-color: color-mix(in srgb, var(--accent) 65%, var(--border-soft));
       box-shadow: 0 0 20px 2px color-mix(in srgb, var(--accent) 18%, transparent);
     }
+    .hotspot__name {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px var(--space-2);
+      border-radius: 4px;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      white-space: nowrap;
+      color: var(--muted);
+      pointer-events: none;
+      transition: color var(--dur) var(--ease-out);
+    }
+    .hotspot:hover, .hotspot:focus-visible { z-index: 3; }
+    .hotspot:hover .hotspot__name,
+    .hotspot:focus-visible .hotspot__name { color: var(--fg); }
     .hotspot.is-found {
       border-color: color-mix(in srgb, var(--gold) 40%, var(--border));
       background: color-mix(in srgb, var(--gold) 10%, transparent);
@@ -967,6 +992,8 @@
       letter-spacing: 0.02em;
       transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
     }
+    .room-link__left { font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+    .room-link__left:empty { display: none; }
     .room-link:hover {
       color: var(--fg);
       border-color: var(--border-soft);
@@ -1126,6 +1153,16 @@
       background: color-mix(in srgb, var(--accent) 12%, var(--surface));
     }
 
+    @media (max-width: 639px) {
+      .ambient-bar { padding: var(--space-2) var(--space-4); flex-wrap: nowrap; }
+      .ambient-bar__dot { display: none; }
+      .ambient-bar__status {
+        position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+      }
+      .ambient-layers { flex: 1; flex-wrap: nowrap; }
+      .layer-btn { flex: 1; min-height: var(--control-h); padding: 0 var(--space-1); }
+    }
+
     /* Footer (gate only) */
     .site-footer {
       border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
@@ -1188,6 +1225,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="sanctuary.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1209,7 +1247,7 @@
           <span class="header-room-id" id="header-room-id" aria-hidden="true">House</span>
         </div>
         <div class="header-actions">
-          <button type="button" class="icon-btn" id="header-mute" aria-pressed="true" aria-label="Ambient sound is muted. Activate to unmute." title="Mute">
+          <button type="button" class="icon-btn" id="header-mute" aria-pressed="true" aria-label="Mute ambient sound" title="Mute">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M11 5L6 9H3v6h3l5 4V5z"/>
               <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
@@ -1226,6 +1264,18 @@
           <p class="gate__eyebrow">Experience · Interior</p>
           <h1 class="gate__title" id="gate-title">The House That Remembers</h1>
           <p class="gate__subtitle">A single navigable interior. Soft rooms. No clocks. Nothing that chases you.</p>
+
+          <div class="session-chips">
+            <span class="chip chip--gold">Any length</span>
+            <span class="chip">Low stimulation</span>
+            <span class="chip">Optional ambient layers</span>
+          </div>
+          <noscript><p class="no-script-note">The rooms open with JavaScript, which is off in this browser. <a href="soft-abyss-letter-from-the-edge.html">A Letter from the Edge</a> can be read without it.</p></noscript>
+          <div class="gate__actions">
+            <button type="button" class="btn btn--primary" id="btn-resume" hidden></button>
+            <button type="button" class="btn btn--primary needs-js" id="btn-enter" data-od-id="enter-house">Step inside</button>
+            <a class="btn btn--subtle" href="soft-abyss-experiences.html">All experiences</a>
+          </div>
 
           <div class="gate__house" aria-hidden="true">
             <div class="gate__house-inner">
@@ -1253,32 +1303,20 @@
             </div>
           </div>
 
-          <div class="session-notes" role="region" aria-label="Session notes for neurodivergent visitors">
-            <p class="session-notes__title">Before you enter</p>
-            <div class="session-chips">
-              <span class="chip chip--gold">Exploratory · unhurried</span>
-              <span class="chip">Low stimulation</span>
-              <span class="chip">Optional ambient layers</span>
-            </div>
-            <p>There is no fixed length, no score, and nothing that punishes leaving mid-way. Move between rooms when you wish. Details open only when you ask them to.</p>
+          <div class="session-notes" role="region" aria-labelledby="notes-title">
+            <h2 class="session-notes__title" id="notes-title">Good to know</h2>
+            <p>Five rooms, each holding three small details. Every room is open from the start, in any order.</p>
             <ul class="session-list">
-              <li>Motion is slow and ceremonial; reduced-motion is fully honored</li>
-              <li>Ambient layers never autoplay — invite them only if you want them</li>
-              <li>Mute stays within reach; exit returns you to the sanctuary</li>
-              <li>No jump scares, no pressure language, no countdown</li>
+              <li>Leave whenever you like. Your place is kept on this device</li>
+              <li>It is silent unless you invite a layer of sound</li>
+              <li>No jump scares, no timers, no score</li>
             </ul>
-          </div>
-
-          <div class="gate__actions">
-            <button type="button" class="btn btn--primary" id="btn-enter" data-od-id="enter-house">Step inside</button>
-            <a class="btn btn--ghost" href="soft-abyss-homepage.html">Back to sanctuary</a>
-            <a class="btn btn--subtle" href="soft-abyss-experiences.html">All experiences</a>
           </div>
         </div>
       </section>
 
       <!-- HOUSE -->
-      <section class="panel" id="panel-house" data-panel="house" hidden aria-live="polite">
+      <section class="panel" id="panel-house" data-panel="house" aria-labelledby="room-title" hidden>
         <div class="house-frame" id="house-root">
           <!-- filled by script -->
         </div>
@@ -1293,12 +1331,6 @@
         <button type="button" class="layer-btn" id="layer-weather" data-layer="weather" aria-pressed="false">Soft weather</button>
         <button type="button" class="layer-btn" id="layer-hearth" data-layer="hearth" aria-pressed="false">Hearth</button>
       </div>
-      <button type="button" class="icon-btn" id="bar-mute" aria-pressed="true" aria-label="Ambient sound is muted. Activate to unmute." title="Mute">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M11 5L6 9H3v6h3l5 4V5z"/>
-          <path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/>
-        </svg>
-      </button>
     </div>
 
     <footer class="site-footer">
@@ -1313,13 +1345,14 @@
           <a href="soft-abyss-tape-07.html">Tape 07</a>
           <a href="soft-abyss-letter-from-the-edge.html">Letter</a>
           <a href="soft-abyss-mixer.html">Mixer</a>
+          <a href="soft-abyss-library.html">Library</a>
         </nav>
       </div>
     </footer>
   </div>
 
   <!-- Memory sheet -->
-  <div class="memory" id="memory" role="dialog" aria-modal="true" aria-labelledby="memory-title" hidden>
+  <div class="memory" id="memory" role="dialog" aria-modal="true" aria-labelledby="memory-title" aria-describedby="memory-body" hidden>
     <div class="memory__sheet" role="document">
       <p class="memory__kicker" id="memory-kicker">Memory</p>
       <h2 class="memory__title" id="memory-title">—</h2>
@@ -1329,14 +1362,10 @@
     </div>
   </div>
 
-  <div class="sr-only" id="announce" aria-live="polite"></div>
-
   <script>
 (function () {
   "use strict";
 
-  var prefersReduced =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Content: rooms & details ---------- */
   var ROOMS = {
@@ -1349,7 +1378,7 @@
       props: "foyer",
       hotspots: [
         { id: "hooks", label: "Coat hooks", x: "78%", y: "32%", memory: "hooks" },
-        { id: "console", label: "Side table", x: "36%", y: "58%", memory: "letter" },
+        { id: "console", label: "Side table", x: "38%", y: "65%", memory: "letter" },
         { id: "door", label: "Front door", x: "15%", y: "52%", memory: "door" }
       ]
     },
@@ -1361,8 +1390,8 @@
       links: ["foyer", "window", "threshold"],
       props: "hall",
       hotspots: [
-        { id: "portrait", label: "Portrait", x: "50%", y: "36%", memory: "portrait" },
-        { id: "sconce", label: "Sconce", x: "34%", y: "30%", memory: "sconce" },
+        { id: "portrait", label: "Portrait", x: "50%", y: "40%", memory: "portrait" },
+        { id: "sconce", label: "Sconce", x: "34%", y: "24%", memory: "sconce" },
         { id: "floorboard", label: "Floorboard", x: "50%", y: "78%", memory: "board" }
       ]
     },
@@ -1375,8 +1404,8 @@
       props: "sitting",
       hotspots: [
         { id: "hearth", label: "Hearth", x: "24%", y: "55%", memory: "hearth" },
-        { id: "chair", label: "Armchair", x: "78%", y: "58%", memory: "chair" },
-        { id: "book", label: "Book on the table", x: "62%", y: "62%", memory: "book" }
+        { id: "chair", label: "Armchair", x: "76%", y: "40%", memory: "chair" },
+        { id: "book", label: "Book on the table", x: "56%", y: "68%", memory: "book" }
       ]
     },
     window: {
@@ -1387,8 +1416,8 @@
       links: ["hall", "sitting", "threshold"],
       props: "window",
       hotspots: [
-        { id: "pane", label: "Window glass", x: "50%", y: "38%", memory: "pane" },
-        { id: "curtain", label: "Curtain", x: "30%", y: "42%", memory: "curtain" },
+        { id: "pane", label: "Window glass", x: "52%", y: "30%", memory: "pane" },
+        { id: "curtain", label: "Curtain", x: "28%", y: "46%", memory: "curtain" },
         { id: "seat", label: "Window seat", x: "50%", y: "72%", memory: "seat" }
       ]
     },
@@ -1400,7 +1429,7 @@
       links: ["hall", "window", "foyer"],
       props: "threshold",
       hotspots: [
-        { id: "arch", label: "Archway", x: "50%", y: "48%", memory: "arch" },
+        { id: "arch", label: "Archway", x: "50%", y: "38%", memory: "arch" },
         { id: "lamp", label: "Low lamp", x: "82%", y: "62%", memory: "lamp" },
         { id: "line", label: "Threshold line", x: "50%", y: "72%", memory: "line" }
       ]
@@ -1561,17 +1590,16 @@
     houseRoot: document.getElementById("house-root"),
     headerRoom: document.getElementById("header-room-id"),
     exitLabel: document.getElementById("exit-label"),
+    btnResume: document.getElementById("btn-resume"),
     btnEnter: document.getElementById("btn-enter"),
     ambientStatus: document.getElementById("ambient-status"),
     headerMute: document.getElementById("header-mute"),
-    barMute: document.getElementById("bar-mute"),
     memory: document.getElementById("memory"),
     memoryKicker: document.getElementById("memory-kicker"),
     memoryTitle: document.getElementById("memory-title"),
     memoryBody: document.getElementById("memory-body"),
     memoryNote: document.getElementById("memory-note"),
     memoryClose: document.getElementById("memory-close"),
-    announce: document.getElementById("announce"),
     layerBtns: {
       breath: document.getElementById("layer-breath"),
       weather: document.getElementById("layer-weather"),
@@ -1588,7 +1616,7 @@
   function rampGain(g, value, seconds) {
     if (!g || !audioCtx) return;
     var now = audioCtx.currentTime;
-    var t = prefersReduced ? 0.05 : (seconds || 0.65);
+    var t = Sanctuary.still() ? 0.05 : (seconds || 0.65);
     g.gain.cancelScheduledValues(now);
     g.gain.setValueAtTime(g.gain.value, now);
     g.gain.linearRampToValueAtTime(value, now + t);
@@ -1695,7 +1723,7 @@
   function applyAudio() {
     var live = anyLayerOn();
     if (masterGain) {
-      var level = live && !state.muted ? 0.32 : 0;
+      var level = live && !state.muted ? 0.1 * Sanctuary.volume() : 0;
       rampGain(masterGain, level, 0.7);
     }
     Object.keys(layerGains).forEach(function (key) {
@@ -1727,14 +1755,7 @@
       if (!btn) return;
       btn.setAttribute("aria-pressed", state.layers[key] ? "true" : "false");
     });
-    var muteLabel = state.muted
-      ? "Ambient sound is muted. Activate to unmute."
-      : "Ambient sound is on. Activate to mute.";
-    [el.headerMute, el.barMute].forEach(function (btn) {
-      if (!btn) return;
-      btn.setAttribute("aria-pressed", state.muted ? "true" : "false");
-      btn.setAttribute("aria-label", muteLabel);
-    });
+    el.headerMute.setAttribute("aria-pressed", String(state.muted || !live));
   }
 
   function toggleLayer(id) {
@@ -1748,6 +1769,7 @@
       state.muted = false;
     } else {
       state.layers[id] = false;
+      if (!anyLayerOn()) state.muted = true;
     }
     applyAudio();
   }
@@ -1762,9 +1784,8 @@
 
   function toggleMute() {
     if (!anyLayerOn()) {
-      /* Nothing playing — unmute alone stays silent; still flip pressed state for clarity */
-      state.muted = !state.muted;
-      updateAmbientUI();
+      /* Unmuting before anything was invited is an invitation to the quietest layer */
+      toggleLayer("breath");
       return;
     }
     setMuted(!state.muted);
@@ -1840,11 +1861,11 @@
     var html = "";
     html += '<div class="room-intro">';
     html += '<p class="room-intro__kicker">' + escapeHtml(room.kicker) + "</p>";
-    html += '<h2 class="room-intro__title" id="room-title">' + escapeHtml(room.name) + "</h2>";
+    html += '<h1 class="room-intro__title" id="room-title" tabindex="-1">' + escapeHtml(room.name) + "</h1>";
     html += '<p class="room-intro__lede">' + escapeHtml(room.lede) + "</p>";
     html += "</div>";
 
-    html += '<div class="room-stage" id="room-stage" role="img" aria-label="' + escapeHtml(room.name) + ' interior with clickable details">';
+    html += '<div class="room-stage" id="room-stage" role="group" aria-label="Details in the ' + escapeHtml(room.name) + '">';
     html += renderProps(room.props);
 
     room.hotspots.forEach(function (h) {
@@ -1861,15 +1882,16 @@
         '" aria-label="' +
         escapeHtml(h.label) +
         (found ? " (visited)" : "") +
-        '"></button>';
+        '"><span class="hotspot__name" aria-hidden="true">' + escapeHtml(h.label) + "</span></button>";
     });
     html += "</div>";
 
-    html += '<p class="room-hint">Touch a soft light to open a detail. Nothing jumps. Nothing times out.</p>';
+    html += '<p class="room-hint">Choose a light to open a detail. Nothing jumps. Nothing times out.</p>';
+    html += '<p class="room-hint" id="found-count"></p>';
 
     /* Quiet room list — not a map game; all rooms always available */
     html += '<nav class="room-nav" aria-label="Move through the house">';
-    html += '<p class="room-nav__label">Move gently</p>';
+    html += '<p class="room-nav__label">Rooms</p>';
     ROOM_ORDER.forEach(function (id) {
       var r = ROOMS[id];
       var current = id === roomId;
@@ -1885,11 +1907,13 @@
           ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
           : "") +
         escapeHtml(r.name) +
-        "</button>";
+        '<span class="room-link__left"></span></button>';
     });
     html += "</nav>";
 
     el.houseRoot.innerHTML = html;
+    updateFound();
+    Sanctuary.remember("house", { room: roomId });
 
     el.houseRoot.querySelectorAll(".hotspot").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -1905,35 +1929,60 @@
 
     window.setTimeout(function () {
       var title = document.getElementById("room-title");
-      if (title) {
-        title.setAttribute("tabindex", "-1");
-        try {
-          title.focus({ preventScroll: true });
-        } catch (e) {
-          title.focus();
-        }
-      }
-      if (el.announce) {
-        el.announce.textContent = "You are in the " + room.name + ".";
-      }
-    }, prefersReduced ? 0 : 90);
+      if (title) title.focus({ preventScroll: true });
+    }, Sanctuary.still() ? 0 : 90);
 
     try {
       var hash = "#/" + roomId;
       if (window.location.hash !== hash) {
-        history.replaceState(null, "", hash);
+        /* A real history entry, so the browser Back button walks back a room */
+        history.pushState(null, "", hash);
       }
     } catch (e) { /* ignore */ }
   }
+
+  function updateFound() {
+    var found = Object.keys(state.found).length;
+    var total = Object.keys(MEMORIES).length;
+    var note = document.getElementById("found-count");
+    if (note) {
+      note.textContent = !found ? "" : found === total
+        ? "The house has shown you everything it keeps. You may still stay."
+        : "You remember " + found + " of " + total + " details. The rest can wait.";
+    }
+    el.houseRoot.querySelectorAll(".room-link").forEach(function (btn) {
+      var spots = ROOMS[btn.getAttribute("data-room")].hotspots;
+      var left = spots.filter(function (s) { return !state.found[s.memory]; }).length;
+      /* Stay out of the way until the first detail is opened */
+      btn.querySelector(".room-link__left").textContent = !found ? "" : left ? left + " left" : "all seen";
+    });
+    el.houseRoot.querySelectorAll(".hotspot").forEach(function (btn) {
+      var label = btn.getAttribute("aria-label");
+      if (state.found[btn.getAttribute("data-memory")] && label.indexOf("(visited)") === -1) {
+        btn.classList.add("is-found");
+        btn.setAttribute("aria-label", label + " (visited)");
+      }
+    });
+  }
+
+  /* While a memory is open, nothing behind it can be focused, clicked or scrolled */
+  function setBehindInert(inert) {
+    document.querySelectorAll(".site, .skip-link").forEach(function (node) { node.inert = inert; });
+    document.documentElement.style.overflow = inert ? "hidden" : "";
+  }
+
+  var closeTimer = null;
 
   function openMemory(id, sourceBtn) {
     var mem = MEMORIES[id];
     if (!mem) return;
 
+    clearTimeout(closeTimer);
     state.found[id] = true;
+    Sanctuary.remember("house", { found: Object.keys(state.found) });
     state.lastFocus = sourceBtn || document.activeElement;
 
-    if (sourceBtn) sourceBtn.classList.add("is-found");
+    updateFound();
 
     el.memoryKicker.textContent = mem.kicker;
     el.memoryTitle.textContent = mem.title;
@@ -1945,55 +1994,34 @@
     el.memoryNote.textContent = mem.note || "";
 
     el.memory.hidden = false;
+    setBehindInert(true);
     /* force reflow for transition */
     void el.memory.offsetWidth;
     el.memory.classList.add("is-open");
 
     window.setTimeout(function () {
-      if (el.memoryClose) {
+      if (el.memoryClose && el.memory.classList.contains("is-open")) {
         try {
           el.memoryClose.focus({ preventScroll: true });
         } catch (e) {
           el.memoryClose.focus();
         }
       }
-      if (el.announce) el.announce.textContent = "Opened: " + mem.title;
-    }, prefersReduced ? 0 : 60);
+    }, Sanctuary.still() ? 0 : 60);
   }
 
   function closeMemory() {
     el.memory.classList.remove("is-open");
-    var restore = state.lastFocus;
-    window.setTimeout(
-      function () {
-        el.memory.hidden = true;
-        if (restore && restore.focus) {
-          try {
-            restore.focus({ preventScroll: true });
-          } catch (e) {
-            restore.focus();
-          }
-        }
-        /* refresh found state on hotspots without full re-render if possible */
-        if (state.room) {
-          el.houseRoot.querySelectorAll(".hotspot").forEach(function (btn) {
-            var mid = btn.getAttribute("data-memory");
-            if (mid && state.found[mid]) {
-              btn.classList.add("is-found");
-              var label = btn.getAttribute("aria-label") || "";
-              if (label.indexOf("visited") === -1) {
-                btn.setAttribute("aria-label", label + " (visited)");
-              }
-            }
-          });
-        }
-      },
-      prefersReduced ? 0 : 320
-    );
+    setBehindInert(false);
+    if (state.lastFocus && state.lastFocus.isConnected) state.lastFocus.focus({ preventScroll: true });
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(function () { el.memory.hidden = true; }, Sanctuary.still() ? 0 : 320);
   }
 
   function showPanel(which) {
     if (which === "gate") {
+      if (el.memory.classList.contains("is-open")) closeMemory();
+      updateResume();
       document.body.classList.remove("is-inside");
       document.body.removeAttribute("data-room");
       if (el.exitLabel) el.exitLabel.textContent = "Sanctuary";
@@ -2016,13 +2044,25 @@
 
   function goToRoom(roomId) {
     if (!ROOMS[roomId]) return;
+    if (el.memory.classList.contains("is-open")) closeMemory();
     showPanel("house");
     renderRoom(roomId);
-    if (prefersReduced) {
+    if (Sanctuary.still()) {
       window.scrollTo(0, 0);
     } else {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+  }
+
+  function lastRoom() {
+    var id = Sanctuary.journey("house").room;
+    return ROOMS[id] && id !== "foyer" ? id : null;
+  }
+
+  function updateResume() {
+    var id = lastRoom();
+    if (id) el.btnResume.textContent = "Return to the " + ROOMS[id].name.toLowerCase();
+    Sanctuary.offerReturn(el.btnResume, el.btnEnter, !!id);
   }
 
   function enterHouse() {
@@ -2030,6 +2070,7 @@
   }
 
   /* ---------- Events ---------- */
+  el.btnResume.addEventListener("click", function () { goToRoom(lastRoom()); });
   if (el.btnEnter) el.btnEnter.addEventListener("click", enterHouse);
 
   Object.keys(el.layerBtns).forEach(function (key) {
@@ -2042,7 +2083,6 @@
   });
 
   if (el.headerMute) el.headerMute.addEventListener("click", toggleMute);
-  if (el.barMute) el.barMute.addEventListener("click", toggleMute);
 
   if (el.memoryClose) el.memoryClose.addEventListener("click", closeMemory);
   if (el.memory) {
@@ -2051,7 +2091,7 @@
     });
   }
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && el.memory && !el.memory.hidden) {
+    if (e.key === "Escape" && el.memory.classList.contains("is-open")) {
       e.preventDefault();
       closeMemory();
     }
@@ -2065,7 +2105,12 @@
     }
     showPanel("gate");
     updateAmbientUI();
+    if (h === "resume" && lastRoom()) goToRoom(lastRoom());
   }
+
+  (Sanctuary.journey("house").found || []).forEach(function (id) {
+    if (MEMORIES[id]) state.found[id] = true;
+  });
 
   bootFromHash();
   window.addEventListener("hashchange", function () {
@@ -2073,6 +2118,10 @@
     if (h && ROOMS[h]) goToRoom(h);
     else if (!h) showPanel("gate");
   });
+
+  Sanctuary.onVolume(applyAudio);
+  /* The Back button can restore this page after pagehide faded it out */
+  window.addEventListener("pageshow", function (e) { if (e.persisted) applyAudio(); });
 
   window.addEventListener("pagehide", function () {
     if (audioCtx && masterGain) {
