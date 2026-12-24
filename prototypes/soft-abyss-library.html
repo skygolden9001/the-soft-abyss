@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0c0c0f" />
+  <meta name="description" content="The Library of The Soft Abyss. Three public-domain poems by Poe and a small shelf of soft horror with sensory notes." />
+  <title>Library · The Soft Abyss</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Soft Abyss" />
+  <meta property="og:title" content="Library · The Soft Abyss" />
+  <meta property="og:description" content="The Library of The Soft Abyss. Three public-domain poems by Poe and a small shelf of soft horror with sensory notes." />
+  <meta name="twitter:card" content="summary" />
+  <script src="sanctuary.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" />
+  <style>
+    :root {
+      --bg: #0c0c0f;
+      --surface: #141418;
+      --bg-soft: #1a1a20;
+      --fg: #e8e4df;
+      --muted: #9a9590;
+      --text-tertiary: #87827d;
+      --border: #2a2833;
+      --border-soft: #3d3a4a;
+      --accent: #8b7aa8;
+      --gold: #c9a66b;
+      --font-display: "Literata", "Source Serif 4", Georgia, "Times New Roman", serif;
+      --font-body: Inter, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 8px;
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+      --space-6: 24px; --space-7: 32px; --space-8: 40px; --space-9: 48px; --space-10: 64px;
+      --control-h: 44px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur: 420ms;
+      --max-page: 1120px;
+      --header-h: 64px;
+      --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--accent) 75%, transparent);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100dvh; font-family: var(--font-body); font-size: 16px;
+      line-height: 1.6; color: var(--fg); background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 {
+      margin: 0; font-family: var(--font-display); font-weight: 600;
+      line-height: 1.15; letter-spacing: -0.02em; color: var(--fg);
+    }
+    p { margin: 0; }
+    :focus { outline: none; }
+    :focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: calc(var(--radius) - 2px); }
+
+    .atmosphere { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .atmosphere__haze {
+      position: absolute; inset: -20%;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 0%, color-mix(in srgb, var(--accent) 8%, transparent) 0%, transparent 55%),
+        radial-gradient(ellipse 45% 35% at 12% 80%, color-mix(in srgb, var(--accent) 5%, transparent) 0%, transparent 45%);
+    }
+    .atmosphere__vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 90% 80% at 50% 40%, transparent 30%, color-mix(in srgb, var(--bg) 75%, transparent) 100%);
+    }
+    .site { position: relative; z-index: 1; min-height: 100dvh; display: flex; flex-direction: column; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 40; height: var(--header-h);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    .site-header__inner {
+      width: min(100% - 2 * var(--space-5), var(--max-page));
+      margin-inline: auto; height: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+    }
+    .wordmark {
+      font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em;
+    }
+    .wordmark:hover { color: color-mix(in srgb, var(--fg) 90%, var(--accent)); }
+    .nav-quiet { align-items: center; gap: var(--space-1); }
+    .nav-quiet a {
+      font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em; color: var(--muted);
+      min-height: var(--control-h); display: inline-flex; align-items: center;
+      padding: 0 var(--space-3); border-radius: var(--radius);
+    }
+    .nav-quiet a:hover { color: var(--fg); background: color-mix(in srgb, var(--bg-soft) 80%, transparent); }
+    .nav-quiet a[aria-current="page"] {
+      color: var(--fg); background: color-mix(in srgb, var(--bg-soft) 90%, transparent);
+    }
+
+    main {
+      width: min(100% - 2 * var(--space-5), var(--max-page));
+      margin: 0 auto; padding: var(--space-10) 0 var(--space-9); flex: 1;
+    }
+    .eyebrow {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: var(--space-4);
+    }
+    .page-title {
+      font-size: clamp(2rem, 5vw, 2.75rem); max-width: 16ch; margin-bottom: var(--space-4);
+    }
+    .lede {
+      font-size: 1.0625rem; line-height: 1.65; color: var(--muted);
+      max-width: 58ch; margin-bottom: var(--space-8);
+    }
+
+    .back-row {
+      margin-top: var(--space-9);
+      display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: var(--control-h); padding: 0 var(--space-5);
+      font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.02em;
+      border-radius: var(--radius); border: 1px solid transparent;
+      transition: background var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+    }
+    .btn--ghost {
+      color: var(--fg); border-color: var(--border-soft);
+      background: color-mix(in srgb, var(--surface) 80%, transparent);
+    }
+    .btn--ghost:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); background: var(--bg-soft); }
+    .btn--subtle { color: var(--muted); border-color: transparent; }
+    .btn--subtle:hover { color: var(--fg); background: var(--bg-soft); }
+
+    .site-footer {
+      border-top: 1px solid var(--border); padding: var(--space-7) 0;
+      margin-top: auto;
+    }
+    .site-footer__inner {
+      width: min(100% - 2 * var(--space-5), var(--max-page));
+      margin-inline: auto;
+      display: flex; flex-wrap: wrap; gap: var(--space-5); justify-content: space-between; align-items: flex-start;
+    }
+    .site-footer__brand { font-family: var(--font-display); font-weight: 600; margin-bottom: var(--space-2); }
+    .site-footer__tag { font-size: 0.875rem; color: var(--muted); max-width: 36ch; }
+    .site-footer__nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+    .site-footer__nav a {
+      font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; color: var(--muted);
+      min-height: 36px; display: inline-flex; align-items: center;
+    }
+    .site-footer__nav a:hover { color: var(--fg); }
+
+    .skip-link {
+      position: absolute; left: var(--space-4); top: var(--space-4); z-index: 100;
+      background: var(--surface); border: 1px solid var(--border); color: var(--fg);
+      padding: 0.5rem 0.75rem; border-radius: var(--radius);
+      transform: translateY(-160%); transition: transform var(--dur) var(--ease-out);
+    }
+    .skip-link:focus { transform: none; }
+
+    .shelf-title { font-size: 1.5rem; margin: var(--space-9) 0 var(--space-5); }
+    .shelf-note { color: var(--muted); max-width: 58ch; margin: calc(-1 * var(--space-2)) 0 var(--space-5); }
+    .poem { max-width: 65ch; border-top: 1px solid var(--border); }
+    .poem:last-of-type { border-bottom: 1px solid var(--border); }
+    .poem summary {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-4);
+      padding: var(--space-4) var(--space-2); cursor: pointer; list-style: none;
+    }
+    .poem summary::-webkit-details-marker { display: none; }
+    .poem summary:hover { background: var(--surface); }
+    .poem__title { font-size: 1.2rem; }
+    .poem__meta, .shelf__meta { font-size: 0.8125rem; color: var(--muted); }
+    .poem__text {
+      padding: var(--space-3) var(--space-2) var(--space-7);
+      font-family: var(--font-display); font-size: 1.125rem; line-height: 1.75;
+    }
+    .poem__text p + p { margin-top: 1.4em; }
+    .poem__in { padding-left: 1.5em; }
+    .shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6) var(--space-7); }
+    @media (min-width: 720px) { .shelf { grid-template-columns: 1fr 1fr; } }
+    .shelf li { border-top: 1px solid var(--border); padding-top: var(--space-4); }
+    .shelf__name { font-size: 1.1rem; margin-bottom: var(--space-1); }
+    .shelf__desc { margin-top: var(--space-3); }
+    .shelf__sensory { margin-top: var(--space-2); font-size: 0.875rem; color: var(--muted); }
+  </style>
+  <link rel="stylesheet" href="sanctuary.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__haze"></div>
+    <div class="atmosphere__vignette"></div>
+  </div>
+  <div class="site">
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="wordmark" href="soft-abyss-homepage.html">The Soft Abyss</a>
+        <nav class="nav-quiet" aria-label="Primary">
+          <a href="soft-abyss-homepage.html">Homepage</a>
+          <a href="soft-abyss-experiences.html">Experiences</a>
+          <a href="soft-abyss-mixer.html">Mixer</a>
+          <a href="soft-abyss-library.html" aria-current="page">Library</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="icon-btn nav-toggle needs-js" id="nav-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <nav class="nav-mobile" id="nav-mobile" aria-label="Mobile">
+      <a href="soft-abyss-homepage.html">Homepage</a>
+      <a href="soft-abyss-experiences.html">Experiences</a>
+      <a href="soft-abyss-mixer.html">Mixer</a>
+      <a href="soft-abyss-library.html" aria-current="page">Library</a>
+    </nav>
+
+    <main id="main">
+      <p class="eyebrow">Library</p>
+      <h1 class="page-title">A small shelf</h1>
+      <p class="lede">Three poems by Edgar Allan Poe, in the public domain and complete, then a few recommendations. Open one, or none. Nothing here expects to be finished.</p>
+
+      <section aria-labelledby="poe-title">
+        <h2 class="shelf-title" id="poe-title">Poe, for low light</h2>
+        <details class="poem">
+          <summary><h3 class="poem__title">Alone</h3><span class="poem__meta">Written 1829, published after his death · 22 lines</span></summary>
+          <div class="poem__text"><p>From childhood’s hour I have not been<br />
+As others were—I have not seen<br />
+As others saw—I could not bring<br />
+My passions from a common spring—<br />
+From the same source I have not taken<br />
+My sorrow—I could not awaken<br />
+My heart to joy at the same tone—<br />
+And all I lov’d—<em>I</em> lov’d alone—<br />
+<em>Then</em>—in my childhood—in the dawn<br />
+Of a most stormy life—was drawn<br />
+From ev’ry depth of good and ill<br />
+The mystery which binds me still—<br />
+From the torrent, or the fountain—<br />
+From the red cliff of the mountain—<br />
+From the sun that ’round me roll’d<br />
+In its autumn tint of gold—<br />
+From the lightning in the sky<br />
+As it pass’d me flying by—<br />
+From the thunder, and the storm—<br />
+And the cloud that took the form<br />
+(When the rest of Heaven was blue)<br />
+Of a demon in my view—</p></div>
+        </details>
+        <details class="poem">
+          <summary><h3 class="poem__title">A Dream Within a Dream</h3><span class="poem__meta">1849 · 24 lines</span></summary>
+          <div class="poem__text"><p>Take this kiss upon the brow!<br />
+And, in parting from you now,<br />
+Thus much let me avow—<br />
+You are not wrong, who deem<br />
+That my days have been a dream;<br />
+Yet if hope has flown away<br />
+In a night, or in a day,<br />
+In a vision, or in none,<br />
+Is it therefore the less <em>gone?</em><br />
+<em>All</em> that we see or seem<br />
+Is but a dream within a dream.</p><p>I stand amid the roar<br />
+Of a surf-tormented shore,<br />
+And I hold within my hand<br />
+Grains of the golden sand—<br />
+How few! yet how they creep<br />
+Through my fingers to the deep,<br />
+While I weep—while I weep!<br />
+O God! can I not grasp<br />
+Them with a tighter clasp?<br />
+O God! can I not save<br />
+<em>One</em> from the pitiless wave?<br />
+Is <em>all</em> that we see or seem<br />
+But a dream within a dream?</p></div>
+        </details>
+        <details class="poem">
+          <summary><h3 class="poem__title">Eldorado</h3><span class="poem__meta">1849 · 24 lines</span></summary>
+          <div class="poem__text"><p><span class="poem__in">Gaily bedight,</span><br />
+<span class="poem__in">A gallant knight,</span><br />
+In sunshine and in shadow,<br />
+<span class="poem__in">Had journeyed long,</span><br />
+<span class="poem__in">Singing a song,</span><br />
+In search of Eldorado.</p><p><span class="poem__in">But he grew old—</span><br />
+<span class="poem__in">This knight so bold—</span><br />
+And o’er his heart a shadow<br />
+<span class="poem__in">Fell as he found</span><br />
+<span class="poem__in">No spot of ground</span><br />
+That looked like Eldorado.</p><p><span class="poem__in">And, as his strength</span><br />
+<span class="poem__in">Failed him at length,</span><br />
+He met a pilgrim shadow—<br />
+<span class="poem__in">“Shadow,” said he,</span><br />
+<span class="poem__in">“Where can it be—</span><br />
+This land of Eldorado?”</p><p><span class="poem__in">“Over the Mountains</span><br />
+<span class="poem__in">Of the Moon,</span><br />
+Down the Valley of the Shadow,<br />
+<span class="poem__in">Ride, boldly ride,”</span><br />
+<span class="poem__in">The shade replied,—</span><br />
+“If you seek for Eldorado!”</p></div>
+        </details>
+      </section>
+
+      <section aria-labelledby="watch-title">
+        <h2 class="shelf-title" id="watch-title">Soft horror, kept nearby</h2>
+        <p class="shelf-note">These helped shape the sanctuary. Most are louder than it is, so each carries a sensory note. The notes are a guide, not a full list. If flashing light can harm you, check the service’s own warning first.</p>
+        <ul class="shelf">
+          <li>
+            <h3 class="shelf__name">The Haunting of Hill House</h3>
+            <p class="shelf__meta">Series · 2018</p>
+            <p class="shelf__desc">A family, a house, and the grief that lives in both.</p>
+            <p class="shelf__sensory">Sensory: Frequent jump scares, some severe, and strobe-like flashes. Suicide shown on screen, child death, heroin addiction.</p>
+          </li>
+          <li>
+            <h3 class="shelf__name">The Nightmare Before Christmas</h3>
+            <p class="shelf__meta">Film · 1993</p>
+            <p class="shelf__desc">Stop-motion warmth from a town that means well.</p>
+            <p class="shelf__sensory">Sensory: Short, musical, and mild. Some busy songs and cartoon menace.</p>
+          </li>
+          <li>
+            <h3 class="shelf__name">Archive 81</h3>
+            <p class="shelf__meta">Series · 2022</p>
+            <p class="shelf__desc">An archivist restores fire-damaged tapes and starts to hear a building.</p>
+            <p class="shelf__sensory">Sensory: Tape static and distortion, cult ritual, jump scares, some violence. Cancelled after one season, so it ends unresolved.</p>
+          </li>
+          <li>
+            <h3 class="shelf__name">Severance</h3>
+            <p class="shelf__meta">Series · 2022 onward</p>
+            <p class="shelf__desc">Office workers whose work selves never go home.</p>
+            <p class="shelf__sensory">Sensory: Carries a flashing-light warning. Bright white rooms, long tension, confinement, coercion. A suicide attempt is shown.</p>
+          </li>
+          <li>
+            <h3 class="shelf__name">Dark</h3>
+            <p class="shelf__meta">Series · 2017–2020</p>
+            <p class="shelf__desc">A German town, a cave, and families folded through time.</p>
+            <p class="shelf__sensory">Sensory: Opens with a suicide, and more follow. Missing and dead children, violence, occasional jump scares. In German, with a dense plot.</p>
+          </li>
+        </ul>
+      </section>
+
+      <div class="back-row">
+        <a class="btn btn--ghost" href="soft-abyss-experiences.html">Browse the experiences</a>
+        <a class="btn btn--subtle" href="soft-abyss-mixer.html">Open the mixer</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div>
+          <p class="site-footer__brand">The Soft Abyss</p>
+          <p class="site-footer__tag">Keep the lights low. Return when you need quiet rooms.</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Footer">
+          <a href="soft-abyss-homepage.html">Homepage</a>
+          <a href="soft-abyss-experiences.html">Experiences</a>
+          <a href="soft-abyss-mixer.html">Mixer</a>
+          <a href="soft-abyss-library.html" aria-current="page">Library</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

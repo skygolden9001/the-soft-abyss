@@ -1,0 +1,171 @@
+/* The Soft Abyss — behaviour shared by every room.
+   Loaded synchronously in <head> so comfort settings apply before first paint
+   and page scripts can rely on window.Sanctuary. Everything stays on this device. */
+(function () {
+  "use strict";
+
+  var COMFORT_KEY = "soft-abyss-comfort-v1";
+  var DEFAULT_VOLUME = 70;
+
+  var root = document.documentElement;
+  var motionQuery = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)")
+    : { matches: false };
+  var volumeListeners = [];
+
+  function read(key) {
+    try {
+      var value = JSON.parse(localStorage.getItem(key));
+      return value && typeof value === "object" ? value : {};
+    } catch (e) { return {}; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage closed */ }
+  }
+
+  var saved = read(COMFORT_KEY);
+  var comfort = {
+    dim: saved.dim === true,
+    still: saved.still === true,
+    large: saved.large === true,
+    volume: typeof saved.volume === "number" && isFinite(saved.volume)
+      ? Math.max(0, Math.min(100, saved.volume))
+      : DEFAULT_VOLUME
+  };
+
+  function isStill() { return comfort.still || motionQuery.matches; }
+
+  function applyComfort() {
+    root.classList.toggle("sa-dim", comfort.dim);
+    root.classList.toggle("sa-still", isStill());
+    root.classList.toggle("sa-large", comfort.large);
+  }
+
+  window.Sanctuary = {
+    still: isStill,
+    /* Multiplier on each room's own level; 1 at the default volume. */
+    volume: function () { return comfort.volume / DEFAULT_VOLUME; },
+    onVolume: function (fn) { volumeListeners.push(fn); }
+  };
+
+  root.classList.add("js");
+  applyComfort();
+
+  /* ---------- Comfort panel ---------- */
+  var SWITCHES = [
+    { key: "dim", label: "Lower stimulation", note: "Softer colour, no grain or glow" },
+    { key: "still", label: "Hold still", note: "No fades or movement" },
+    { key: "large", label: "Larger text", note: "Everything a little bigger" }
+  ];
+
+  function buildComfort() {
+    var actions = document.querySelector(".header-actions");
+    if (!actions) return;
+
+    var wrap = document.createElement("div");
+    wrap.className = "comfort";
+    wrap.innerHTML =
+      '<button type="button" class="icon-btn" id="comfort-toggle" aria-expanded="false" aria-controls="comfort-panel" aria-label="Comfort settings" title="Comfort settings">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>' +
+      "</button>" +
+      '<div class="comfort__panel" id="comfort-panel" role="group" aria-label="Comfort settings" hidden>' +
+        '<p class="comfort__title">Comfort</p>' +
+        SWITCHES.map(function (s) {
+          return '<button type="button" class="comfort__row" role="switch" data-comfort="' + s.key + '">' +
+            '<span><span class="comfort__label">' + s.label + '</span><span class="comfort__note">' + s.note + "</span></span>" +
+            '<span class="comfort__track" aria-hidden="true"></span></button>';
+        }).join("") +
+        (volumeListeners.length
+          ? '<label class="comfort__volume"><span class="comfort__label">Volume</span>' +
+            '<input type="range" min="0" max="100" step="1" id="comfort-volume"></label>'
+          : "") +
+        '<p class="comfort__foot">Remembered on this device only.</p>' +
+      "</div>";
+    actions.insertBefore(wrap, actions.firstChild);
+
+    var toggle = wrap.querySelector("#comfort-toggle");
+    var panel = wrap.querySelector("#comfort-panel");
+
+    function setOpen(open) {
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+    function sync() {
+      wrap.querySelectorAll("[data-comfort]").forEach(function (row) {
+        var key = row.getAttribute("data-comfort");
+        var fromDevice = key === "still" && motionQuery.matches;
+        row.setAttribute("aria-checked", String(comfort[key] || fromDevice));
+        row.disabled = fromDevice;
+        if (key === "still") {
+          row.querySelector(".comfort__note").textContent =
+            fromDevice ? "Already set by your device" : SWITCHES[1].note;
+        }
+      });
+    }
+
+    toggle.addEventListener("click", function () { setOpen(panel.hidden); });
+    wrap.querySelectorAll("[data-comfort]").forEach(function (row) {
+      row.addEventListener("click", function () {
+        var key = row.getAttribute("data-comfort");
+        comfort[key] = !comfort[key];
+        write(COMFORT_KEY, comfort);
+        applyComfort();
+        sync();
+      });
+    });
+    var volume = wrap.querySelector("#comfort-volume");
+    if (volume) {
+      volume.value = String(comfort.volume);
+      volume.addEventListener("input", function () {
+        comfort.volume = Number(volume.value);
+        write(COMFORT_KEY, comfort);
+        volumeListeners.forEach(function (fn) { fn(); });
+      });
+    }
+    wrap.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !panel.hidden) {
+        e.stopPropagation();
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    wrap.addEventListener("focusout", function (e) {
+      if (e.relatedTarget && !wrap.contains(e.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener("click", function (e) {
+      if (!wrap.contains(e.target)) setOpen(false);
+    });
+    if (motionQuery.addEventListener) {
+      motionQuery.addEventListener("change", function () { applyComfort(); sync(); });
+    }
+    sync();
+  }
+
+  /* ---------- Small-screen menu ---------- */
+  function wireMenu() {
+    var toggle = document.getElementById("nav-toggle");
+    var menu = document.getElementById("nav-mobile");
+    if (!toggle || !menu) return;
+    function setOpen(open) {
+      menu.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    toggle.addEventListener("click", function () { setOpen(!menu.classList.contains("is-open")); });
+    menu.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("click", function (e) {
+      if (!menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("is-open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    buildComfort();
+    wireMenu();
+  });
+})();

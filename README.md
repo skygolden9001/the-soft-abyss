@@ -19,6 +19,7 @@ High-fidelity interactive HTML, dark theme only:
 | [`prototypes/soft-abyss-tape-07.html`](./prototypes/soft-abyss-tape-07.html) | Experience: Tape 07 — The Quiet Frequency |
 | [`prototypes/soft-abyss-house-that-remembers.html`](./prototypes/soft-abyss-house-that-remembers.html) | Experience: The House That Remembers |
 | [`prototypes/soft-abyss-letter-from-the-edge.html`](./prototypes/soft-abyss-letter-from-the-edge.html) | Experience: A Letter from the Edge |
+| [`prototypes/soft-abyss-library.html`](./prototypes/soft-abyss-library.html) | Library: public-domain Poe and soft-horror recommendations |
 
 Open any file in a browser. Audio is always user-initiated.
 
