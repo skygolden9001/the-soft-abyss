@@ -7,6 +7,7 @@
   var COMFORT_KEY = "soft-abyss-comfort-v1";
   var JOURNEY_KEY = "soft-abyss-journey-v1";
   var DEFAULT_VOLUME = 70;
+  var ENDINGS_TOTAL = 5;
   var MEMORIES_TOTAL = 15;
   var FOLDS_TOTAL = 8;
 
@@ -213,6 +214,70 @@
     });
   }
 
+  /* ---------- Traces of earlier visits, shown on experience cards ---------- */
+  function traceFor(room) {
+    var j = window.Sanctuary.journey(room);
+    var parts = [];
+    if (room === "tape") {
+      if (isPaused(room)) parts.push("Paused mid-tape");
+      if (j.endings && j.endings.length) parts.push(j.endings.length + " of " + ENDINGS_TOTAL + " endings heard");
+    } else if (room === "house") {
+      if (j.found && j.found.length) parts.push(j.found.length + " of " + MEMORIES_TOTAL + " details remembered");
+    } else if (room === "letter") {
+      if (isPaused(room)) parts.push("Paused at fold " + j.layer + " of " + FOLDS_TOTAL);
+      if (j.complete) parts.push("Read to the signature");
+    }
+    return parts.join(" · ");
+  }
+
+  /* "#resume" asks the room to open where it was left. */
+  function offerCard(card, room) {
+    var link = card.querySelector(".exp-card__title a");
+    var cta = card.querySelector(".exp-card__cta");
+    if (!cta.dataset.start) cta.dataset.start = cta.textContent;
+    link.href = ROOMS[room].href + (isPaused(room) ? "#resume" : "");
+    cta.textContent = isPaused(room) ? "Continue" : cta.dataset.start;
+  }
+
+  function offerHero() {
+    var link = document.getElementById("hero-return");
+    if (!link) return;
+    var latest = Object.keys(ROOMS).filter(isPaused).sort(function (a, b) {
+      return (journey(b).at || 0) - (journey(a).at || 0);
+    })[0];
+    window.Sanctuary.offerReturn(link, document.getElementById("hero-enter"), !!latest);
+    if (latest) {
+      link.href = ROOMS[latest].href + "#resume";
+      link.textContent = "Continue " + ROOMS[latest].name;
+    }
+  }
+
+  function showTraces() {
+    var any = false;
+    document.querySelectorAll("[data-journey]").forEach(function (node) {
+      var text = traceFor(node.getAttribute("data-journey"));
+      node.textContent = text;
+      node.hidden = !text;
+      any = any || !!text;
+      offerCard(node.closest(".exp-card"), node.getAttribute("data-journey"));
+    });
+    offerHero();
+    var forget = document.getElementById("forget-journey");
+    if (forget) forget.hidden = !any;
+  }
+
+  function wireForget() {
+    var forget = document.getElementById("forget-journey");
+    if (!forget) return;
+    forget.querySelector("button").addEventListener("click", function () {
+      try { localStorage.removeItem(JOURNEY_KEY); } catch (e) { /* storage closed */ }
+      showTraces();
+      var main = document.getElementById("main");
+      main.setAttribute("tabindex", "-1");
+      main.focus({ preventScroll: true });
+    });
+  }
+
   /* The speaker's tooltip says what pressing it will do. */
   function wireSpeaker() {
     var speaker = document.getElementById("header-mute");
@@ -228,5 +293,9 @@
     buildComfort();
     wireSpeaker();
     wireMenu();
+    wireForget();
+    showTraces();
   });
+  /* Returning with the Back button restores the old page as it was; refresh the traces. */
+  window.addEventListener("pageshow", function (e) { if (e.persisted) showTraces(); });
 })();

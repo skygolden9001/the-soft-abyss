@@ -83,6 +83,20 @@ html.sa-still *, html.sa-still *::before, html.sa-still *::after {
 .gate > .session-chips { margin-bottom: var(--space-5); }
 .gate__actions { margin-bottom: var(--space-7); }
 
+/* ---------- Experience cards: the whole card is one link ---------- */
+.exp-card { position: relative; }
+.exp-card__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+@media (max-width: 719px) { .exp-card__visual { aspect-ratio: 16 / 5; } }
+
+/* ---------- Traces of earlier visits ---------- */
+.trace { font-size: 0.8125rem; line-height: 1.5; color: var(--gold); }
+.forget { margin-top: var(--space-6); font-size: 0.8125rem; color: var(--text-tertiary); }
+.forget button {
+  font: inherit; color: var(--muted); background: none; border: 0; padding: var(--space-2); cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.forget button:hover { color: var(--fg); }
+
 .exit-link { white-space: nowrap; }
 @media (max-width: 479px) { .header-left > [id^="header-"] { display: none; } }
 
