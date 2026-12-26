@@ -103,6 +103,10 @@ Small / Meta:       0.8125–0.875rem
 - Clear, persistent mute control.
 - Volume preference remembered in localStorage.
 - Rooms sit at a similar, soft loudness, so moving between them never brings a jump in volume.
+- All sound is generated in the browser by `prototypes/sanctuary-sound.js`; there are no audio files. Every musical layer is tuned to a low E (41.2 Hz) and follows the same chords, so any combination agrees.
+- A scene is a set of layer levels, such as `{ rain: 0.4, piano: 0.3 }`. Scenes follow the story and cross-fade over a few seconds.
+- Say in words what can be heard, for anyone reading rather than listening.
+- “Lower stimulation” also softens the high end of the sound.
 - Mixing is intentional and professional even with a small stem set.
 - The Ambient Sanctuary Mixer is a first-class citizen of the design system — its UI must feel as calm and crafted as the rest of the site.
 

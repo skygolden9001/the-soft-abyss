@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0c0c0f" />
-  <meta name="description" content="Ambient Sanctuary Mixer — layered soundscape for The Soft Abyss. Low stimulation by default. Never autoplays. Shareable state." />
+  <meta name="description" content="Seven quiet layers in one key: piano, rain, fire, a slow beat, and a low E. Mix them for reading or sleep, and share the result as a link." />
   <title>Ambient Sanctuary Mixer — The Soft Abyss</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Soft Abyss" />
   <meta property="og:title" content="Ambient Sanctuary Mixer — The Soft Abyss" />
-  <meta property="og:description" content="Ambient Sanctuary Mixer — layered soundscape for The Soft Abyss. Low stimulation by default. Never autoplays. Shareable state." />
+  <meta property="og:description" content="Seven quiet layers in one key: piano, rain, fire, a slow beat, and a low E. Mix them for reading or sleep, and share the result as a link." />
   <meta name="twitter:card" content="summary" />
   <script src="sanctuary.js"></script>
+  <script src="sanctuary-sound.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" />
@@ -986,7 +987,7 @@
       </div>
 
       <aside class="footnote" aria-label="Sensory notes">
-        <p>Sensory: soft drones and filtered noise. Nothing jumps, and every change fades in.</p>
+        <p>Everything here is made in your browser as it plays, so it never loops. All seven layers are in the same key.</p>
         <p>Your mix is kept on this device only.</p>
       </aside>
     </main>
@@ -1017,45 +1018,23 @@
 
     var STORAGE_KEY = "soft-abyss-mixer-v1";
 
+    /* layers says which parts of the shared sound engine a slider moves */
     var STEM_DEFS = [
-      {
-        id: "lofi",
-        name: "LoFi",
-        desc: "Warm bed, soft edges — a quiet pulse under the room.",
-        defaultVol: 42
-      },
-      {
-        id: "synthwave",
-        name: "Synthwave",
-        desc: "Distant haze, detuned and low. Nostalgia without neon.",
-        defaultVol: 18
-      },
-      {
-        id: "drones",
-        name: "Soft drones",
-        desc: "Slow sine weight. The floor of the sanctuary.",
-        defaultVol: 28
-      },
-      {
-        id: "environmental",
-        name: "Environmental",
-        desc: "Rain room, soft weather — air moving somewhere nearby.",
-        defaultVol: 35
-      },
-      {
-        id: "cosmic",
-        name: "Light cosmic",
-        desc: "A thin shimmer at the edge of hearing. Gentle dread, held far.",
-        defaultVol: 12
-      }
+      { id: "piano", name: "Piano", desc: "A felt-damped upright in the next room, thinking.", defaultVol: 40, layers: { piano: 1 } },
+      { id: "lofi", name: "LoFi", desc: "Soft keys and brushes through a slightly uneven tape.", defaultVol: 0, layers: { lofi: 1 } },
+      { id: "synthwave", name: "Synthwave", desc: "Slow arpeggios, a long way off. Nostalgia without neon.", defaultVol: 0, layers: { synth: 1 } },
+      { id: "drones", name: "The low note", desc: "E.’s note, 41.2 hertz, with slow strings above it.", defaultVol: 30, layers: { hum: 0.7, pad: 0.8 } },
+      { id: "environmental", name: "Rain", desc: "Rain on the roof, some wind, and a gutter that drips.", defaultVol: 45, layers: { rain: 1, wind: 0.35 } },
+      { id: "hearth", name: "Fire", desc: "Apple wood, mostly. It crackles more than it roars.", defaultVol: 30, layers: { fire: 1 } },
+      { id: "cosmic", name: "Light cosmic", desc: "Far bells, and now and then something turning over.", defaultVol: 10, layers: { cosmic: 1 } }
     ];
 
     var PRESETS = [
-      { name: "Calm default", vols: { lofi: 42, synthwave: 18, drones: 28, environmental: 35, cosmic: 12 } },
-      { name: "Rain room", vols: { lofi: 8, synthwave: 0, drones: 18, environmental: 72, cosmic: 0 } },
-      { name: "Late archive", vols: { lofi: 62, synthwave: 10, drones: 20, environmental: 20, cosmic: 0 } },
-      { name: "Distant synths", vols: { lofi: 20, synthwave: 52, drones: 26, environmental: 8, cosmic: 14 } },
-      { name: "Edge of the map", vols: { lofi: 0, synthwave: 8, drones: 54, environmental: 14, cosmic: 40 } }
+      { name: "The sitting room", vols: { piano: 40, lofi: 0, synthwave: 0, drones: 30, environmental: 45, hearth: 30, cosmic: 10 } },
+      { name: "Rain room", vols: { piano: 0, lofi: 0, synthwave: 0, drones: 15, environmental: 80, hearth: 0, cosmic: 0 } },
+      { name: "Late archive", vols: { piano: 0, lofi: 65, synthwave: 0, drones: 10, environmental: 35, hearth: 0, cosmic: 0 } },
+      { name: "Distant synths", vols: { piano: 0, lofi: 25, synthwave: 55, drones: 25, environmental: 15, hearth: 0, cosmic: 15 } },
+      { name: "Edge of the map", vols: { piano: 15, lofi: 0, synthwave: 0, drones: 65, environmental: 15, hearth: 0, cosmic: 55 } }
     ];
 
     var state = {
@@ -1070,9 +1049,6 @@
       state.stems[s.id] = { vol: s.defaultVol, mute: false };
     });
 
-    var audioCtx = null;
-    var masterGain = null;
-    var stemNodes = {}; /* id -> { gain, dispose? } */
     var urlWriteTimer = null;
     var storageTimer = null;
 
@@ -1117,7 +1093,8 @@
       if (obj.stems && typeof obj.stems === "object") {
         STEM_DEFS.forEach(function (s) {
           var t = obj.stems[s.id];
-          if (!t) return;
+          /* A mix saved before this layer existed should sound the way it did */
+          if (!t) { state.stems[s.id].vol = 0; return; }
           if (typeof t.vol === "number") state.stems[s.id].vol = clamp(Math.round(t.vol), 0, 100);
           if (typeof t.mute === "boolean") state.stems[s.id].mute = t.mute;
         });
@@ -1157,6 +1134,7 @@
       if (params.g !== undefined) state.globalMute = params.g === "1" || params.g === "true";
       if (params.r !== undefined) state.richer = params.r === "1" || params.r === "true";
       if (params.s) {
+        STEM_DEFS.forEach(function (s) { state.stems[s.id].vol = 0; });
         params.s.split(",").forEach(function (chunk) {
           var bits = chunk.split(":");
           if (bits.length < 2) return;
@@ -1236,194 +1214,25 @@
       }
     }
 
-    /* ---------- Audio graph ---------- */
-    function createNoiseBuffer(ctx, seconds, color) {
-      var len = Math.floor(ctx.sampleRate * seconds);
-      var buffer = ctx.createBuffer(1, len, ctx.sampleRate);
-      var data = buffer.getChannelData(0);
-      var last = 0;
-      for (var i = 0; i < len; i++) {
-        var white = Math.random() * 2 - 1;
-        if (color === "brown") {
-          last = (last + 0.02 * white) / 1.02;
-          data[i] = last * 3.5;
-        } else if (color === "pink") {
-          /* simple-ish pink approximation */
-          last = 0.98 * last + 0.02 * white;
-          data[i] = (white + last) * 0.5;
-        } else {
-          data[i] = white;
-        }
-      }
-      return buffer;
-    }
+    /* ---------- Sound ---------- */
+    var sound = SanctuarySound.open({ level: 0, ownVolume: true });
 
-    function rampGain(g, value, t) {
-      if (!g || !audioCtx) return;
-      var now = audioCtx.currentTime;
-      var time = t != null ? t : Sanctuary.still() ? 0.04 : 0.45;
-      g.gain.cancelScheduledValues(now);
-      g.gain.setValueAtTime(g.gain.value, now);
-      g.gain.linearRampToValueAtTime(value, now + time);
-    }
-
-    function buildStem(id) {
-      if (!audioCtx || !masterGain || stemNodes[id]) return;
-      var g = audioCtx.createGain();
-      g.gain.value = 0;
-      g.connect(masterGain);
-
-      var disposables = [];
-      var lfo = null;
-      var lfoGain = null;
-
-      function addOsc(freq, type, gainVal, detune) {
-        var osc = audioCtx.createOscillator();
-        var og = audioCtx.createGain();
-        var filter = audioCtx.createBiquadFilter();
-        osc.type = type || "sine";
-        osc.frequency.value = freq;
-        if (detune) osc.detune.value = detune;
-        filter.type = "lowpass";
-        filter.frequency.value = 800;
-        filter.Q.value = 0.5;
-        og.gain.value = gainVal;
-        osc.connect(filter);
-        filter.connect(og);
-        og.connect(g);
-        osc.start();
-        disposables.push(osc, og, filter);
-        return { osc: osc, gain: og, filter: filter };
-      }
-
-      function addNoise(color, filterFreq, gainVal, type) {
-        var src = audioCtx.createBufferSource();
-        src.buffer = createNoiseBuffer(audioCtx, 3, color);
-        src.loop = true;
-        var filter = audioCtx.createBiquadFilter();
-        filter.type = type || "lowpass";
-        filter.frequency.value = filterFreq;
-        filter.Q.value = 0.4;
-        var ng = audioCtx.createGain();
-        ng.gain.value = gainVal;
-        src.connect(filter);
-        filter.connect(ng);
-        ng.connect(g);
-        src.start();
-        disposables.push(src, filter, ng);
-        return { src: src, filter: filter, gain: ng };
-      }
-
-      if (id === "lofi") {
-        addNoise("pink", 900, 0.07, "lowpass");
-        addOsc(98, "triangle", 0.035, -8);
-        addOsc(147, "sine", 0.02, 5);
-        /* subtle amplitude wobble via LFO on a low sine */
-        var bed = addOsc(55, "sine", 0.04, 0);
-        lfo = audioCtx.createOscillator();
-        lfoGain = audioCtx.createGain();
-        lfo.frequency.value = 0.12;
-        lfoGain.gain.value = 0.012;
-        lfo.connect(lfoGain);
-        lfoGain.connect(bed.gain.gain);
-        lfo.start();
-        disposables.push(lfo, lfoGain);
-      } else if (id === "synthwave") {
-        var a = addOsc(110, "sawtooth", 0.018, -12);
-        var b = addOsc(165, "square", 0.01, 7);
-        a.filter.frequency.value = 480;
-        b.filter.frequency.value = 360;
-        addOsc(55, "triangle", 0.02, 0);
-        lfo = audioCtx.createOscillator();
-        lfoGain = audioCtx.createGain();
-        lfo.frequency.value = 0.07;
-        lfoGain.gain.value = 80;
-        lfo.connect(lfoGain);
-        lfoGain.connect(a.filter.frequency);
-        lfo.start();
-        disposables.push(lfo, lfoGain);
-      } else if (id === "drones") {
-        addOsc(48, "sine", 0.08, 0);
-        addOsc(72, "sine", 0.045, 4);
-        addOsc(96, "triangle", 0.02, -6);
-        addOsc(144, "sine", 0.012, 2);
-      } else if (id === "environmental") {
-        addNoise("brown", 420, 0.11, "lowpass");
-        addNoise("white", 1800, 0.018, "bandpass");
-        var drip = addNoise("pink", 2400, 0.012, "highpass");
-        if (drip && drip.filter) drip.filter.Q.value = 0.3;
-      } else if (id === "cosmic") {
-        addOsc(330, "sine", 0.012, 0);
-        addOsc(495, "sine", 0.008, 11);
-        addOsc(660, "triangle", 0.005, -9);
-        addNoise("pink", 3200, 0.008, "highpass");
-        lfo = audioCtx.createOscillator();
-        lfoGain = audioCtx.createGain();
-        lfo.frequency.value = 0.05;
-        lfoGain.gain.value = 0.006;
-        var shimmer = addOsc(880, "sine", 0.006, 0);
-        lfo.connect(lfoGain);
-        lfoGain.connect(shimmer.gain.gain);
-        lfo.start();
-        disposables.push(lfo, lfoGain);
-      }
-
-      stemNodes[id] = { gain: g, disposables: disposables };
-      applyStemGain(id);
-    }
-
-    function ensureAudio() {
-      if (audioCtx) return true;
-      var Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return false;
-      audioCtx = new Ctx();
-      masterGain = audioCtx.createGain();
-      masterGain.gain.value = 0;
-      masterGain.connect(audioCtx.destination);
+    function applyStems() {
+      var levels = {};
       STEM_DEFS.forEach(function (s) {
-        buildStem(s.id);
+        var t = state.stems[s.id];
+        if (t.mute || !t.vol) return;
+        Object.keys(s.layers).forEach(function (layer) {
+          levels[layer] = t.vol / 100 * s.layers[layer] * (state.richer ? 1.12 : 1);
+        });
       });
-      applyMasterGain();
-      return true;
+      sound.scene(levels, 0.6);
     }
 
-    function stemEffectiveLevel(id) {
-      var t = state.stems[id];
-      if (!t || t.mute) return 0;
-      /* Per-stem max kept soft; richer boosts slightly */
-      var base = (t.vol / 100) * 0.55;
-      if (state.richer) base *= 1.12;
-      return base;
-    }
-
-    function applyStemGain(id) {
-      var node = stemNodes[id];
-      if (!node) return;
-      var level = state.playing ? stemEffectiveLevel(id) : 0;
-      rampGain(node.gain, level);
-    }
-
-    function applyAllStemGains() {
-      STEM_DEFS.forEach(function (s) {
-        applyStemGain(s.id);
-      });
-    }
-
-    function applyMasterGain() {
-      if (!masterGain) return;
+    function applyMaster(seconds) {
       /* Touching the volume or mute mid-fade means someone is still here */
       if (resting) armRest();
-      var level = 0;
-      if (state.playing && !state.globalMute) {
-        level = (state.master / 100) * 0.35;
-        if (state.richer) level *= 1.08;
-      }
-      rampGain(masterGain, level);
-    }
-
-    function applyAllAudio() {
-      applyMasterGain();
-      applyAllStemGains();
+      sound.setLevel(state.globalMute ? 0 : state.master / 100 * 1.6, seconds);
     }
 
     /* ---------- UI sync ---------- */
@@ -1456,7 +1265,7 @@
       } else if (state.globalMute) {
         el.statusText.textContent = "The mix is ready, but the room is muted.";
       } else {
-        el.statusText.textContent = "A layered sanctuary holds the air.";
+        el.statusText.textContent = "You can hear " + STEM_DEFS.filter(function (s) { return state.stems[s.id].vol && !state.stems[s.id].mute; }).map(function (s) { return s.name === "LoFi" ? s.name : s.name.toLowerCase(); }).join(", ") + ".";
       }
     }
 
@@ -1534,7 +1343,7 @@
             state.stems[s.id] = { vol: preset.vols[s.id], mute: false };
             updateStemUI(s.id);
           });
-          applyAllStemGains();
+          applyStems();
           mixChanged();
           if (!state.playing) el.statusText.textContent = preset.name + " is ready. Invite sound to hear it.";
         });
@@ -1555,6 +1364,7 @@
 
     function mixChanged() {
       updatePresets();
+      updateStatus();
       schedulePersist();
       scheduleUrlWrite();
     }
@@ -1611,7 +1421,7 @@
             setSliderFill(slider, v);
             var val = row.querySelector(".stem__val");
             if (val) val.textContent = String(v);
-            applyStemGain(s.id);
+            applyStems();
             mixChanged();
           });
         }
@@ -1619,7 +1429,7 @@
           muteBtn.addEventListener("click", function () {
             state.stems[s.id].mute = !state.stems[s.id].mute;
             updateStemUI(s.id);
-            applyStemGain(s.id);
+            applyStems();
             mixChanged();
           });
         }
@@ -1651,7 +1461,7 @@
 
     function beginRest() {
       resting = true;
-      rampGain(masterGain, 0, REST_FADE);
+      sound.setLevel(0, REST_FADE);
       restTimer = setTimeout(function () {
         resting = false;
         releaseSound();
@@ -1661,14 +1471,9 @@
 
     /* ---------- Actions ---------- */
     function inviteSound() {
-      if (!ensureAudio()) {
-        if (el.statusText) {
-          el.statusText.textContent = "This browser cannot open the audio room.";
-        }
+      if (!sound.supported) {
+        el.statusText.textContent = "This browser cannot open the audio room.";
         return;
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
       }
       state.playing = true;
       armRest();
@@ -1676,7 +1481,9 @@
         /* inviting sound opens the mute as well — user intent is clear */
         state.globalMute = false;
       }
-      applyAllAudio();
+      applyStems();
+      applyMaster();
+      sound.start();
       updateAllUI();
       schedulePersist();
       scheduleUrlWrite();
@@ -1685,7 +1492,7 @@
     function releaseSound() {
       state.playing = false;
       armRest();
-      applyAllAudio();
+      sound.stop();
       updateAllUI();
       schedulePersist();
       scheduleUrlWrite();
@@ -1699,7 +1506,7 @@
     function setGlobalMute(next) {
       state.globalMute = !!next;
       /* Mute never starts audio; unmute while not playing stays silent until invite */
-      applyMasterGain();
+      applyMaster();
       updateMuteUI();
       updateStatus();
       schedulePersist();
@@ -1719,7 +1526,8 @@
         state.stems[s.id] = { vol: s.defaultVol, mute: false };
       });
       /* Keep playing and mute as they are so levels apply calmly if sound is already invited */
-      applyAllAudio();
+      applyMaster();
+      applyStems();
       updateAllUI();
       STEM_DEFS.forEach(function (s) {
         updateStemUI(s.id);
@@ -1727,7 +1535,7 @@
       schedulePersist();
       scheduleUrlWrite();
       if (el.shareFeedback) {
-        el.shareFeedback.textContent = "Returned to the calm default mix.";
+        el.shareFeedback.textContent = "Back to the sitting room.";
         el.shareFeedback.classList.add("is-ok");
       }
     }
@@ -1735,7 +1543,8 @@
     function toggleRicher() {
       state.richer = !state.richer;
       updateRicherUI();
-      applyAllAudio();
+      applyMaster();
+      applyStems();
       schedulePersist();
       scheduleUrlWrite();
     }
@@ -1783,7 +1592,7 @@
       if (el.headerMute) el.headerMute.addEventListener("click", toggleGlobalMute);
       el.restSelect.addEventListener("change", function () {
         armRest();
-        applyMasterGain();
+        applyMaster();
       });
       if (el.resetBtn) el.resetBtn.addEventListener("click", resetToCalm);
       if (el.richerToggle) el.richerToggle.addEventListener("click", toggleRicher);
@@ -1794,7 +1603,7 @@
         el.masterSlider.addEventListener("input", function () {
           state.master = clamp(parseIntSafe(el.masterSlider.value, 60), 0, 100);
           updateMasterUI();
-          applyMasterGain();
+          applyMaster();
           schedulePersist();
           scheduleUrlWrite();
         });
@@ -1803,7 +1612,8 @@
       window.addEventListener("hashchange", function () {
         if (window.location.hash && window.location.hash.length > 1) {
           if (!decodeState(window.location.hash)) return;
-          applyAllAudio();
+          applyMaster();
+      applyStems();
           updateAllUI();
           STEM_DEFS.forEach(function (s) {
             updateStemUI(s.id);

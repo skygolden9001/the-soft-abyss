@@ -22,6 +22,7 @@
     ? window.matchMedia("(prefers-reduced-motion: reduce)")
     : { matches: false };
   var volumeListeners = [];
+  var dimListeners = [];
 
   function read(key) {
     try {
@@ -73,6 +74,8 @@
     still: isStill,
     /* Multiplier on each room's own level; 1 at the default volume. */
     volume: function () { return comfort.volume / DEFAULT_VOLUME; },
+    dim: function () { return comfort.dim; },
+    onDim: function (fn) { dimListeners.push(fn); },
     onVolume: function (fn) { volumeListeners.push(fn); },
     journey: journey,
     remember: function (room, patch) {
@@ -103,7 +106,7 @@
 
   /* ---------- Comfort panel ---------- */
   var SWITCHES = [
-    { key: "dim", label: "Lower stimulation", note: "Softer colour, no grain or glow" },
+    { key: "dim", label: "Lower stimulation", note: "Softer color and sound, no grain or glow" },
     { key: "still", label: "Hold still", note: "No fades or movement" },
     { key: "large", label: "Larger text", note: "Everything a little bigger" }
   ];
@@ -160,6 +163,7 @@
         comfort[key] = !comfort[key];
         write(COMFORT_KEY, comfort);
         applyComfort();
+        dimListeners.forEach(function (fn) { fn(); });
         sync();
       });
     });
