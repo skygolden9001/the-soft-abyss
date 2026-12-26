@@ -237,7 +237,7 @@
       if (isPaused(room)) parts.push("Paused mid-tape");
       if (j.endings && j.endings.length) parts.push(j.endings.length + " of " + ENDINGS_TOTAL + " endings heard");
     } else if (room === "house") {
-      if (j.found && j.found.length) parts.push(j.found.length + " of " + MEMORIES_TOTAL + " details remembered");
+      if (j.found && j.found.length) parts.push(j.found.length + " of " + MEMORIES_TOTAL + " tags read");
     } else if (room === "letter") {
       if (isPaused(room)) parts.push("Paused at fold " + j.layer + " of " + FOLDS_TOTAL);
       if (j.complete) parts.push("Read to the signature");

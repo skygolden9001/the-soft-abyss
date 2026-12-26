@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0c0c0f" />
-  <meta name="description" content="The House That Remembers — a navigable interior for The Soft Abyss. Hill House hush + soft Halloween warmth. Exploratory · unhurried · low stimulation." />
+  <meta name="description" content="The House That Remembers. Five rooms, and a handwritten tag on everything worth knowing. Explore at your own pace, with sound." />
   <title>The House That Remembers · The Soft Abyss</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Soft Abyss" />
   <meta property="og:title" content="The House That Remembers · The Soft Abyss" />
-  <meta property="og:description" content="The House That Remembers — a navigable interior for The Soft Abyss. Hill House hush + soft Halloween warmth. Exploratory · unhurried · low stimulation." />
+  <meta property="og:description" content="The House That Remembers. Five rooms, and a handwritten tag on everything worth knowing. Explore at your own pace, with sound." />
   <meta name="twitter:card" content="summary" />
   <script src="sanctuary.js"></script>
+  <script src="sanctuary-sound.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" />
@@ -1035,7 +1036,7 @@
     }
     .memory__sheet {
       width: min(100%, 480px);
-      max-height: min(70dvh, 520px);
+      max-height: min(86dvh, 640px);
       overflow: auto;
       background: var(--surface);
       border: 1px solid var(--border-soft);
@@ -1077,19 +1078,30 @@
       color: var(--fg);
       font-weight: 500;
     }
-    .memory__note {
-      margin-top: var(--space-5);
-      padding-top: var(--space-4);
-      border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
-      font-size: 0.8125rem;
-      line-height: 1.55;
-      color: var(--text-tertiary);
-      font-family: var(--font-body);
+    /* A paper luggage tag, tied on with string */
+    .memory__tag {
+      position: relative; width: fit-content; max-width: 100%;
+      margin: var(--space-6) 0; padding: var(--space-4) var(--space-5) var(--space-4) 44px;
+      font-family: var(--font-display); font-style: italic; font-size: 1.0625rem; line-height: 1.5;
+      color: #2b2420; background: #cdb68d;
+      clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
     }
-    .memory__close {
-      margin-top: var(--space-6);
-      width: 100%;
+    .memory__tag::before {
+      content: ""; position: absolute; left: 16px; top: 50%; width: 12px; height: 12px; margin-top: -6px;
+      border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px #a08a62;
     }
+    .memory__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    .house-next { text-align: center; font-size: 0.9375rem; color: var(--muted); }
+    .house-next a {
+      display: inline-block; padding: var(--space-2); color: var(--fg);
+      text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent);
+    }
+    .room-stage::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 80% 75% at 50% 60%, color-mix(in srgb, var(--gold) 34%, transparent), transparent 75%);
+      opacity: var(--warmth, 0); transition: opacity 2.4s var(--ease-out);
+    }
+    .memory__close { flex: 1; }
 
     /* Ambient bar */
     .ambient-bar {
@@ -1263,18 +1275,18 @@
         <div class="gate">
           <p class="gate__eyebrow">Experience · Interior</p>
           <h1 class="gate__title" id="gate-title">The House That Remembers</h1>
-          <p class="gate__subtitle">A single navigable interior. Soft rooms. No clocks. Nothing that chases you.</p>
+          <p class="gate__subtitle">E. moved out on a Thursday and left a tag on everything worth knowing. Five rooms. Start anywhere.</p>
 
           <div class="session-chips">
-            <span class="chip chip--gold">Any length</span>
+            <span class="chip chip--gold">~10 min, or longer</span>
             <span class="chip">Low stimulation</span>
-            <span class="chip">Optional ambient layers</span>
+            <span class="chip">Better with headphones</span>
           </div>
           <noscript><p class="no-script-note">The rooms open with JavaScript, which is off in this browser. <a href="soft-abyss-letter-from-the-edge.html">A Letter from the Edge</a> can be read without it.</p></noscript>
           <div class="gate__actions">
             <button type="button" class="btn btn--primary" id="btn-resume" hidden></button>
-            <button type="button" class="btn btn--primary needs-js" id="btn-enter" data-od-id="enter-house">Step inside</button>
-            <a class="btn btn--subtle" href="soft-abyss-experiences.html">All experiences</a>
+            <button type="button" class="btn btn--primary needs-js" id="btn-enter-sound">Step inside with sound</button>
+            <button type="button" class="btn btn--ghost needs-js" id="btn-enter" data-od-id="enter-house">Step inside in silence</button>
           </div>
 
           <div class="gate__house" aria-hidden="true">
@@ -1296,19 +1308,19 @@
                 </svg>
               </div>
               <div class="house-label">
-                <span class="house-label__id">Sanctuary · Interior 01</span>
+                <span class="house-label__id">The key is under the pot</span>
                 <span class="house-label__title">The House That Remembers</span>
-                <span class="house-label__meta">Hill House hush · soft Halloween warmth · no timers</span>
+                <span class="house-label__meta">Five rooms · fifteen tags · one lamp lit</span>
               </div>
             </div>
           </div>
 
           <div class="session-notes" role="region" aria-labelledby="notes-title">
             <h2 class="session-notes__title" id="notes-title">Good to know</h2>
-            <p>Five rooms, each holding three small details. Every room is open from the start, in any order.</p>
+            <p>Each room holds three things to look at, and each thing has something to say. Every room is open from the start.</p>
             <ul class="session-list">
               <li>Leave whenever you like. Your place is kept on this device</li>
-              <li>It is silent unless you invite a layer of sound</li>
+              <li>The sound is soft and changes from room to room. Turn it on or off at any time</li>
               <li>No jump scares, no timers, no score</li>
             </ul>
           </div>
@@ -1323,13 +1335,13 @@
       </section>
     </main>
 
-    <div class="ambient-bar" id="ambient-bar" role="region" aria-label="Optional ambient layers">
+    <div class="ambient-bar" id="ambient-bar" role="region" aria-label="Sound">
       <span class="ambient-bar__dot" aria-hidden="true"></span>
-      <span class="ambient-bar__status" id="ambient-status">The house is quiet until you invite sound.</span>
-      <div class="ambient-layers" role="group" aria-label="Ambient layers">
-        <button type="button" class="layer-btn" id="layer-breath" data-layer="breath" aria-pressed="false">House breath</button>
-        <button type="button" class="layer-btn" id="layer-weather" data-layer="weather" aria-pressed="false">Soft weather</button>
-        <button type="button" class="layer-btn" id="layer-hearth" data-layer="hearth" aria-pressed="false">Hearth</button>
+      <span class="ambient-bar__status" id="ambient-status">The house is silent until you invite it.</span>
+      <div class="ambient-layers" role="group" aria-label="Sounds in the house">
+        <button type="button" class="layer-btn" id="layer-breath" data-layer="breath" aria-pressed="false">The low note</button>
+        <button type="button" class="layer-btn" id="layer-weather" data-layer="weather" aria-pressed="false">Weather</button>
+        <button type="button" class="layer-btn" id="layer-hearth" data-layer="hearth" aria-pressed="false">Fire and piano</button>
       </div>
     </div>
 
@@ -1352,13 +1364,16 @@
   </div>
 
   <!-- Memory sheet -->
-  <div class="memory" id="memory" role="dialog" aria-modal="true" aria-labelledby="memory-title" aria-describedby="memory-body" hidden>
+  <div class="memory" id="memory" role="dialog" aria-modal="true" aria-labelledby="memory-title" aria-describedby="memory-body memory-tag" hidden>
     <div class="memory__sheet" role="document">
       <p class="memory__kicker" id="memory-kicker">Memory</p>
       <h2 class="memory__title" id="memory-title">—</h2>
       <div class="memory__body" id="memory-body"></div>
-      <p class="memory__note" id="memory-note"></p>
-      <button type="button" class="btn btn--subtle memory__close" id="memory-close">Close gently</button>
+      <p class="memory__tag" id="memory-tag"><span class="sr-only">The tag says: </span><span id="memory-tag-text"></span></p>
+      <div class="memory__actions">
+        <button type="button" class="btn btn--ghost memory__close" id="memory-close">Put it back</button>
+        <a class="btn btn--subtle" id="memory-go" href="soft-abyss-experiences.html" hidden></a>
+      </div>
     </div>
   </div>
 
@@ -1372,51 +1387,56 @@
     foyer: {
       id: "foyer",
       name: "Foyer",
-      kicker: "First breath",
-      lede: "The air keeps the shape of arrivals. Nothing hurries you past the threshold.",
+      kicker: "Where you come in",
+      lede: "It smells of rain and floor wax. There is a brown paper tag tied to almost everything, written in blue ballpoint.",
+      scene: { wind: 0.4, rain: 0.25, hum: 0.12, piano: 0.3 },
       links: ["hall", "sitting"],
       props: "foyer",
       hotspots: [
         { id: "hooks", label: "Coat hooks", x: "78%", y: "32%", memory: "hooks" },
-        { id: "console", label: "Side table", x: "38%", y: "65%", memory: "letter" },
+        { id: "console", label: "Envelope", x: "38%", y: "65%", memory: "letter" },
         { id: "door", label: "Front door", x: "15%", y: "52%", memory: "door" }
       ]
     },
     hall: {
       id: "hall",
       name: "Hall",
-      kicker: "The long quiet",
-      lede: "The runner knows every soft footfall. Portraits watch without insisting.",
+      kicker: "Eleven paces",
+      lede: "Eleven by day, according to the tag on the light switch. It does not say how many by night.",
+      scene: { hum: 0.4, wind: 0.2, pad: 0.25 },
       links: ["foyer", "window", "threshold"],
       props: "hall",
       hotspots: [
         { id: "portrait", label: "Portrait", x: "50%", y: "40%", memory: "portrait" },
-        { id: "sconce", label: "Sconce", x: "34%", y: "24%", memory: "sconce" },
+        { id: "sconce", label: "Wall lamp", x: "34%", y: "24%", memory: "sconce" },
         { id: "floorboard", label: "Floorboard", x: "50%", y: "78%", memory: "board" }
       ]
     },
     sitting: {
       id: "sitting",
       name: "Sitting room",
-      kicker: "Warmth without demand",
-      lede: "A hearth that remembers company. An armchair that does not require conversation.",
+      kicker: "The warm room",
+      lede: "Someone has laid the fire as if they expected you this evening. There are two chairs, and one of them has been sat in for forty years.",
+      scene: { fire: 0.75, rain: 0.15, piano: 0.45, hum: 0.06 },
       links: ["foyer", "window"],
       props: "sitting",
       hotspots: [
         { id: "hearth", label: "Hearth", x: "24%", y: "55%", memory: "hearth" },
         { id: "chair", label: "Armchair", x: "76%", y: "40%", memory: "chair" },
-        { id: "book", label: "Book on the table", x: "56%", y: "68%", memory: "book" }
+        { id: "book", label: "Book", x: "56%", y: "68%", memory: "book" }
       ]
     },
     window: {
       id: "window",
       name: "Window seat",
-      kicker: "Outside, almost",
-      lede: "Night holds its distance. The glass is kind enough to blur the sharper stars.",
+      kicker: "An hour behind",
+      lede: "It is full dark outside every other window in the house. In this one there is still a little orange along the bottom of the sky.",
+      scene: { rain: 0.25, wind: 0.15, piano: 0.45, pad: 0.3 },
+      mood: "home",
       links: ["hall", "sitting", "threshold"],
       props: "window",
       hotspots: [
-        { id: "pane", label: "Window glass", x: "52%", y: "30%", memory: "pane" },
+        { id: "pane", label: "Slow window", x: "52%", y: "30%", memory: "pane" },
         { id: "curtain", label: "Curtain", x: "28%", y: "46%", memory: "curtain" },
         { id: "seat", label: "Window seat", x: "50%", y: "72%", memory: "seat" }
       ]
@@ -1424,154 +1444,143 @@
     threshold: {
       id: "threshold",
       name: "Threshold",
-      kicker: "Neither room nor night",
-      lede: "An arch that does not force a decision. You may stand here as long as the house allows — which is always.",
+      kicker: "The back of the house",
+      lede: "The hall ends at an arch, and past the arch the floorboards go on for a while without any house around them.",
+      scene: { hum: 0.42, wind: 0.3, cosmic: 0.3, pad: 0.15 },
       links: ["hall", "window", "foyer"],
       props: "threshold",
       hotspots: [
         { id: "arch", label: "Archway", x: "50%", y: "38%", memory: "arch" },
         { id: "lamp", label: "Low lamp", x: "82%", y: "62%", memory: "lamp" },
-        { id: "line", label: "Threshold line", x: "50%", y: "72%", memory: "line" }
+        { id: "line", label: "Worn floor", x: "50%", y: "72%", memory: "line" }
       ]
     }
   };
 
+  /* tag is what E. wrote on the label; sound plays once when the detail opens */
   var MEMORIES = {
     hooks: {
-      kicker: "Detail · Foyer",
-      title: "The hooks that keep their shape",
+      kicker: "Foyer", title: "Three coat hooks", sound: "hooks",
       body: [
-        "Three brass hooks, slightly uneven. One always empty. One holding a scarf that is not quite yours.",
-        "The house does not invent owners. It only preserves the gesture of hanging something up after a long walk home."
+        "Two of them are empty and polished with use. The third holds a gray wool scarf, folded over twice so that it won’t stretch.",
+        "It is a better scarf than anyone leaves behind by accident."
       ],
-      note: "Atmosphere note: metal cool to the imagined touch; no rattle, no slam."
+      tag: "Yours. The wind comes straight off the field."
     },
     letter: {
-      kicker: "Memory fragment · Foyer",
-      title: "A letter addressed to the house",
+      kicker: "Foyer", title: "A sealed envelope", sound: "paper",
       body: [
-        "The envelope is soft at the corners. The hand is careful, slightly old-fashioned.",
-        "<em>For the rooms that listened when no one else could.</em>",
-        "It has never been opened. Opening it would not be required. Some letters are furniture."
+        "It is propped against a bowl of keys. It is thick, and it isn’t stamped. Where the address should be it says <em>Whoever has the house next.</em>",
+        "You turn it over. There is an E pressed into the wax, a little off center."
       ],
-      note: "You may leave it where it is. The house keeps its mail without urgency."
+      tag: "No rush. It’s only a letter.",
+      go: { href: "soft-abyss-letter-from-the-edge.html", label: "Open the letter" }
     },
     door: {
-      kicker: "Detail · Foyer",
-      title: "The door that remembers weather",
+      kicker: "Foyer", title: "The front door", sound: "door",
       body: [
-        "Paint has been sanded and re-sanded into patience. A draft lives under it like a polite cat.",
-        "From this side, outside is a rumor: damp leaves, distant traffic that might be wind."
+        "Somebody has planed the bottom edge, and sanded it, and given up, and laid a rolled towel along the gap instead.",
+        "When the wind leans on it, the door makes a sound like a person about to speak."
       ],
-      note: "Nothing knocks. Nothing waits on the step unless you wish it to."
+      tag: "It never does. You can say good evening anyway."
     },
     portrait: {
-      kicker: "Memory fragment · Hall",
-      title: "A face the house invented kindly",
+      kicker: "Hall", title: "A portrait of a woman in green", sound: "cloth",
       body: [
-        "The portrait is not of anyone you know. It is of the idea of being known gently.",
-        "Eyes that do not follow. A mouth that almost smiles, as if interrupted mid-kindness."
+        "Whoever painted her was good at hands and worried about faces. She looks as if she is trying to remember whether she left something on."
       ],
-      note: "Literary note: likeness without surveillance. Soft horror of recognition, never of threat."
+      tag: "Came with the house. I call her Ruth. She’s fine about it."
     },
     sconce: {
-      kicker: "Detail · Hall",
-      title: "Light that does not perform",
+      kicker: "Hall", title: "The wall lamp", sound: "lamp",
       body: [
-        "A low amber that refuses spectacle. It is enough to find the next step and not enough to demand a stage."
+        "The bulb is far too weak for the hall. It makes a circle about the size of one person and leaves the rest to you."
       ],
-      note: "If you prefer darker rooms, look away — the light will not chase your eyes."
+      tag: "Leave this one on. It isn’t for us."
     },
     board: {
-      kicker: "Memory fragment · Hall",
-      title: "The board that still softens",
+      kicker: "Hall", title: "The seventh floorboard", sound: "board",
       body: [
-        "One floorboard has learned a quieter note. It answers weight with a sigh rather than a creak.",
-        "Someone long ago sanded it smooth with an apology that never needed words."
+        "You put your weight on it and it gives a long, low sigh, much longer than a board has breath for.",
+        "A moment later, from somewhere under the house, the same sigh comes back a little lower."
       ],
-      note: "No jump. No sudden sound. Only the suggestion of wood remembering feet."
+      tag: "It’s only being polite."
     },
     hearth: {
-      kicker: "Detail · Sitting room",
-      title: "A fire that keeps company",
+      kicker: "Sitting room", title: "The fire", sound: "match",
       body: [
-        "The hearth is not roaring. It is a held orange thought — warmth without spectacle.",
-        "You may sit without earning the chair. The house does not grade your rest."
+        "It catches on the first match. Whoever built it knew about fires: small things first, and room for the air."
       ],
-      note: "Optional ambient: Hearth layer. Always user-invited."
+      tag: "Pine spits. Apple burns sweet. It doesn’t mind either, but it comes closer for apple."
     },
     chair: {
-      kicker: "Memory fragment · Sitting room",
-      title: "The armchair of unfinished sentences",
+      kicker: "Sitting room", title: "The good armchair", sound: "cloth",
       body: [
-        "Cushions shaped by people who almost said something important and then chose kindness instead.",
-        "The fabric holds lavender and old paper and the faint sugar of night tea."
+        "The arms are worn through and patched with a cloth that almost matches. It has kept the shape of one particular person, and when you sit down you find there is a little room left over."
       ],
-      note: "Cozy-cosmic tension: domestic comfort under a slightly larger quiet."
+      tag: "Took me eleven years to get it right. You can start from there."
     },
     book: {
-      kicker: "Literary moment · Sitting room",
-      title: "A book left mid-page",
+      kicker: "Sitting room", title: "A book, face down", sound: "chickadee",
       body: [
-        "The page is marked with a ribbon the color of weak tea.",
-        "<em>…and the house, which had always been listening, finally had something worth keeping.</em>",
-        "You do not need to finish it. The sentence will wait."
+        "It is a field guide to birds. Every page has pencil in the margin, the date and the hour. Beside the chickadee, pressed harder and underlined twice:",
+        "<em>Tried this one tonight. It did it back.</em>"
       ],
-      note: "Gold is for literary moments only — never for pressure."
+      tag: "Two notes, high and then low. Go on, nobody’s looking."
     },
     pane: {
-      kicker: "Detail · Window",
-      title: "Glass that blurs the sharper stars",
+      kicker: "Window seat", title: "The slow window", sound: "glass",
       body: [
-        "Night presses softly against the panes. The sky is not empty; it is simply far.",
-        "A single star refuses to be dramatic. It stays small on purpose."
+        "Down in the field the last of the sun is on the grass, an hour after it went. You can see the shadow of the house, lying long toward the trees, and the shadow of the window in it, and your own shadow in the window.",
+        "You wave. After a while, it waves."
       ],
-      note: "Outside remains optional. You are not required to look long."
+      tag: "If you missed something today, it’s still on in here."
     },
     curtain: {
-      kicker: "Memory fragment · Window",
-      title: "Curtains that know privacy",
+      kicker: "Window seat", title: "The heavy curtains", sound: "cloth",
       body: [
-        "Heavy enough to dim the world. Light enough that air still moves.",
-        "They remember being drawn for naps, for storms, for soft endings of difficult days."
+        "Thick enough to shut out weather. There is a mended tear at about the height of a child’s hand, and beside it, in the same careful thread, another at about the height of the ceiling."
       ],
-      note: "You may leave them as they are. The house does not stage a reveal."
+      tag: "Draw them when it’s too much. It understands."
     },
     seat: {
-      kicker: "Detail · Window",
-      title: "The seat that faces almost-night",
+      kicker: "Window seat", title: "Under the cushion", sound: "cassettes",
       body: [
-        "Wide enough for knees and a book. Close enough to the glass to fog it with breath if you lean in.",
-        "This is a good place to not decide anything yet."
+        "The seat lifts. Inside is a shoebox with six cassettes in it, numbered in blue ballpoint, and a gap where the seventh would go."
       ],
-      note: "Exploratory · unhurried. No fixed length."
+      tag: "1 to 6 are just me being frightened. 7 is the good one. Kitchen drawer.",
+      go: { href: "soft-abyss-tape-07.html", label: "Find the seventh tape" }
     },
     arch: {
-      kicker: "Memory fragment · Threshold",
-      title: "The arch that does not force a choice",
+      kicker: "Threshold", title: "The arch", sound: "arch",
       body: [
-        "Beyond: a darker suggestion of corridor, or garden, or simply more house.",
-        "The house is not a maze. It is a sentence with room for breath."
+        "There is no door in it, and no sign that there ever was. Past it there is grass, and then fog, and then a distance.",
+        "You can feel the note here in the soles of your feet."
       ],
-      note: "Gentle dread only — liminal, never punitive."
+      tag: "This is as near as I ever went. You can have a perfectly good conversation from here."
     },
     lamp: {
-      kicker: "Detail · Threshold",
-      title: "A lamp for standing still",
+      kicker: "Threshold", title: "The lamp on the step", sound: "lamp",
       body: [
-        "Its pool of light is small and honest. Standing in it does not mean you are late for anything."
+        "An old storm lantern, trimmed and full. The wall behind it is brown from its being lit every night for years. It faces out."
       ],
-      note: "Keep the lights low. That is the whole rule."
+      tag: "Dusk to dawn, if you remember. If you forget, it will wait. It’s good at that."
     },
     line: {
-      kicker: "Literary moment · Threshold",
-      title: "Where one room becomes another",
+      kicker: "Threshold", title: "The worn place in the floor", sound: "settle",
       body: [
-        "A thin seam in the floor. Not a border — a courtesy.",
-        "<em>You were never locked out of yourself. Only waiting for a quieter door.</em>"
+        "Just inside the arch there are two shallow hollows in the boards, where somebody stood in the same spot for a great many evenings.",
+        "Facing them, on the other side, the grass is pressed flat. It is a circle, and it is wider than the house."
       ],
-      note: "When you leave, leave quietly. The house will keep your place."
+      tag: "That’s it sitting down."
     }
+  };
+
+  /* Which of the three buttons each sound belongs to */
+  var FAMILIES = {
+    breath: ["hum", "pad", "cosmic"],
+    weather: ["rain", "wind"],
+    hearth: ["fire", "piano"]
   };
 
   var ROOM_ORDER = ["foyer", "hall", "sitting", "window", "threshold"];
@@ -1579,8 +1588,7 @@
   var state = {
     room: null,
     found: {},
-    muted: true,
-    layers: { breath: false, weather: false, hearth: false },
+    layers: { breath: true, weather: true, hearth: true },
     lastFocus: null
   };
 
@@ -1592,13 +1600,15 @@
     exitLabel: document.getElementById("exit-label"),
     btnResume: document.getElementById("btn-resume"),
     btnEnter: document.getElementById("btn-enter"),
+    btnSound: document.getElementById("btn-enter-sound"),
     ambientStatus: document.getElementById("ambient-status"),
     headerMute: document.getElementById("header-mute"),
     memory: document.getElementById("memory"),
     memoryKicker: document.getElementById("memory-kicker"),
     memoryTitle: document.getElementById("memory-title"),
     memoryBody: document.getElementById("memory-body"),
-    memoryNote: document.getElementById("memory-note"),
+    memoryNote: document.getElementById("memory-tag-text"),
+    memoryGo: document.getElementById("memory-go"),
     memoryClose: document.getElementById("memory-close"),
     layerBtns: {
       breath: document.getElementById("layer-breath"),
@@ -1607,188 +1617,59 @@
     }
   };
 
-  /* ---------- Audio (user-initiated layers) ---------- */
-  var audioCtx = null;
-  var masterGain = null;
-  var layerGains = {};
-  var layerBuilt = false;
+  /* ---------- Sound (only ever started by a click) ---------- */
+  var sound = SanctuarySound.open({ level: 0.8, onChange: updateAmbientUI });
 
-  function rampGain(g, value, seconds) {
-    if (!g || !audioCtx) return;
-    var now = audioCtx.currentTime;
-    var t = Sanctuary.still() ? 0.05 : (seconds || 0.65);
-    g.gain.cancelScheduledValues(now);
-    g.gain.setValueAtTime(g.gain.value, now);
-    g.gain.linearRampToValueAtTime(value, now + t);
-  }
-
-  function makeNoiseBuffer() {
-    var bufferSize = 2 * audioCtx.sampleRate;
-    var noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-    var data = noiseBuffer.getChannelData(0);
-    for (var i = 0; i < bufferSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * 0.35;
-    }
-    return noiseBuffer;
-  }
-
-  function ensureAudio() {
-    if (audioCtx && layerBuilt) return true;
-    var Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return false;
-    if (!audioCtx) {
-      audioCtx = new Ctx();
-      masterGain = audioCtx.createGain();
-      masterGain.gain.value = 0;
-      masterGain.connect(audioCtx.destination);
-    }
-
-    if (!layerBuilt) {
-      /* Breath: low dual sine */
-      var breathGain = audioCtx.createGain();
-      breathGain.gain.value = 0;
-      breathGain.connect(masterGain);
-      var o1 = audioCtx.createOscillator();
-      o1.type = "sine";
-      o1.frequency.value = 46;
-      var o1g = audioCtx.createGain();
-      o1g.gain.value = 0.35;
-      var o2 = audioCtx.createOscillator();
-      o2.type = "sine";
-      o2.frequency.value = 69;
-      var o2g = audioCtx.createGain();
-      o2g.gain.value = 0.12;
-      o1.connect(o1g);
-      o2.connect(o2g);
-      o1g.connect(breathGain);
-      o2g.connect(breathGain);
-      o1.start();
-      o2.start();
-      layerGains.breath = breathGain;
-
-      /* Weather: filtered noise */
-      var weatherGain = audioCtx.createGain();
-      weatherGain.gain.value = 0;
-      weatherGain.connect(masterGain);
-      var noise = audioCtx.createBufferSource();
-      noise.buffer = makeNoiseBuffer();
-      noise.loop = true;
-      var nf = audioCtx.createBiquadFilter();
-      nf.type = "bandpass";
-      nf.frequency.value = 680;
-      nf.Q.value = 0.6;
-      var ng = audioCtx.createGain();
-      ng.gain.value = 0.22;
-      noise.connect(nf);
-      nf.connect(ng);
-      ng.connect(weatherGain);
-      noise.start();
-      layerGains.weather = weatherGain;
-
-      /* Hearth: low crackle-ish noise + soft tone */
-      var hearthGain = audioCtx.createGain();
-      hearthGain.gain.value = 0;
-      hearthGain.connect(masterGain);
-      var hn = audioCtx.createBufferSource();
-      hn.buffer = makeNoiseBuffer();
-      hn.loop = true;
-      var hf = audioCtx.createBiquadFilter();
-      hf.type = "lowpass";
-      hf.frequency.value = 420;
-      var hng = audioCtx.createGain();
-      hng.gain.value = 0.18;
-      var ho = audioCtx.createOscillator();
-      ho.type = "triangle";
-      ho.frequency.value = 88;
-      var hog = audioCtx.createGain();
-      hog.gain.value = 0.08;
-      hn.connect(hf);
-      hf.connect(hng);
-      hng.connect(hearthGain);
-      ho.connect(hog);
-      hog.connect(hearthGain);
-      hn.start();
-      ho.start();
-      layerGains.hearth = hearthGain;
-
-      layerBuilt = true;
-    }
-    return true;
-  }
-
-  function anyLayerOn() {
-    return state.layers.breath || state.layers.weather || state.layers.hearth;
-  }
-
-  function applyAudio() {
-    var live = anyLayerOn();
-    if (masterGain) {
-      var level = live && !state.muted ? 0.1 * Sanctuary.volume() : 0;
-      rampGain(masterGain, level, 0.7);
-    }
-    Object.keys(layerGains).forEach(function (key) {
-      var on = state.layers[key] && !state.muted;
-      rampGain(layerGains[key], on ? 1 : 0, 0.55);
+  /* What this room sounds like, less anything the visitor has turned off */
+  function heard() {
+    var room = ROOMS[state.room] || ROOMS.foyer, levels = {};
+    Object.keys(FAMILIES).forEach(function (family) {
+      FAMILIES[family].forEach(function (name) {
+        if (state.layers[family] && room.scene[name]) levels[name] = room.scene[name];
+      });
     });
-    document.body.classList.toggle("is-audio-live", live);
-    document.body.classList.toggle("is-muted", state.muted);
+    return levels;
+  }
+
+  function setScene(seconds) {
+    sound.scene(heard(), seconds, (ROOMS[state.room] || {}).mood);
     updateAmbientUI();
   }
 
   function updateAmbientUI() {
-    var live = anyLayerOn();
-    if (el.ambientStatus) {
-      if (!live) {
-        el.ambientStatus.textContent = "The house is quiet until you invite sound.";
-      } else if (state.muted) {
-        el.ambientStatus.textContent = "Layers ready · room is muted.";
-      } else {
-        var parts = [];
-        if (state.layers.breath) parts.push("breath");
-        if (state.layers.weather) parts.push("weather");
-        if (state.layers.hearth) parts.push("hearth");
-        el.ambientStatus.textContent = "Soft ambient · " + parts.join(" · ") + " · nothing sharp.";
-      }
-    }
+    el.ambientStatus.textContent = !sound.supported ? "This browser cannot play the house’s sound."
+      : sound.on ? "You can hear " + SanctuarySound.describe(heard()) + "."
+      : "The house is silent until you invite it.";
     Object.keys(el.layerBtns).forEach(function (key) {
-      var btn = el.layerBtns[key];
-      if (!btn) return;
-      btn.setAttribute("aria-pressed", state.layers[key] ? "true" : "false");
+      el.layerBtns[key].setAttribute("aria-pressed", String(sound.on && state.layers[key]));
     });
-    el.headerMute.setAttribute("aria-pressed", String(state.muted || !live));
+    document.body.classList.toggle("is-audio-live", sound.on);
+    document.body.classList.toggle("is-muted", !sound.on);
+    el.headerMute.setAttribute("aria-pressed", String(!sound.on));
   }
 
   function toggleLayer(id) {
-    if (!state.layers[id]) {
-      if (!ensureAudio()) {
-        if (el.ambientStatus) el.ambientStatus.textContent = "Audio unavailable in this browser.";
-        return;
-      }
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      state.layers[id] = true;
-      state.muted = false;
-    } else {
-      state.layers[id] = false;
-      if (!anyLayerOn()) state.muted = true;
-    }
-    applyAudio();
-  }
-
-  function setMuted(m) {
-    state.muted = m;
-    if (!state.muted && anyLayerOn() && audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume();
-    }
-    applyAudio();
-  }
-
-  function toggleMute() {
-    if (!anyLayerOn()) {
-      /* Unmuting before anything was invited is an invitation to the quietest layer */
-      toggleLayer("breath");
+    if (!sound.on) {
+      /* From silence, a button invites just the one thing it names */
+      Object.keys(state.layers).forEach(function (key) { state.layers[key] = key === id; });
+      setScene(0.5);
+      sound.start();
       return;
     }
-    setMuted(!state.muted);
+    state.layers[id] = !state.layers[id];
+    if (Object.keys(state.layers).some(function (key) { return state.layers[key]; })) setScene(1.5);
+    else { inviteAll(); sound.stop(); }
+  }
+
+  function inviteAll() {
+    Object.keys(state.layers).forEach(function (key) { state.layers[key] = true; });
+  }
+
+  function toggleSound() {
+    if (sound.on) { sound.stop(); return; }
+    inviteAll();
+    setScene(0.5);
+    sound.start();
   }
 
   /* ---------- Rendering ---------- */
@@ -1886,8 +1767,9 @@
     });
     html += "</div>";
 
-    html += '<p class="room-hint">Choose a light to open a detail. Nothing jumps. Nothing times out.</p>';
+    html += '<p class="room-hint">Choose a light to look closer.</p>';
     html += '<p class="room-hint" id="found-count"></p>';
+    html += '<p class="house-next" id="house-next" hidden></p>';
 
     /* Quiet room list — not a map game; all rooms always available */
     html += '<nav class="room-nav" aria-label="Move through the house">';
@@ -1913,6 +1795,7 @@
 
     el.houseRoot.innerHTML = html;
     updateFound();
+    setScene(3.5);
     Sanctuary.remember("house", { room: roomId });
 
     el.houseRoot.querySelectorAll(".hotspot").forEach(function (btn) {
@@ -1947,9 +1830,18 @@
     var note = document.getElementById("found-count");
     if (note) {
       note.textContent = !found ? "" : found === total
-        ? "The house has shown you everything it keeps. You may still stay."
-        : "You remember " + found + " of " + total + " details. The rest can wait.";
+        ? "That is every tag. Somewhere under the floor a low voice tries two notes, high and then low, very slowly, and waits."
+        : "You have read " + found + " of " + total + " tags.";
     }
+    /* The house has no last page, so once it is well explored it offers a way on */
+    var next = document.getElementById("house-next");
+    if (next && Sanctuary.seen().house) {
+      var to = Sanctuary.next("house");
+      next.hidden = false;
+      next.innerHTML = 'Stay as long as you like. <a href="' + to.href + '">' + escapeHtml(to.label) + "</a>";
+    }
+    /* Every tag read leaves the rooms a little warmer */
+    document.body.style.setProperty("--warmth", String(found / total));
     el.houseRoot.querySelectorAll(".room-link").forEach(function (btn) {
       var spots = ROOMS[btn.getAttribute("data-room")].hotspots;
       var left = spots.filter(function (s) { return !state.found[s.memory]; }).length;
@@ -1983,6 +1875,7 @@
     state.lastFocus = sourceBtn || document.activeElement;
 
     updateFound();
+    sound.play(mem.sound);
 
     el.memoryKicker.textContent = mem.kicker;
     el.memoryTitle.textContent = mem.title;
@@ -1991,7 +1884,12 @@
         return "<p>" + formatLine(line) + "</p>";
       })
       .join("");
-    el.memoryNote.textContent = mem.note || "";
+    el.memoryNote.textContent = mem.tag;
+    el.memoryGo.hidden = !mem.go;
+    if (mem.go) {
+      el.memoryGo.href = mem.go.href;
+      el.memoryGo.textContent = mem.go.label;
+    }
 
     el.memory.hidden = false;
     setBehindInert(true);
@@ -2011,6 +1909,11 @@
   }
 
   function closeMemory() {
+    var total = Object.keys(MEMORIES).length;
+    if (Object.keys(state.found).length === total && !Sanctuary.journey("house").farewell) {
+      Sanctuary.remember("house", { farewell: true });
+      sound.play("home");
+    }
     el.memory.classList.remove("is-open");
     setBehindInert(false);
     if (state.lastFocus && state.lastFocus.isConnected) state.lastFocus.focus({ preventScroll: true });
@@ -2024,6 +1927,8 @@
       updateResume();
       document.body.classList.remove("is-inside");
       document.body.removeAttribute("data-room");
+      state.room = null;
+      setScene(3);
       if (el.exitLabel) el.exitLabel.textContent = "Sanctuary";
       if (el.headerRoom) el.headerRoom.textContent = "House";
       el.panelHouse.classList.remove("is-active", "is-visible");
@@ -2062,7 +1967,7 @@
   function updateResume() {
     var id = lastRoom();
     if (id) el.btnResume.textContent = "Return to the " + ROOMS[id].name.toLowerCase();
-    Sanctuary.offerReturn(el.btnResume, el.btnEnter, !!id);
+    Sanctuary.offerReturn(el.btnResume, el.btnSound, !!id);
   }
 
   function enterHouse() {
@@ -2070,8 +1975,12 @@
   }
 
   /* ---------- Events ---------- */
-  el.btnResume.addEventListener("click", function () { goToRoom(lastRoom()); });
-  if (el.btnEnter) el.btnEnter.addEventListener("click", enterHouse);
+  el.btnResume.addEventListener("click", function () {
+    if (sound.invited()) sound.start();
+    goToRoom(lastRoom());
+  });
+  el.btnSound.addEventListener("click", function () { inviteAll(); sound.start(); enterHouse(); });
+  el.btnEnter.addEventListener("click", function () { sound.stop(); enterHouse(); });
 
   Object.keys(el.layerBtns).forEach(function (key) {
     var btn = el.layerBtns[key];
@@ -2082,7 +1991,7 @@
     }
   });
 
-  if (el.headerMute) el.headerMute.addEventListener("click", toggleMute);
+  el.headerMute.addEventListener("click", toggleSound);
 
   if (el.memoryClose) el.memoryClose.addEventListener("click", closeMemory);
   if (el.memory) {
@@ -2119,17 +2028,6 @@
     else if (!h) showPanel("gate");
   });
 
-  Sanctuary.onVolume(applyAudio);
-  /* The Back button can restore this page after pagehide faded it out */
-  window.addEventListener("pageshow", function (e) { if (e.persisted) applyAudio(); });
-
-  window.addEventListener("pagehide", function () {
-    if (audioCtx && masterGain) {
-      try {
-        rampGain(masterGain, 0, 0.1);
-      } catch (e) { /* ignore */ }
-    }
-  });
 })();
   </script>
 </body>
