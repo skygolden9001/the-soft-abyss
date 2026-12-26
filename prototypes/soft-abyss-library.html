@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0c0c0f" />
-  <meta name="description" content="The Library of The Soft Abyss. Three public-domain poems by Poe and a small shelf of soft horror with sensory notes." />
+  <meta name="description" content="E.’s shelf in The Soft Abyss: one poem of her own, five from the public domain to read by lamplight with sound, and a few soft-horror recommendations." />
   <title>Library · The Soft Abyss</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Soft Abyss" />
   <meta property="og:title" content="Library · The Soft Abyss" />
-  <meta property="og:description" content="The Library of The Soft Abyss. Three public-domain poems by Poe and a small shelf of soft horror with sensory notes." />
+  <meta property="og:description" content="E.’s shelf in The Soft Abyss: one poem of her own, five from the public domain to read by lamplight with sound, and a few soft-horror recommendations." />
   <meta name="twitter:card" content="summary" />
   <script src="sanctuary.js"></script>
+  <script src="sanctuary-sound.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" />
@@ -182,6 +183,63 @@
     .shelf__name { font-size: 1.1rem; margin-bottom: var(--space-1); }
     .shelf__desc { margin-top: var(--space-3); }
     .shelf__sensory { margin-top: var(--space-2); font-size: 0.875rem; color: var(--muted); }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    #header-mute[aria-pressed="false"] .mute-slash { opacity: 0; }
+    .btn { cursor: pointer; font-family: inherit; background: transparent; }
+    .btn--primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+    .btn--primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--fg)); }
+
+    .own {
+      max-width: 44rem; padding: var(--space-8) clamp(var(--space-5), 5vw, var(--space-9));
+      border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--border)); border-radius: var(--radius);
+      background: radial-gradient(ellipse 90% 70% at 50% 0%, color-mix(in srgb, var(--gold) 9%, var(--surface)), var(--surface) 75%);
+      scroll-margin-top: calc(var(--header-h) + var(--space-5));
+    }
+    .own__from { font-size: 0.8125rem; color: var(--gold); margin-bottom: var(--space-3); }
+    .own__title { font-size: 1.75rem; }
+    .own .poem__text { padding: var(--space-5) 0 var(--space-6); }
+    .own__part + .own__part { margin-top: 1.4em; }
+    .own__missing { font-size: 1rem; font-style: italic; color: var(--muted); padding: var(--space-3) 0; }
+    .own__missing a, .reader__after a { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent); }
+    .own__actions, .poem__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    .poem__actions { padding: 0 var(--space-2) var(--space-7); }
+    .poem__by { display: block; font-size: 0.875rem; color: var(--muted); margin-top: 2px; }
+    .poem__note {
+      padding: var(--space-2) var(--space-2) 0; font-family: var(--font-display); font-style: italic;
+      color: color-mix(in srgb, var(--gold) 80%, var(--fg));
+    }
+    .shelf-credit { margin-top: var(--space-4); font-size: 0.8125rem; color: var(--muted); }
+
+    /* ---------- Reading by lamplight ---------- */
+    .reader {
+      position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column;
+      background: radial-gradient(ellipse 75% 65% at 50% 42%, #1d1814 0%, #100e10 55%, #09090b 100%);
+      opacity: 0; transition: opacity 1.2s var(--ease-out);
+    }
+    .reader.is-open { opacity: 1; }
+    .reader__page { flex: 1; overflow-y: auto; padding: 22vh var(--space-5) 40vh; cursor: pointer; scrollbar-width: none; }
+    .reader__page::-webkit-scrollbar { display: none; }
+    .reader__inner { width: fit-content; max-width: min(100%, 40rem); margin-inline: auto; }
+    .reader__title { font-size: clamp(1.5rem, 4vw, 2rem); }
+    .reader__by { margin: var(--space-2) 0 var(--space-8); color: var(--muted); }
+    .reader__line {
+      display: block; font-family: var(--font-display); font-size: clamp(1.0625rem, 2.6vw, 1.5rem); line-height: 1.75;
+      opacity: 0; transition: opacity 1.6s var(--ease-out), color 3s var(--ease-out); color: var(--fg);
+      padding-left: 1.2em; text-indent: -1.2em;
+    }
+    .reader__line .poem__in { padding-left: 1.5em; }
+    .reader__line--first { margin-top: 1.5em; }
+    .reader__line.is-read { opacity: 1; color: color-mix(in srgb, var(--fg) 72%, var(--bg)); }
+    .reader__line.is-now, .reader.is-done .reader__line { opacity: 1; color: var(--fg); }
+    .reader__after { margin-top: var(--space-9); color: var(--muted); font-family: var(--font-display); font-size: 1.0625rem; cursor: auto; }
+    .reader__bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2);
+      padding: var(--space-3) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+    }
+    @media (max-width: 480px) { .reader__bar .btn { padding-inline: 10px; font-size: 0.875rem; } }
   </style>
   <link rel="stylesheet" href="sanctuary.css" />
 </head>
@@ -202,6 +260,9 @@
           <a href="soft-abyss-library.html" aria-current="page">Library</a>
         </nav>
         <div class="header-actions">
+          <button type="button" class="icon-btn needs-js" id="header-mute" aria-pressed="true" aria-label="Mute library sound" title="Turn sound on">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path class="mute-slash" d="M23 9l-6 6M17 9l6 6"/></svg>
+          </button>
           <button type="button" class="icon-btn nav-toggle needs-js" id="nav-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Open menu">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -217,14 +278,78 @@
 
     <main id="main">
       <p class="eyebrow">Library</p>
-      <h1 class="page-title">A small shelf</h1>
-      <p class="lede">Three poems by Edgar Allan Poe, in the public domain and complete, then a few recommendations. Open one, or none. Nothing here expects to be finished.</p>
+      <h1 class="page-title">E.’s shelf</h1>
+      <p class="lede">She left one poem of her own, and five by other people with her notes in pencil. Read them on the page, or let one come to you a line at a time, with the sound it asks for.</p>
 
-      <section aria-labelledby="poe-title">
-        <h2 class="shelf-title" id="poe-title">Poe, for low light</h2>
+      <section class="own" id="the-poem" tabindex="-1" aria-labelledby="own-title">
+        <p class="own__from">Found in three places, in the same blue ballpoint</p>
+        <h2 class="own__title" id="own-title">The Low Note</h2>
+        <div class="poem__text" data-poem="own">
+          <div class="own__part" data-part="tape">
+            <div class="own__words"><p>Kettle first. Then the stove, and then the stair,<br />
+the loose pane that will tell you when it rains.<br />
+Nobody’s coming. Set the second chair.<br />
+The low note lives beneath the water mains</p><p>and isn’t you. I checked. I lay awake<br />
+one winter, certain it was something wrong<br />
+with me, some fault, some wire about to break,<br />
+and then one night, for spite, I hummed along.</p></div>
+            <p class="own__missing" hidden>The first part is folded into the cassette case. <a href="soft-abyss-tape-07.html">Play Tape 07</a></p>
+          </div>
+          <div class="own__part" data-part="house">
+            <div class="own__words"><p>It stopped. The whole dark stopped. You’d think I’d run.<br />
+I put another log on. Then it tried<br />
+the note I’d sung it, shyly, just the one,<br />
+the way you’d try a handle from outside.</p><p>I doubt that it had ever had a word<br />
+from anyone. I told it what I know:<br />
+that’s bread. That’s rain. That’s me. That was a bird.<br />
+It liked the bird. It sings that, very low.</p></div>
+            <p class="own__missing" hidden>The second part is somewhere in the house, among the tags. <a href="soft-abyss-house-that-remembers.html">Go and look</a></p>
+          </div>
+          <div class="own__part" data-part="letter">
+            <div class="own__words"><p>I leave on Thursday. Nothing’s wrong. I’m old,<br />
+my sister has a spare room by the sea,<br />
+and someone should be home when it gets cold<br />
+to hum a little. It need not be me.</p><p>You needn’t sing it well. I never could.<br />
+Just low, and when you like, and leave a light.<br />
+It isn’t lonely when it’s understood.<br />
+It’s only very large, and it is night.</p></div>
+            <p class="own__missing" hidden>The last part is on the back of the letter. <a href="soft-abyss-letter-from-the-edge.html">Open the letter</a></p>
+          </div>
+        </div>
+        <div class="own__actions needs-js">
+          <button type="button" class="btn btn--primary" data-read="own" data-sound="on">Read it with sound</button>
+          <button type="button" class="btn btn--ghost" data-read="own">Read it in silence</button>
+          <button type="button" class="btn btn--ghost" id="own-all" hidden>Show me all of it now</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="shelf-title">
+        <h2 class="shelf-title" id="shelf-title">Five by other people</h2>
         <details class="poem">
-          <summary><h3 class="poem__title">Alone</h3><span class="poem__meta">Written 1829, published after his death · 22 lines</span></summary>
-          <div class="poem__text"><p>From childhood’s hour I have not been<br />
+          <summary><span><h3 class="poem__title">Up-Hill</h3><span class="poem__by">Christina Rossetti</span></span><span class="poem__meta">1861 · 16 lines</span></summary>
+          <p class="poem__note"><span class="sr-only">E.’s note in pencil: </span>For your first night. Yes, there are beds.</p>
+          <div class="poem__text" data-poem="uphill"><p>Does the road wind up-hill all the way?<br />
+<span class="poem__in">Yes, to the very end.</span><br />
+Will the day’s journey take the whole long day?<br />
+<span class="poem__in">From morn to night, my friend.</span></p><p>But is there for the night a resting-place?<br />
+<span class="poem__in">A roof for when the slow dark hours begin.</span><br />
+May not the darkness hide it from my face?<br />
+<span class="poem__in">You cannot miss that inn.</span></p><p>Shall I meet other wayfarers at night?<br />
+<span class="poem__in">Those who have gone before.</span><br />
+Then must I knock, or call when just in sight?<br />
+<span class="poem__in">They will not keep you standing at that door.</span></p><p>Shall I find comfort, travel-sore and weak?<br />
+<span class="poem__in">Of labour you shall find the sum.</span><br />
+Will there be beds for me and all who seek?<br />
+<span class="poem__in">Yea, beds for all who come.</span></p></div>
+          <div class="poem__actions needs-js">
+            <button type="button" class="btn btn--ghost" data-read="uphill" data-sound="on">Read it with sound</button>
+            <button type="button" class="btn btn--subtle" data-read="uphill">Read it in silence</button>
+          </div>
+        </details>
+        <details class="poem">
+          <summary><span><h3 class="poem__title">Alone</h3><span class="poem__by">Edgar Allan Poe</span></span><span class="poem__meta">Written 1829 · 22 lines</span></summary>
+          <p class="poem__note"><span class="sr-only">E.’s note in pencil: </span>I think he heard one too.</p>
+          <div class="poem__text" data-poem="alone"><p>From childhood’s hour I have not been<br />
 As others were—I have not seen<br />
 As others saw—I could not bring<br />
 My passions from a common spring—<br />
@@ -246,10 +371,15 @@ From the thunder, and the storm—<br />
 And the cloud that took the form<br />
 (When the rest of Heaven was blue)<br />
 Of a demon in my view—</p></div>
+          <div class="poem__actions needs-js">
+            <button type="button" class="btn btn--ghost" data-read="alone" data-sound="on">Read it with sound</button>
+            <button type="button" class="btn btn--subtle" data-read="alone">Read it in silence</button>
+          </div>
         </details>
         <details class="poem">
-          <summary><h3 class="poem__title">A Dream Within a Dream</h3><span class="poem__meta">1849 · 24 lines</span></summary>
-          <div class="poem__text"><p>Take this kiss upon the brow!<br />
+          <summary><span><h3 class="poem__title">A Dream Within a Dream</h3><span class="poem__by">Edgar Allan Poe</span></span><span class="poem__meta">1849 · 24 lines</span></summary>
+          <p class="poem__note"><span class="sr-only">E.’s note in pencil: </span>Best with the tap running.</p>
+          <div class="poem__text" data-poem="dream"><p>Take this kiss upon the brow!<br />
 And, in parting from you now,<br />
 Thus much let me avow—<br />
 You are not wrong, who deem<br />
@@ -272,10 +402,30 @@ O God! can I not save<br />
 <em>One</em> from the pitiless wave?<br />
 Is <em>all</em> that we see or seem<br />
 But a dream within a dream?</p></div>
+          <div class="poem__actions needs-js">
+            <button type="button" class="btn btn--ghost" data-read="dream" data-sound="on">Read it with sound</button>
+            <button type="button" class="btn btn--subtle" data-read="dream">Read it in silence</button>
+          </div>
         </details>
         <details class="poem">
-          <summary><h3 class="poem__title">Eldorado</h3><span class="poem__meta">1849 · 24 lines</span></summary>
-          <div class="poem__text"><p><span class="poem__in">Gaily bedight,</span><br />
+          <summary><span><h3 class="poem__title">There Will Come Soft Rains</h3><span class="poem__by">Sara Teasdale</span></span><span class="poem__meta">1920 · 12 lines</span></summary>
+          <p class="poem__note"><span class="sr-only">E.’s note in pencil: </span>She means it sadly. I have never managed to read it that way.</p>
+          <div class="poem__text" data-poem="rains"><p>There will come soft rains and the smell of the ground,<br />
+And swallows circling with their shimmering sound;</p><p>And frogs in the pools singing at night,<br />
+And wild plum-trees in tremulous white;</p><p>Robins will wear their feathery fire<br />
+Whistling their whims on a low fence-wire;</p><p>And not one will know of the war, not one<br />
+Will care at last when it is done.</p><p>Not one would mind, neither bird nor tree<br />
+If mankind perished utterly;</p><p>And Spring herself, when she woke at dawn,<br />
+Would scarcely know that we were gone.</p></div>
+          <div class="poem__actions needs-js">
+            <button type="button" class="btn btn--ghost" data-read="rains" data-sound="on">Read it with sound</button>
+            <button type="button" class="btn btn--subtle" data-read="rains">Read it in silence</button>
+          </div>
+        </details>
+        <details class="poem">
+          <summary><span><h3 class="poem__title">Eldorado</h3><span class="poem__by">Edgar Allan Poe</span></span><span class="poem__meta">1849 · 24 lines</span></summary>
+          <p class="poem__note"><span class="sr-only">E.’s note in pencil: </span>I like how polite the shadow is.</p>
+          <div class="poem__text" data-poem="eldorado"><p><span class="poem__in">Gaily bedight,</span><br />
 <span class="poem__in">A gallant knight,</span><br />
 In sunshine and in shadow,<br />
 <span class="poem__in">Had journeyed long,</span><br />
@@ -296,12 +446,17 @@ Down the Valley of the Shadow,<br />
 <span class="poem__in">Ride, boldly ride,”</span><br />
 <span class="poem__in">The shade replied,—</span><br />
 “If you seek for Eldorado!”</p></div>
+          <div class="poem__actions needs-js">
+            <button type="button" class="btn btn--ghost" data-read="eldorado" data-sound="on">Read it with sound</button>
+            <button type="button" class="btn btn--subtle" data-read="eldorado">Read it in silence</button>
+          </div>
         </details>
+        <p class="shelf-credit">All five are complete and in the public domain.</p>
       </section>
 
       <section aria-labelledby="watch-title">
         <h2 class="shelf-title" id="watch-title">Soft horror, kept nearby</h2>
-        <p class="shelf-note">These helped shape the sanctuary. Most are louder than it is, so each carries a sensory note. The notes are a guide, not a full list. If flashing light can harm you, check the service’s own warning first.</p>
+        <p class="shelf-note">These helped shape the sanctuary. Most are louder than it is, so each has a sensory note. The notes are a guide, not a full list. If flashing light can harm you, check the service’s own warning first.</p>
         <ul class="shelf">
           <li>
             <h3 class="shelf__name">The Haunting of Hill House</h3>
@@ -357,5 +512,188 @@ Down the Valley of the Shadow,<br />
       </div>
     </footer>
   </div>
+
+  <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
+    <div class="reader__page" id="reader-page">
+      <div class="reader__inner">
+        <h2 class="reader__title" id="reader-title" tabindex="-1"></h2>
+        <p class="reader__by" id="reader-by"></p>
+        <div id="reader-lines"></div>
+        <div class="reader__after" id="reader-after" hidden>
+          <p>That is all of it. Thank you for keeping the house company.</p>
+          <p><a href="soft-abyss-homepage.html">See the house from the road</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="reader__bar">
+      <button type="button" class="btn btn--ghost" id="reader-pause">Pause</button>
+      <button type="button" class="btn btn--subtle" id="reader-all">Show all</button>
+      <button type="button" class="btn btn--subtle" id="reader-sound" aria-pressed="false">Sound off</button>
+      <button type="button" class="btn btn--subtle" id="reader-close">Close</button>
+    </div>
+  </div>
+
+  <script>
+(function () {
+  "use strict";
+
+  var SHELF = { fire: 0.55, piano: 0.45, hum: 0.12 };
+  /* What each poem sounds like; end plays once, after the last line */
+  var POEMS = {
+    own: { by: "E.", scene: { fire: 0.3, hum: 0.3, pad: 0.3, piano: 0.4 }, mood: "home", end: "home" },
+    uphill: { scene: { wind: 0.2, fire: 0.4, piano: 0.4, pad: 0.15 }, mood: "home" },
+    alone: { scene: { wind: 0.5, rain: 0.35, hum: 0.35, pad: 0.2 } },
+    dream: { scene: { sea: 0.7, pad: 0.3, hum: 0.1 } },
+    rains: { scene: { rain: 0.5, piano: 0.4, pad: 0.15 }, mood: "home", end: "answerBird" },
+    eldorado: { scene: { wind: 0.4, piano: 0.35, pad: 0.2, cosmic: 0.25 } }
+  };
+
+  function id(name) { return document.getElementById(name); }
+  var reader = id("reader"), page = id("reader-page"), list = id("reader-lines"), pauseBtn = id("reader-pause");
+  var soundBtn = id("reader-sound"), mute = id("header-mute"), after = id("reader-after"), allBtn = id("reader-all");
+  var current = null, lines = [], at = -1, timer = null, paused = false, opener = null, hideTimer = null;
+
+  var sound = SanctuarySound.open({ level: 0.8, onChange: function () {
+    mute.setAttribute("aria-pressed", String(!sound.on));
+    soundBtn.setAttribute("aria-pressed", String(sound.on));
+    soundBtn.textContent = sound.on ? "Sound on" : "Sound off";
+  } });
+  sound.scene(SHELF);
+  mute.addEventListener("click", sound.toggle);
+  soundBtn.addEventListener("click", sound.toggle);
+
+  /* ---------- The poem that fills in ---------- */
+  var showAll = false;
+  function fillPoem() {
+    var seen = Sanctuary.seen(), missing = 0;
+    document.querySelectorAll(".own__part").forEach(function (part) {
+      var here = showAll || seen[part.getAttribute("data-part")];
+      if (!here) missing++;
+      part.querySelector(".own__words").hidden = !here;
+      part.querySelector(".own__missing").hidden = here;
+    });
+    id("own-all").hidden = !missing;
+    document.querySelectorAll('[data-read="own"]').forEach(function (b) { b.hidden = missing === 3; });
+  }
+  id("own-all").addEventListener("click", function () {
+    showAll = true;
+    fillPoem();
+    var title = id("own-title");
+    title.setAttribute("tabindex", "-1");
+    title.focus({ preventScroll: true });
+  });
+
+  /* ---------- Reading by lamplight ---------- */
+  function openReader(name, withSound, button) {
+    var source = document.querySelector('[data-poem="' + name + '"]');
+    var card = button.closest(".poem");
+    current = POEMS[name];
+    opener = button;
+    clearTimeout(hideTimer);
+    id("reader-title").textContent = (card ? card.querySelector(".poem__title") : id("own-title")).textContent;
+    id("reader-by").textContent = card ? card.querySelector(".poem__by").textContent : current.by;
+    list.innerHTML = "";
+    source.querySelectorAll("p:not(.own__missing)").forEach(function (stanza) {
+      if (stanza.closest("[hidden]")) return;
+      stanza.innerHTML.split(/<br\s*\/?>/).forEach(function (line, i) {
+        var span = document.createElement("span");
+        span.className = "reader__line" + (i === 0 && list.children.length ? " reader__line--first" : "");
+        span.innerHTML = line.trim();
+        list.appendChild(span);
+      });
+    });
+    lines = Array.prototype.slice.call(list.children);
+    at = -1;
+    paused = false;
+    after.hidden = true;
+    reader.classList.remove("is-done");
+    pauseBtn.hidden = allBtn.hidden = false;
+    pauseBtn.textContent = "Pause";
+    reader.hidden = false;
+    document.querySelector(".site").inert = true;
+    document.documentElement.style.overflow = "hidden";
+    page.scrollTop = 0;
+    void reader.offsetWidth;
+    reader.classList.add("is-open");
+    id("reader-title").focus({ preventScroll: true });
+    sound.scene(current.scene, 3, current.mood);
+    if (withSound) sound.start();
+    else if (sound.on) sound.stop();
+    wait(2600);
+  }
+
+  function wait(ms) {
+    clearTimeout(timer);
+    if (!paused) timer = setTimeout(nextLine, ms);
+  }
+
+  function nextLine() {
+    if (at >= 0) lines[at].classList.replace("is-now", "is-read");
+    at++;
+    if (at >= lines.length) { finish(); return; }
+    var line = lines[at], following = lines[at + 1];
+    line.classList.add("is-now");
+    line.scrollIntoView({ block: "center", behavior: Sanctuary.still() ? "auto" : "smooth" });
+    /* About the pace of someone reading aloud, with a breath between verses */
+    wait(1300 + line.textContent.length * 62 + (following && following.classList.contains("reader__line--first") ? 1500 : 0));
+  }
+
+  function finish() {
+    clearTimeout(timer);
+    at = lines.length;
+    lines.forEach(function (line) { line.classList.remove("is-now"); line.classList.add("is-read"); });
+    reader.classList.add("is-done");
+    pauseBtn.hidden = allBtn.hidden = true;
+    if (current.end) sound.play(current.end);
+    if (current !== POEMS.own) return;
+    after.hidden = false;
+    var seen = Sanctuary.seen();
+    if (seen.tape && seen.house && seen.letter) Sanctuary.remember("poem", { read: true });
+  }
+
+  function setPaused(value) {
+    if (at >= lines.length) return;
+    paused = value;
+    pauseBtn.textContent = paused ? "Go on" : "Pause";
+    if (paused) clearTimeout(timer);
+    else wait(300);
+  }
+
+  function closeReader() {
+    clearTimeout(timer);
+    reader.classList.remove("is-open");
+    document.querySelector(".site").inert = false;
+    document.documentElement.style.overflow = "";
+    sound.scene(SHELF, 3);
+    if (opener) opener.focus({ preventScroll: true });
+    hideTimer = setTimeout(function () { reader.hidden = true; }, Sanctuary.still() ? 0 : 1200);
+  }
+
+  document.querySelectorAll("[data-read]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      openReader(button.getAttribute("data-read"), button.hasAttribute("data-sound"), button);
+    });
+  });
+  pauseBtn.addEventListener("click", function () { setPaused(!paused); });
+  allBtn.addEventListener("click", function () { finish(); id("reader-title").focus({ preventScroll: true }); });
+  id("reader-close").addEventListener("click", closeReader);
+  /* Tapping the page, or Space, brings the next line sooner */
+  page.addEventListener("click", function (e) {
+    if (e.target.closest("a") || at >= lines.length || String(window.getSelection())) return;
+    nextLine();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!reader.classList.contains("is-open")) return;
+    if (e.key === "Escape") closeReader();
+    else if ((e.key === " " || e.key === "ArrowRight") && !e.repeat && !e.target.closest("button, a") && at < lines.length) {
+      e.preventDefault();
+      nextLine();
+    }
+  });
+
+  fillPoem();
+  window.addEventListener("pageshow", function (e) { if (e.persisted) fillPoem(); });
+})();
+  </script>
 </body>
 </html>

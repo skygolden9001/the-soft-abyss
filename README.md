@@ -19,7 +19,7 @@ High-fidelity interactive HTML, dark theme only:
 | [`prototypes/soft-abyss-tape-07.html`](./prototypes/soft-abyss-tape-07.html) | Experience: Tape 07 — The Quiet Frequency |
 | [`prototypes/soft-abyss-house-that-remembers.html`](./prototypes/soft-abyss-house-that-remembers.html) | Experience: The House That Remembers |
 | [`prototypes/soft-abyss-letter-from-the-edge.html`](./prototypes/soft-abyss-letter-from-the-edge.html) | Experience: A Letter from the Edge |
-| [`prototypes/soft-abyss-library.html`](./prototypes/soft-abyss-library.html) | Library: public-domain Poe and soft-horror recommendations |
+| [`prototypes/soft-abyss-library.html`](./prototypes/soft-abyss-library.html) | Library: E.’s poem, five public-domain poems with a slow reader, soft-horror recommendations |
 
 Every page loads `prototypes/sanctuary.css` and `prototypes/sanctuary.js` (comfort settings, small-screen menu, remembered progress), so keep the folder together.
 

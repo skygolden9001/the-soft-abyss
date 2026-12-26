@@ -10,6 +10,7 @@
   var ENDINGS_TOTAL = 5;
   var MEMORIES_TOTAL = 15;
   var FOLDS_TOTAL = 8;
+  var TAGS_ENOUGH = 5;    /* E.'s tags to read before the house counts as visited */
 
   var ROOMS = {
     tape: { name: "Tape 07", href: "soft-abyss-tape-07.html" },
@@ -92,12 +93,22 @@
       startBtn.classList.toggle("btn--primary", !offer);
       startBtn.classList.toggle("btn--ghost", offer);
     },
-    /* Somewhere to go after finishing a room: one not seen yet, or the mixer. */
+    /* Which parts of the story someone has been through; each lights a window on the homepage
+       and gives them a part of the poem in the Library. */
+    seen: function () {
+      return {
+        tape: count(journey("tape").endings) > 0,
+        house: count(journey("house").found) >= TAGS_ENOUGH,
+        letter: journey("letter").complete === true,
+        poem: journey("poem").read === true
+      };
+    },
+    /* Somewhere to go after finishing a room: one not seen yet, or the poem that ends the story. */
     next: function (current) {
       var room = Object.keys(ROOMS).filter(function (r) { return r !== current && isUnvisited(r); })[0];
       return room
         ? { href: ROOMS[room].href, label: "Next: " + ROOMS[room].name }
-        : { href: "soft-abyss-mixer.html", label: "Rest in the mixer" };
+        : { href: "soft-abyss-library.html#the-poem", label: "Read what E. left in the Library" };
     }
   };
 
