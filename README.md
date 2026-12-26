@@ -19,9 +19,11 @@ High-fidelity interactive HTML, dark theme only:
 | [`prototypes/soft-abyss-tape-07.html`](./prototypes/soft-abyss-tape-07.html) | Experience: Tape 07 — The Quiet Frequency |
 | [`prototypes/soft-abyss-house-that-remembers.html`](./prototypes/soft-abyss-house-that-remembers.html) | Experience: The House That Remembers |
 | [`prototypes/soft-abyss-letter-from-the-edge.html`](./prototypes/soft-abyss-letter-from-the-edge.html) | Experience: A Letter from the Edge |
-| [`prototypes/soft-abyss-library.html`](./prototypes/soft-abyss-library.html) | Library: public-domain Poe and soft-horror recommendations |
+| [`prototypes/soft-abyss-library.html`](./prototypes/soft-abyss-library.html) | Library: E.’s poem, five public-domain poems with a slow reader, soft-horror recommendations |
 
-Every page loads `prototypes/sanctuary.css` and `prototypes/sanctuary.js` (comfort settings, small-screen menu, remembered progress), so keep the folder together.
+Every page loads `prototypes/sanctuary.css` and `prototypes/sanctuary.js` (comfort settings, small-screen menu, remembered progress), and every page with sound loads `prototypes/sanctuary-sound.js`, so keep the folder together.
+
+The tape, the house, and the letter tell one story in that order. Finishing each one lights a window on the homepage and gives the visitor a part of the poem in the Library.
 
 Open any file in a browser. Audio is always user-initiated.
 

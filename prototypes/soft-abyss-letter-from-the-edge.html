@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0c0c0f" />
-  <meta name="description" content="A Letter from the Edge — a layered interactive literary piece for The Soft Abyss. Contemplative · reader-paced · low stimulation." />
+  <meta name="description" content="A Letter from the Edge. A letter for whoever has the house next, opened one passage at a time. About five minutes, with sound." />
   <title>A Letter from the Edge · The Soft Abyss</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Soft Abyss" />
   <meta property="og:title" content="A Letter from the Edge · The Soft Abyss" />
-  <meta property="og:description" content="A Letter from the Edge — a layered interactive literary piece for The Soft Abyss. Contemplative · reader-paced · low stimulation." />
+  <meta property="og:description" content="A Letter from the Edge. A letter for whoever has the house next, opened one passage at a time. About five minutes, with sound." />
   <meta name="twitter:card" content="summary" />
   <script src="sanctuary.js"></script>
+  <script src="sanctuary-sound.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" />
@@ -670,16 +671,16 @@
       color: var(--fg);
     }
     .letter-prose .salutation {
-      margin-bottom: 1.35em;
       color: color-mix(in srgb, var(--fg) 92%, var(--gold));
     }
-    .letter-prose p + p { margin-top: 1.2em; }
+    .letter-layer + .letter-layer { margin-top: 1.2em; }
     .letter-prose .aside {
       color: var(--muted);
       font-size: 0.95em;
     }
     .letter-prose .emphasis {
-      color: color-mix(in srgb, var(--fg) 90%, var(--gold));
+      margin-block: 1.6em; font-size: 1.3em; line-height: 1.4;
+      color: color-mix(in srgb, var(--fg) 82%, var(--gold));
     }
     .letter-prose em {
       font-style: italic;
@@ -938,25 +939,25 @@
         <div class="gate">
           <p class="gate__eyebrow">Experience · Literary letter</p>
           <h1 class="gate__title" id="gate-title">A Letter from the Edge</h1>
-          <p class="gate__subtitle">A layered reading. The page opens only as far as you ask. Nothing hurries you.</p>
+          <p class="gate__subtitle">E. has moved out. She left this on the side table, for whoever has the house next.</p>
 
           <div class="session-chips">
-            <span class="chip chip--gold">~8–12 min</span>
-            <span class="chip">Reader-paced</span>
-            <span class="chip">Optional ambient</span>
+            <span class="chip chip--gold">~5 min</span>
+            <span class="chip">At your pace</span>
+            <span class="chip">Better with headphones</span>
           </div>
           <div class="gate__actions">
             <button type="button" class="btn btn--primary" id="btn-resume" hidden></button>
-            <button type="button" class="btn btn--primary needs-js" id="btn-begin" data-od-id="begin-letter">Open the letter</button>
-            <a class="btn btn--subtle" href="soft-abyss-experiences.html">All experiences</a>
+            <button type="button" class="btn btn--primary needs-js" id="btn-begin-sound">Open it with sound</button>
+            <button type="button" class="btn btn--ghost needs-js" id="btn-begin" data-od-id="begin-letter">Open it in silence</button>
           </div>
 
           <div class="gate__letter-preview" aria-hidden="true">
             <div class="letter-preview-inner">
               <div class="letter-preview__seal"><span>E</span></div>
-              <p class="letter-preview__date">Undated · recovered</p>
-              <p class="letter-preview__title">From the edge of the known room</p>
-              <p class="letter-preview__meta">Ink still soft in places. The seal unbroken until you begin.</p>
+              <p class="letter-preview__date">The last evening of October</p>
+              <p class="letter-preview__title">Whoever has the house next</p>
+              <p class="letter-preview__meta">No stamp. The wax is still a little soft.</p>
             </div>
           </div>
 
@@ -965,7 +966,7 @@
             <p>The letter opens one passage at a time. Use the button, tap the page, or press Space. You can also open it all at once.</p>
             <ul class="session-list">
               <li>Leave whenever you like. Your place is kept on this device</li>
-              <li>It is silent unless you invite the room tone</li>
+              <li>The sound is soft and follows the letter. Turn it on or off at any time</li>
               <li>No jump scares, no timers, no score</li>
             </ul>
           </div>
@@ -991,41 +992,41 @@
               <header class="letter-head" id="layer-0">
                 <div class="letter-head__seal" aria-hidden="true"><span>E</span></div>
                 <p class="letter-head__date">The last evening of October</p>
-                <p class="letter-head__place">Written at the edge of the house, where the garden forgets to end</p>
+                <p class="letter-head__place">At the kitchen table, with the good pen</p>
               </header>
 
               <div class="letter-prose" id="letter-prose">
                 <!-- layers injected / revealed by script; static structure for no-JS fallback -->
                 <div class="letter-layer" data-layer="1">
-                  <p class="salutation">My dear companion of quieter hours—</p>
+                  <p class="salutation">Dear whoever has the house next,</p>
                 </div>
                 <div class="letter-layer" data-layer="2">
-                  <p>I write to you from a place that is not quite a location and not quite a mood. Call it the edge, if names help. It is the shelf of the world where the floorboards soften into fog, and the lamp still believes it is enough.</p>
+                  <p>Welcome. You’ll have found the scarf. The stove door sticks, so lift it and then turn. The hot tap is the cold tap. I’ve left a tag on anything that needed explaining, and on one or two things that can’t be.</p>
                 </div>
                 <div class="letter-layer" data-layer="3">
-                  <p>Do not imagine a cliff. Cliffs are dramatic; they perform for strangers. This is more intimate: a threshold worn smooth by many soft exits. The kind of border you notice only when you stop walking and the house continues without you for half a breath.</p>
+                  <p>I should start with why I’ve gone, because an empty house makes people imagine things. I’m eighty-one, my knees are bad on the stairs, and my sister Nell has a spare room by the sea and a great deal to say. The car comes on Thursday. I’m not ill and I’m not sad. I am mostly looking for my other glove.</p>
                 </div>
                 <div class="letter-layer" data-layer="4">
-                  <p class="aside">Outside, the trees keep their counsel. Something vast and unhurried moves behind the weather — not a monster, not a god, only a presence with good manners and a long memory.</p>
+                  <p>Now. You will hear a sound. It won’t be the first night. You’ll be doing something dull, washing a cup, and you’ll find you have been listening to it for some time. It’s low, it’s an E, and nobody you invite over will be able to hear it. I want you to read the next line twice.</p>
                 </div>
                 <div class="letter-layer" data-layer="5">
-                  <p>I have been listening. Not for messages. Messages are bright, and brightness is a kind of violence when you are already full of day. I have been listening for the shape of the silence between two ordinary sounds: the kettle’s almost-song, the floor’s patient complaint, the way a window holds the night as if it were a guest.</p>
+                  <p class="emphasis">There is nothing wrong with you.</p>
                 </div>
                 <div class="letter-layer" data-layer="6">
-                  <p>They will tell you the edge is dangerous. Sometimes it is. More often it is simply honest. Here the stories we tell ourselves grow thin, and underneath is not terror but a colder comfort: that you may rest without proving anything, that the cosmos does not require your performance, that dread and coziness can share a single chair.</p>
+                  <p>I wish I’d had that in writing. I lost a whole winter to thinking I was broken, and I was very neat about it, so nobody knew. What it was, as far as I can tell, is that something out past the field is extremely large and extremely old and had never been spoken to. I think it had been humming to itself, the way you do in an empty house. I don’t think it knew there was anybody in.</p>
                 </div>
                 <div class="letter-layer" data-layer="7">
-                  <p class="emphasis">If this letter finds you mid-scroll, mid-worry, mid-room — fold it slowly. There is no prize at the bottom. Only the permission to remain where the light is low and the hour is yours.</p>
+                  <p>So I talk to it. I say good evening. I tell it what I had for supper, and which birds. Once I had the flu and didn’t come down for three days, and on the third night it did the chickadee, all by itself, outside my window, so low that the water shook in the glass. I don’t know what you’d call that. I know what I’d call it if a neighbor did it.</p>
                 </div>
                 <div class="letter-layer" data-layer="8">
-                  <p>I will not ask you to follow me further. The edge is not a destination. It is a way of standing. When you are ready, seal the page again. The house will keep your place. The night, for all its size, has learned how to be gentle with those who enter it without hurry.</p>
+                  <p>You don’t have to be brave about it. I never was. Be ordinary at it. Put the kettle on where it can hear. And on the nights when it’s all too big, and there will be some, remember that it goes both ways. You are the small warm light that something enormous looks for, across a field, before it can settle.</p>
                 </div>
               </div>
 
               <footer class="letter-signature" id="letter-signature" tabindex="-1" hidden>
-                <p class="letter-signature__close">Yours, from the quiet brink,</p>
+                <p class="letter-signature__close">Yours, and now so is the house,</p>
                 <p class="letter-signature__name">E.</p>
-                <p class="letter-signature__post">Postscript — If the room feels slightly larger after reading, that is only the edge noticing you back. Keep the lights low.</p>
+                <p class="letter-signature__post">P.S. If you do sing to it, start low. And leave the lamp on, would you? I’ll be able to see it from the car.</p>
               </footer>
             </div>
           </article>
@@ -1054,9 +1055,9 @@
 
     <div class="audio-bar" id="audio-bar" role="region" aria-label="Optional ambient sound">
       <span class="audio-bar__dot" aria-hidden="true"></span>
-      <span class="audio-bar__status" id="audio-status">Room rests silent until invited.</span>
+      <span class="audio-bar__status" id="audio-status">The room is silent until you invite it.</span>
       <button type="button" class="btn btn--subtle" id="btn-ambient">
-        Invite soft room
+        Turn sound on
       </button>
     </div>
 
@@ -1091,6 +1092,7 @@
     panelGate: document.getElementById("panel-gate"),
     panelLetter: document.getElementById("panel-letter"),
     btnBegin: document.getElementById("btn-begin"),
+    btnSound: document.getElementById("btn-begin-sound"),
     btnResume: document.getElementById("btn-resume"),
     btnAdvance: document.getElementById("btn-advance"),
     btnUnfold: document.getElementById("btn-unfold"),
@@ -1109,14 +1111,8 @@
   };
 
   var state = {
-    layer: 0, /* 0 = not opened yet, 1..8 body, 9 = signature complete */
-    audioOn: false,
-    muted: true
+    layer: 0 /* 0 = not opened yet, 1..8 body, 9 = signature complete */
   };
-
-  var audioCtx = null;
-  var masterGain = null;
-  var nodes = [];
 
   /* ---------- Progress UI ---------- */
   function buildDots() {
@@ -1134,7 +1130,7 @@
     var shown = Math.min(state.layer, TOTAL_LAYERS + 1);
     if (el.progressLabel) {
       if (state.layer === 0) {
-        el.progressLabel.textContent = "Seal unbroken";
+        el.progressLabel.textContent = "Still sealed";
       } else if (state.layer <= TOTAL_LAYERS) {
         el.progressLabel.textContent = "Fold " + state.layer + " of " + TOTAL_LAYERS;
       } else {
@@ -1154,15 +1150,15 @@
       } else if (state.layer === 1) {
         el.hintText.textContent = "Use the button, tap the letter, or press Space for more.";
       } else if (state.layer < TOTAL_LAYERS) {
-        el.hintText.textContent = "Continue when you are ready — nothing advances alone.";
+        el.hintText.textContent = "Go on whenever you are ready.";
       } else if (state.layer === TOTAL_LAYERS) {
-        el.hintText.textContent = "One fold remains — the signature waits.";
+        el.hintText.textContent = "One fold left.";
       } else {
-        el.hintText.textContent = "The letter is whole. You may read again, or leave quietly.";
+        el.hintText.textContent = "That is all of it.";
       }
     }
     el.btnAdvance.textContent = state.layer === TOTAL_LAYERS
-      ? "Reveal the signature"
+      ? "Unfold the end"
       : "Unfold the next passage";
   }
 
@@ -1206,6 +1202,7 @@
 
     state.layer = targetLayer;
     updateProgress();
+    setPassage();
 
     /* Read the new passage aloud rather than only saying that one appeared */
     var fresh = document.querySelector(".is-fresh");
@@ -1270,7 +1267,7 @@
   function updateResume() {
     var layer = savedLayer();
     el.btnResume.textContent = "Continue at fold " + layer;
-    Sanctuary.offerReturn(el.btnResume, el.btnBegin, layer > 1);
+    Sanctuary.offerReturn(el.btnResume, el.btnSound, layer > 1);
   }
 
   /* ---------- Panels ---------- */
@@ -1325,129 +1322,39 @@
     if (el.announce) el.announce.textContent = "Letter returned to the first fold.";
   }
 
-  /* ---------- Audio (user-initiated only) ---------- */
-  function rampGain(g, value, time) {
-    if (!g || !audioCtx) return;
-    var now = audioCtx.currentTime;
-    g.gain.cancelScheduledValues(now);
-    g.gain.setValueAtTime(g.gain.value, now);
-    g.gain.linearRampToValueAtTime(value, now + time);
-  }
+  /* ---------- Sound (only ever started by a click) ----------
+     Each passage has its own room. At "nothing wrong with you" everything else falls away. */
+  var PASSAGES = [
+    { scene: { fire: 0.5, rain: 0.3 } },
+    { scene: { fire: 0.55, rain: 0.3 } },
+    { scene: { fire: 0.5, rain: 0.2, piano: 0.3 } },
+    { scene: { fire: 0.45, rain: 0.15, piano: 0.4 } },
+    { scene: { hum: 0.45, fire: 0.2 } },
+    { scene: { hum: 0.16 }, seconds: 2.5 },
+    { scene: { wind: 0.35, hum: 0.45, pad: 0.25 } },
+    { scene: { fire: 0.4, hum: 0.25, piano: 0.4 }, sound: "answerBird" },
+    { scene: { fire: 0.4, hum: 0.25, pad: 0.35, piano: 0.5 }, mood: "home" },
+    { scene: { fire: 0.4, hum: 0.2, pad: 0.35 }, mood: "home", sound: "home" }
+  ];
+  var sound = SanctuarySound.open({ level: 0.8, onChange: updateAudioUI });
 
-  function ensureAudio() {
-    if (audioCtx) return true;
-    var Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return false;
-    audioCtx = new Ctx();
-    masterGain = audioCtx.createGain();
-    masterGain.gain.value = 0;
-    masterGain.connect(audioCtx.destination);
-
-    /* Soft brown-ish noise as distant room */
-    var bufferSize = 2 * audioCtx.sampleRate;
-    var noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-    var data = noiseBuffer.getChannelData(0);
-    var last = 0;
-    for (var i = 0; i < bufferSize; i++) {
-      var white = Math.random() * 2 - 1;
-      last = (last + 0.02 * white) / 1.02;
-      data[i] = last * 3.5;
-    }
-    var noise = audioCtx.createBufferSource();
-    noise.buffer = noiseBuffer;
-    noise.loop = true;
-    var noiseFilter = audioCtx.createBiquadFilter();
-    noiseFilter.type = "lowpass";
-    noiseFilter.frequency.value = 420;
-    noiseFilter.Q.value = 0.6;
-    var noiseGain = audioCtx.createGain();
-    noiseGain.gain.value = 0.045;
-    noise.connect(noiseFilter);
-    noiseFilter.connect(noiseGain);
-    noiseGain.connect(masterGain);
-    noise.start();
-    nodes.push(noise);
-
-    /* Very soft low drone */
-    var osc = audioCtx.createOscillator();
-    osc.type = "sine";
-    osc.frequency.value = 55;
-    var oscGain = audioCtx.createGain();
-    oscGain.gain.value = 0.012;
-    osc.connect(oscGain);
-    oscGain.connect(masterGain);
-    osc.start();
-    nodes.push(osc);
-
-    var osc2 = audioCtx.createOscillator();
-    osc2.type = "sine";
-    osc2.frequency.value = 82.5;
-    var osc2Gain = audioCtx.createGain();
-    osc2Gain.gain.value = 0.006;
-    osc2.connect(osc2Gain);
-    osc2Gain.connect(masterGain);
-    osc2.start();
-    nodes.push(osc2);
-
-    return true;
-  }
-
-  function applyAudioLevel() {
-    if (!masterGain) return;
-    var target = state.audioOn && !state.muted ? 0.5 * Sanctuary.volume() : 0;
-    rampGain(masterGain, target, Sanctuary.still() ? 0.05 : 0.9);
-    document.body.classList.toggle("is-audio-live", state.audioOn);
+  function setPassage() {
+    var now = PASSAGES[state.layer];
+    sound.scene(now.scene, now.seconds || 4, now.mood);
+    if (state.layer) sound.play("paper");
+    if (now.sound) sound.play(now.sound);
     updateAudioUI();
   }
 
   function updateAudioUI() {
-    if (el.audioStatus) {
-      if (!state.audioOn) {
-        el.audioStatus.textContent = "Room rests silent until invited.";
-      } else if (state.muted) {
-        el.audioStatus.textContent = "Room ready · currently muted.";
-      } else {
-        el.audioStatus.textContent = "Soft room tone · low drone · nothing sharp.";
-      }
-    }
-    if (el.btnAmbient) {
-      el.btnAmbient.classList.toggle("is-on", state.audioOn);
-      el.btnAmbient.textContent = state.audioOn ? "Release room" : "Invite soft room";
-    }
-    el.headerMute.setAttribute("aria-pressed", String(state.muted || !state.audioOn));
-    document.body.classList.toggle("is-muted", state.muted);
-    document.body.classList.toggle("is-audio-live", state.audioOn);
-  }
-
-  function toggleAmbient() {
-    if (!state.audioOn) {
-      if (!ensureAudio()) {
-        if (el.audioStatus) el.audioStatus.textContent = "Audio unavailable in this browser.";
-        return;
-      }
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      state.audioOn = true;
-      /* Inviting room also unmutes for clarity of intent */
-      state.muted = false;
-    } else {
-      state.audioOn = false;
-      state.muted = true;
-    }
-    applyAudioLevel();
-  }
-
-  function setMuted(m) {
-    state.muted = m;
-    if (!state.muted && state.audioOn && audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume();
-    }
-    applyAudioLevel();
-  }
-
-  function toggleMute() {
-    /* Unmuting before anything was invited is an invitation */
-    if (!state.audioOn) toggleAmbient();
-    else setMuted(!state.muted);
+    el.audioStatus.textContent = !sound.supported ? "This browser cannot play the room’s sound."
+      : !sound.on ? "The room is silent until you invite it."
+      : "You can hear " + SanctuarySound.describe(PASSAGES[state.layer].scene) + ".";
+    el.btnAmbient.classList.toggle("is-on", sound.on);
+    el.btnAmbient.textContent = sound.on ? "Turn sound off" : "Turn sound on";
+    el.headerMute.setAttribute("aria-pressed", String(!sound.on));
+    document.body.classList.toggle("is-muted", !sound.on);
+    document.body.classList.toggle("is-audio-live", sound.on);
   }
 
   /* ---------- Events ---------- */
@@ -1459,13 +1366,17 @@
     advance();
   }
 
-  if (el.btnBegin) el.btnBegin.addEventListener("click", function () { beginLetter(0); });
-  el.btnResume.addEventListener("click", function () { beginLetter(savedLayer()); });
+  el.btnSound.addEventListener("click", function () { sound.start(); beginLetter(0); });
+  el.btnBegin.addEventListener("click", function () { sound.stop(); beginLetter(0); });
+  el.btnResume.addEventListener("click", function () {
+    if (sound.invited()) sound.start();
+    beginLetter(savedLayer());
+  });
   el.btnAdvance.addEventListener("click", advance);
   el.btnUnfold.addEventListener("click", unfoldAll);
   if (el.btnReplay) el.btnReplay.addEventListener("click", replayLetter);
-  if (el.btnAmbient) el.btnAmbient.addEventListener("click", toggleAmbient);
-  if (el.headerMute) el.headerMute.addEventListener("click", toggleMute);
+  el.btnAmbient.addEventListener("click", sound.toggle);
+  el.headerMute.addEventListener("click", sound.toggle);
 
   if (el.letterDoc) {
     el.letterDoc.addEventListener("click", function (e) {
@@ -1517,17 +1428,6 @@
     }
   });
 
-  Sanctuary.onVolume(applyAudioLevel);
-  /* The Back button can restore this page after pagehide faded it out */
-  window.addEventListener("pageshow", function (e) { if (e.persisted) applyAudioLevel(); });
-
-  window.addEventListener("pagehide", function () {
-    if (audioCtx && audioCtx.state !== "closed") {
-      try {
-        if (masterGain) rampGain(masterGain, 0, 0.1);
-      } catch (e) { /* ignore */ }
-    }
-  });
 })();
   </script>
 </body>

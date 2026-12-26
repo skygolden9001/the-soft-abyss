@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0c0c0f" />
-  <meta name="description" content="Tape 07 — The Quiet Frequency. A short branching found-tape for The Soft Abyss. ~6–9 min · low stimulation · optional soft audio." />
+  <meta name="description" content="Tape 07 — The Quiet Frequency. A retired piano tuner explains, at two in the morning, a sound nobody else can hear. A short branching story with sound." />
   <title>Tape 07 — The Quiet Frequency · The Soft Abyss</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Soft Abyss" />
-  <meta property="og:title" content="Tape 07 — The Quiet Frequency · The Soft Abyss" />
-  <meta property="og:description" content="Tape 07 — The Quiet Frequency. A short branching found-tape for The Soft Abyss. ~6–9 min · low stimulation · optional soft audio." />
+  <meta property="og:title" content="Tape 07 — The Quiet Frequency. A retired piano tuner explains, at two in the morning, a sound nobody else can hear. A short branching story with sound." />
+  <meta property="og:description" content="Tape 07 — The Quiet Frequency. A retired piano tuner explains, at two in the morning, a sound nobody else can hear. A short branching story with sound." />
   <meta name="twitter:card" content="summary" />
   <script src="sanctuary.js"></script>
+  <script src="sanctuary-sound.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" />
@@ -631,6 +632,23 @@
       color: color-mix(in srgb, var(--fg) 92%, var(--gold));
     }
 
+    .hum { margin-top: var(--space-7); max-width: var(--max-read); }
+    .hum__waves { display: block; width: 100%; height: 56px; margin-bottom: var(--space-4); overflow: hidden; }
+    .hum__waves path { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity 2.4s var(--ease-out); }
+    .hum__hers { stroke: var(--gold); }
+    .hum__its { stroke: var(--accent); opacity: 0.35 !important; }
+    .is-humming .hum__hers { opacity: 0.9; animation: hum-along 2.4s linear infinite; }
+    .is-answered .hum__its { opacity: 0.95 !important; animation: hum-along-slow 9.6s linear infinite; }
+    @keyframes hum-along { to { transform: translateX(40px); } }
+    @keyframes hum-along-slow { to { transform: translateX(80px); } }
+    .hum__reply {
+      margin-top: var(--space-4); font-family: var(--font-display); font-size: 1.0625rem;
+      line-height: 1.7; color: color-mix(in srgb, var(--fg) 92%, var(--gold));
+    }
+    .hum__reply p + p { margin-top: 0.8em; }
+    .hum__reply p { animation: hum-line 1.6s var(--ease-out); }
+    @keyframes hum-line { from { opacity: 0; } }
+
     .tape-break {
       height: 1px;
       border: 0;
@@ -898,18 +916,18 @@
         <div class="gate">
           <p class="gate__eyebrow">Experience · Found tape</p>
           <h1 class="gate__title" id="gate-title">Tape 07 — The Quiet Frequency</h1>
-          <p class="gate__subtitle">A short branching piece. Soft choices. Something hums just under hearing.</p>
+          <p class="gate__subtitle">A retired piano tuner sits down in her kitchen at two in the morning to tell you about a sound.</p>
 
           <div class="session-chips">
-            <span class="chip chip--gold">~6–9 min</span>
+            <span class="chip chip--gold">~5 min</span>
             <span class="chip">Low stimulation</span>
-            <span class="chip">Optional soft audio</span>
+            <span class="chip">Better with headphones</span>
           </div>
           <noscript><p class="no-script-note">This tape branches with JavaScript, which is off in this browser. <a href="soft-abyss-letter-from-the-edge.html">A Letter from the Edge</a> can be read without it.</p></noscript>
           <div class="gate__actions">
             <button type="button" class="btn btn--primary" id="btn-resume" hidden></button>
-            <button type="button" class="btn btn--primary needs-js" id="btn-begin" data-od-id="begin-tape">Begin the tape</button>
-            <a class="btn btn--subtle" href="soft-abyss-experiences.html">All experiences</a>
+            <button type="button" class="btn btn--primary needs-js" id="btn-begin-sound">Begin with sound</button>
+            <button type="button" class="btn btn--ghost needs-js" id="btn-begin" data-od-id="begin-tape">Begin in silence</button>
           </div>
 
           <div class="gate__cassette" aria-hidden="true">
@@ -922,17 +940,17 @@
               <div class="cassette-label">
                 <span class="cassette-label__id">Archive · TAPE-07</span>
                 <span class="cassette-label__title">The Quiet Frequency</span>
-                <span class="cassette-label__meta">Side A recovered · undated · soft degradation present</span>
+                <span class="cassette-label__meta">Side A · January · “the good one”</span>
               </div>
             </div>
           </div>
 
           <div class="session-notes" role="region" aria-labelledby="notes-title">
             <h2 class="session-notes__title" id="notes-title">Good to know</h2>
-            <p>You read a passage, then choose where it goes next. Every branch is gentle, and there are five endings.</p>
+            <p>You read a passage, then choose where it goes next. There are five endings, and none of them is a bad one.</p>
             <ul class="session-list">
               <li>Leave whenever you like. Your place is kept on this device</li>
-              <li>It is silent unless you invite the tape hiss</li>
+              <li>The sound is soft and follows the story. Turn it on or off at any time</li>
               <li>No jump scares, no timers, no score</li>
             </ul>
           </div>
@@ -949,9 +967,9 @@
 
     <div class="audio-bar" id="audio-bar" role="region" aria-label="Optional tape audio">
       <span class="audio-bar__dot" aria-hidden="true"></span>
-      <span class="audio-bar__status" id="audio-status">Tape rests silent until invited.</span>
+      <span class="audio-bar__status" id="audio-status">The tape is silent until you invite it.</span>
       <button type="button" class="btn btn--subtle" id="btn-hiss">
-        Invite soft hiss
+        Turn sound on
       </button>
     </div>
 
@@ -979,267 +997,219 @@
 
 
   /* ---------- Narrative graph ----------
-     Gentle Archive 81-inspired found tape.
-     Choices are contemplative; endings soft.
+     E., a retired piano tuner, talks to a tape recorder in her kitchen.
+     cls "voice" is E. speaking, "degrade" is a sound caption, "aside" is quiet narration.
+     scene is what can be heard; sound plays once on arriving.
   -------------------------------------- */
   var NODES = {
     intro: {
-      id: "intro",
-      stamp: "00:00 · recovered",
-      freq: "— Hz",
+      stamp: "00:00 · side A",
+      freq: "tape hiss",
+      scene: { tape: 0.5, rain: 0.2, hum: 0.12 },
+      sound: "clunk",
       body: [
-        { t: "p", c: "The cassette is warm from a pocket that is no longer here. Its label is hand-lettered in faded ink:" },
-        { t: "p", c: "<em>07 · Quiet Frequency</em>" },
-        { t: "p", cls: "aside", c: "You press play. The room does not change. Only the air seems to lean closer." },
-        { t: "p", cls: "voice", c: "If this finds you — good. I am not sure who I am speaking to. I am less sure who is speaking. The number on the box is seven. The number on the wall clock is wrong." },
-        { t: "p", cls: "degrade", c: "[ soft grit · a held breath · then a tone so low it is almost a room ]" }
+        { c: "The cassette was in the kitchen drawer, under the takeout menus and a ball of string. The label says <em>07</em>, and below that, in the same blue ballpoint, <em>the good one</em>." },
+        { c: "You press play. There is a clunk, a long breath of hiss, and then somebody pulling a chair up to a table." },
+        { cls: "voice", c: "Right. Is it going round? It’s going round." },
+        { cls: "voice", c: "It’s ten past two in the morning, it’s January, and I’m in my bathrobe. I tuned pianos for thirty-one years, so I know what I’m talking about when I say there is an E in this house, and it isn’t coming from the piano." },
+        { cls: "degrade", c: "[ she stops talking · under the hiss, very low, something goes on ]" }
       ],
       choices: [
-        {
-          label: "Stay with the tone",
-          hint: "Let the hum settle under the words.",
-          to: "tone"
-        },
-        {
-          label: "Listen for the room around the speaker",
-          hint: "Chairs, windows, something behind the voice.",
-          to: "room"
-        }
+        { label: "Listen to the note", hint: "It is lower than you expect.", to: "tone" },
+        { label: "Listen to the room she is sitting in", hint: "A chair, a kettle, weather at the window.", to: "room" }
       ]
     },
 
     tone: {
-      id: "tone",
-      stamp: "02:14 · side A",
-      freq: "~41 Hz",
+      stamp: "01:32 · side A",
+      freq: "41.2 Hz",
+      scene: { tape: 0.4, hum: 0.48 },
       body: [
-        { t: "p", cls: "voice", c: "There is a frequency under everything. Not a message. A place. I found it by accident — a radio between stations, a kettle just before boil, the way a building sings after midnight." },
-        { t: "p", c: "The tone on the tape does not rise. It simply becomes more present, as if you were the one who moved closer." },
-        { t: "p", cls: "voice", c: "If you stay with it, do not force meaning. Meaning is a bright light. This prefers the edge of vision." },
-        { t: "p", cls: "aside", c: "Your own breath begins to match something that is not quite a rhythm." }
+        { cls: "voice", c: "That’s it. That’s the lowest E on a piano, near enough. Forty-one and a bit. You don’t hear it so much as notice you’ve been standing in it." },
+        { cls: "voice", c: "The electric company came. A nice boy came about the pipes. They stood in my kitchen with their heads on one side and said no, ma’am, sorry. And I said thank you, and I made them coffee, and that winter I decided it was me." },
+        { cls: "aside", c: "The hiss thins out. The note is still there when you look for it, the way your own pulse is." },
+        { cls: "voice", c: "I want to say this part slowly, in case you’re where I was. I lay upstairs for a whole winter certain that something in me had come loose. I never told a soul. I got very good at leaving the radio on." }
       ],
       choices: [
-        {
-          label: "Match your breath to the hum",
-          hint: "A soft alignment. Nothing demanded.",
-          to: "breath"
-        },
-        {
-          label: "Name it only as weather",
-          hint: "Refuse the myth; keep the comfort.",
-          to: "weather"
-        }
+        { label: "Keep listening with her", hint: "She is about to do something foolish.", to: "breath" },
+        { label: "Ask what else it could be", hint: "There is always the weather.", to: "weather" }
       ]
     },
 
     room: {
-      id: "room",
-      stamp: "02:18 · field note",
-      freq: "ambient",
+      stamp: "01:40 · the kitchen",
+      freq: "rain, light",
+      scene: { tape: 0.45, rain: 0.35, radiator: 0.3, hum: 0.1 },
       body: [
-        { t: "p", c: "Behind the voice: a radiator ticking itself cool. A window with loose weatherstripping. Someone walking a hallway that does not quite map to the building you know." },
-        { t: "p", cls: "voice", c: "I am recording from the second floor of a house that remembers more than it should. The wallpaper is the color of old tea. The light is kind. The doors do not slam. They wait." },
-        { t: "p", cls: "degrade", c: "[ a chair scrapes · not threat · only presence ]" },
-        { t: "p", cls: "voice", c: "If you are listening for horror, you will invent it. If you are listening for company, you may find a quieter kind." }
+        { c: "You let the note go and listen to everything around it. A kettle ticking as it cools. Rain, the small kind. Somewhere a clock has been shut in a drawer and is still going." },
+        { cls: "voice", c: "I should describe it, for whoever you are. Kitchen. Yellow light. The wallpaper’s the color of tea because it’s had forty years of tea. There’s two chairs. I only need the one, but a table with one chair looks like a punishment." },
+        { cls: "degrade", c: "[ a cup set down · a long, low something, which she talks over ]" },
+        { cls: "voice", c: "If you’ve come for a ghost, I’m going to disappoint you. Everybody who ever lived here died somewhere else, of ordinary things, mostly in Ohio." }
       ],
       choices: [
-        {
-          label: "Follow the hallway sound",
-          hint: "Stay curious without chasing.",
-          to: "hallway"
-        },
-        {
-          label: "Stay in the room with the radiator",
-          hint: "Warmth first. Mystery later.",
-          to: "radiator"
-        }
+        { label: "Follow her down the hall", hint: "She takes the recorder with her.", to: "hallway" },
+        { label: "Stay by the radiator", hint: "It is the warmest place in the house.", to: "radiator" }
       ]
     },
 
     breath: {
-      id: "breath",
-      stamp: "04:02 · alignment",
-      freq: "~41 Hz",
+      stamp: "03:10 · February",
+      freq: "164.8 Hz, hers",
+      scene: { tape: 0.4, hum: 0.4 },
       body: [
-        { t: "p", c: "In. The tone holds. Out. The tone holds. Nothing accelerates. Nothing rewards you with a twist." },
-        { t: "p", cls: "voice", c: "Good. You did not ask the frequency to explain itself. That is rarer than you think." },
-        { t: "p", c: "A second layer appears — not louder, only nearer. It sounds almost like distant traffic on a wet road, or the ocean heard through a shell you know is only plastic." },
-        { t: "p", cls: "voice", c: "I will leave you a choice that is not a trap. Both doors open to the same house." }
+        { cls: "voice", c: "So. February. I’d had enough. I stood in the middle of this kitchen in my socks and I hummed at it. Out of spite, really. Same note, two octaves up, because I’m not a bear." },
+        { cls: "degrade", c: "[ a woman’s voice, not a singer’s, holding one note ]" },
+        { cls: "voice", c: "And it stopped." },
+        { c: "On the tape, everything stops. You find you are holding your breath for somebody else’s kitchen, years ago." },
+        { cls: "voice", c: "Don’t you dare turn it off. This is the good bit." }
       ],
+      hum: true,
       choices: [
-        {
-          label: "Ask the tone to stay soft",
-          hint: "Invite without commanding.",
-          to: "end_settles"
-        },
-        {
-          label: "Ask what the house wants remembered",
-          hint: "A literary door, still gentle.",
-          to: "end_remembers"
-        }
+        { label: "Wait for it to answer", hint: "Give it a moment. It is shy.", to: "end_remembers" },
+        { label: "Let it be quiet", hint: "Not everything has to speak tonight.", to: "end_settles" }
       ]
     },
 
     weather: {
-      id: "weather",
-      stamp: "04:08 · refusal",
-      freq: "unlabeled",
+      stamp: "03:05 · a list",
+      freq: "rain, heavier",
+      scene: { tape: 0.4, rain: 0.55, wind: 0.3, hum: 0.12 },
       body: [
-        { t: "p", c: "You treat the hum the way you treat fog: present, temporary, not a plot." },
-        { t: "p", cls: "voice", c: "Yes. That works too. Some of us came here for answers. Some of us came here to stop being chased by answers." },
-        { t: "p", cls: "aside", c: "The tape’s grit softens. For a moment it sounds almost new — as if the archive itself has decided not to perform age for you." },
-        { t: "p", cls: "voice", c: "If you catalog this later, write: <em>weather</em>. Not omen. Not signal. Weather." }
+        { cls: "voice", c: "Oh, I had a list. The freezer. The highway. The river going over the weir. Blood in my own ears. There’s a man two towns over who hears one too, and he says it’s the government, and I said, doing what? In E?" },
+        { cls: "aside", c: "You laugh out loud, alone, at a tape recorder. The rain on the recording is doing its best to sound like an explanation." },
+        { cls: "voice", c: "In the end I wrote <em>weather</em> on the box, because weather is a thing you can live beside without winning. You put a coat on. You say, big one tonight." },
+        { cls: "voice", c: "I’m not saying that’s what it is. I’m saying that’s when I started sleeping." }
       ],
       choices: [
-        {
-          label: "Catalog it and rest the reels",
-          hint: "Archive with care; leave light low.",
-          to: "end_catalogued"
-        },
-        {
-          label: "Leave the tape for the next listener",
-          hint: "Share the quiet without ceremony.",
-          to: "end_shared"
-        }
+        { label: "Write it on the label and put the tape away", hint: "Weather will do.", to: "end_catalogued" },
+        { label: "Leave it out for whoever comes next", hint: "Somebody else may be lying awake.", to: "end_shared" }
       ]
     },
 
     hallway: {
-      id: "hallway",
-      stamp: "04:11 · threshold",
-      freq: "footfall soft",
+      stamp: "02:50 · walking",
+      freq: "fainter, then not",
+      scene: { tape: 0.4, wind: 0.4, hum: 0.35, pad: 0.15 },
       body: [
-        { t: "p", c: "The hallway does not lengthen to frighten you. It is simply longer than the floorplan suggested." },
-        { t: "p", cls: "voice", c: "I walk it when the house is kind. There is a window at the end that shows a sky one hour earlier than the sky outside. I do not correct it. I sit under it and wait for the hours to meet." },
-        { t: "p", c: "On the tape, a soft laugh — human, tired, almost fond." },
-        { t: "p", cls: "voice", c: "You do not have to come further. Looking is already a form of company." }
+        { cls: "voice", c: "I’m walking now. That’s my slippers. This hall is eleven paces, I’ve measured it, and at night it’s thirteen. I don’t make a fuss. We all get a bit longer at night." },
+        { c: "You count without meaning to. Eleven. Twelve. A board lets out its breath. Thirteen." },
+        { cls: "voice", c: "There’s a window down this end, and the sky in it runs about an hour behind. It’s dark everywhere else and this one’s still got a bit of orange in it. I had a man out to fix the frame. He looked at it for a while, and then he asked if he could bring his wife." },
+        { cls: "voice", c: "So I put a seat under it. That’s my whole approach, if you want it. Find out where the strange thing is, and put a seat there." }
       ],
       choices: [
-        {
-          label: "Sit under the wrong-hour sky",
-          hint: "Rest beside the anomaly.",
-          to: "end_settles"
-        },
-        {
-          label: "Turn back toward the radiator’s room",
-          hint: "Choose the known warmth.",
-          to: "radiator"
-        }
+        { label: "Sit down beside her", hint: "There is still some orange left.", to: "end_settles" },
+        { label: "Go back where it is warm", hint: "The radiator has started up.", to: "radiator" }
       ]
     },
 
     radiator: {
-      id: "radiator",
-      stamp: "04:20 · domestic",
+      stamp: "04:05 · the kitchen",
       freq: "tick · tick",
+      scene: { tape: 0.4, radiator: 0.8, rain: 0.25, hum: 0.14 },
       body: [
-        { t: "p", c: "Metal contracts. Heat leaves in polite increments. This is the sound of a building being ordinary on purpose." },
-        { t: "p", cls: "voice", c: "I record the radiator when the dread gets clever. Clever dread hates plumbing. It hates the fact that comfort is also a system — pipes, pressure, care." },
-        { t: "p", cls: "aside", c: "You notice your shoulders have lowered without asking permission." },
-        { t: "p", cls: "voice", c: "There is still a quiet frequency under this. It does not need to win. It only needs a chair." }
+        { cls: "degrade", c: "[ tick · tick · a pause · tick ]" },
+        { cls: "voice", c: "That’s only the radiator. I always record a few minutes of it, so there’s something on the tape that’s exactly what it sounds like." },
+        { cls: "aside", c: "Metal, shrinking back to its own size. You notice that your shoulders have come down." },
+        { cls: "voice", c: "On bad nights I sit with my back to it and name what I can hear. Radiator. Rain. Refrigerator. Me. And then the other one, last, when it’s got plenty of company. It’s not so big when it’s fifth." }
       ],
       choices: [
-        {
-          label: "Let the tape end while the room stays warm",
-          hint: "A soft closing.",
-          to: "end_settles"
-        },
-        {
-          label: "Loop the domestic minute once more",
-          hint: "A gentle return, not a trap.",
-          to: "loop_domestic"
-        }
+        { label: "Let the tape run out", hint: "She sounds tired, in a good way.", to: "end_settles" },
+        { label: "Rewind, and hear the radiator again", hint: "Just the one minute.", to: "loop_domestic" }
       ]
     },
 
     loop_domestic: {
-      id: "loop_domestic",
-      stamp: "05:01 · soft loop",
+      stamp: "04:05 · again",
       freq: "tick · tick",
+      scene: { tape: 0.4, radiator: 0.8, rain: 0.25, hum: 0.3 },
+      sound: "clunk",
       body: [
-        { t: "p", cls: "degrade", c: "[ the reels hesitate · then accept a small circle ]" },
-        { t: "p", c: "The same radiator. Almost. The ticks land half a breath later. The voice does not re-enter. Only the house remains, practicing being safe." },
-        { t: "p", cls: "aside", c: "You may leave the loop whenever you wish. It will not tighten." }
+        { cls: "degrade", c: "[ the reels whir backward · stop · go on ]" },
+        { c: "Tick. Tick. A pause. Tick. You know where the pause goes now, and it is pleasant to be right about something." },
+        { c: "For this whole minute she doesn’t speak. You can hear her deciding not to." },
+        { cls: "aside", c: "So you name them for her. Radiator. Rain. Refrigerator. Her. And then the other one, fifth, which you would swear has settled itself against the wall to listen." }
       ],
       choices: [
-        {
-          label: "Step out of the loop",
-          hint: "Close with warmth intact.",
-          to: "end_settles"
-        },
-        {
-          label: "Stay one more quiet minute",
-          hint: "Then the tape will rest itself.",
-          to: "end_loop"
-        }
+        { label: "Let her carry on", hint: "She has one more thing to say.", to: "end_settles" },
+        { label: "Once more", hint: "Nobody is counting.", to: "end_loop" }
       ]
     },
 
     /* ---- Endings ---- */
     end_settles: {
-      id: "end_settles",
       ending: true,
-      seal: "The Frequency Settles",
-      stamp: "end · soft close",
-      freq: "resting",
+      seal: "The Tape Runs Out",
+      stamp: "end of side A",
+      freq: "41.2 Hz, in no hurry",
+      scene: { tape: 0.3, hum: 0.35, pad: 0.3, piano: 0.5 },
       body: [
-        { t: "p", cls: "voice", c: "I will not say goodbye as if we are finished. I will say: the room is still here when you need a lower light." },
-        { t: "p", c: "The tone thins until it is only the ordinary hum of a building at night — fridge, wires, distant traffic. Companionable. Unremarkable. Enough." },
-        { t: "p", cls: "aside", c: "The cassette clicks to a stop. Your hands do not shake. The quiet continues without needing an audience." }
+        { cls: "voice", c: "Well. That’s me. My tea’s gone cold and I’ve told you everything I know, which didn’t take long." },
+        { cls: "voice", c: "If you hear it, it isn’t you. That’s all I wanted to say. I’d have liked someone to tell me that in about November." },
+        { c: "The chair goes back. The slippers cross the floor. She has forgotten to switch off the recorder, so you get the rest of it: a light switch, the stairs, the house closing over the place where she was." },
+        { cls: "aside", c: "And the note, going on, like someone sitting up with you." }
       ]
     },
 
     end_remembers: {
-      id: "end_remembers",
       ending: true,
-      seal: "What the House Keeps",
-      stamp: "end · literary",
-      freq: "held",
+      seal: "It Answers",
+      stamp: "03:58 · side A",
+      freq: "82.4 Hz, not hers",
+      scene: { tape: 0.3, hum: 0.4, pad: 0.3, piano: 0.45 },
+      mood: "home",
+      sound: "answer",
       body: [
-        { t: "p", cls: "voice", c: "It wants the ordinary things remembered: who left a cup by the sink, who fixed the latch, who turned the music down without being asked." },
-        { t: "p", c: "Not names for a ledger. Names for a kind of weather that once passed through these rooms and made them softer." },
-        { t: "p", cls: "voice", c: "If you carry anything from this tape, let it be permission to keep a small light on for no performance at all." },
-        { t: "p", cls: "aside", c: "The frequency does not resolve into a secret. It resolves into a chair you can still sit in." }
+        { c: "You wait. The hiss goes round and round." },
+        { cls: "degrade", c: "[ very low · very slow · one note, a little flat ]" },
+        { cls: "voice", c: "There. <em>There.</em> Did you — that’s not an echo. I know what an echo is. That’s my note. It’s got it a bit flat." },
+        { c: "It tries again, and gets it right." },
+        { cls: "aside", c: "She is laughing, or something near it. Underneath her the whole house holds one enormous, careful E, as if it had been handed something breakable." },
+        { cls: "voice", c: "I’ve been telling it things ever since. What’s for dinner. The names of the birds. I don’t know what it is. I know it likes the chickadee." }
       ]
     },
 
     end_catalogued: {
-      id: "end_catalogued",
       ending: true,
-      seal: "Catalogued Quietly",
-      stamp: "end · archive",
-      freq: "filed",
+      seal: "Weather, in E",
+      stamp: "label, side A",
+      freq: "rain, easing",
+      scene: { rain: 0.4, wind: 0.25, hum: 0.2, piano: 0.45 },
+      sound: "cassettes",
       body: [
-        { t: "p", c: "You write on a slip of cream paper, or in a notes app that does not demand tags:" },
-        { t: "p", c: "<em>TAPE-07 · Quiet Frequency · weather, not omen · safe to re-enter</em>" },
-        { t: "p", cls: "voice", c: "Thank you for not turning me into a puzzle. The archive survives better when it is allowed to be a mood." },
-        { t: "p", cls: "aside", c: "You return the cassette to its sleeve. The shelf accepts it without ceremony." }
+        { c: "There is a space on the label under <em>the good one</em>. You find a pen in the same drawer." },
+        { c: "<em>Weather</em>, you write. And then, because she would want it done properly, <em>in E</em>." },
+        { c: "The tape goes back under the menus and the string. You shut the drawer. Around you the house hums to itself, low and steady, like any house, and you put on a sweater, and you say it out loud to see how it sounds." },
+        { cls: "voice", c: "Big one tonight." }
       ]
     },
 
     end_shared: {
-      id: "end_shared",
       ending: true,
-      seal: "Left for the Next Listener",
-      stamp: "end · open hand",
-      freq: "shared",
+      seal: "For the Next Person",
+      stamp: "the kitchen table",
+      freq: "a small light",
+      scene: { rain: 0.15, hum: 0.2, pad: 0.3, piano: 0.5 },
+      mood: "home",
+      sound: "lamp",
       body: [
-        { t: "p", c: "You do not keep the tape as a trophy. You leave it where someone tired might find it — a table, a shared drive, a quiet URL." },
-        { t: "p", cls: "voice", c: "If you are the next listener: nothing here will grab your wrist. Sit if you want. Leave if you need. The frequency will not take offense." },
-        { t: "p", cls: "aside", c: "Somewhere, a radiator ticks itself cool. Somewhere, a sky is one hour early. Both are fine." }
+        { c: "You leave the recorder on the kitchen table with the tape in it, and turn the second chair out a little, so it looks expected." },
+        { c: "On the back of a menu you write: <em>Press play. It isn’t you.</em>" },
+        { c: "Some night there will be somebody standing here in their socks at ten past two with a hand on their chest, wondering what has come loose. They will see the note. They will sit down." },
+        { cls: "aside", c: "You leave the small light on over the stove. It can be seen from the road." }
       ]
     },
 
     end_loop: {
-      id: "end_loop",
       ending: true,
-      seal: "The Loop Softens",
-      stamp: "end · gentle circle",
-      freq: "tick · rest",
+      seal: "The Fifth Thing",
+      stamp: "04:05 · again",
+      freq: "tick · tick",
+      scene: { tape: 0.25, radiator: 0.7, hum: 0.5, pad: 0.15 },
       body: [
-        { t: "p", c: "One more minute. The ticks grow farther apart, as if the house is falling asleep in public and trusts you not to stare." },
-        { t: "p", cls: "degrade", c: "[ tape end · soft leader · silence with grain ]" },
-        { t: "p", cls: "aside", c: "You may return to the beginning whenever you like. The path will not punish familiarity. Some frequencies are meant to be re-entered like a favorite room." }
+        { c: "Tick. Tick." },
+        { c: "You have lost track of how many times. The rain has gone off somewhere. The refrigerator shudders and stops. One by one the ordinary sounds turn in for the night, until there are only two of you left." },
+        { c: "You and the fifth thing. It has been keeping time with the radiator, you realize. It has been doing it all along, the way you’d tap a foot for someone learning to play." },
+        { cls: "degrade", c: "[ tick · and under it, softly · tick ]" }
       ]
     }
   };
@@ -1251,6 +1221,7 @@
     panelStory: document.getElementById("panel-story"),
     storyRoot: document.getElementById("story-root"),
     btnBegin: document.getElementById("btn-begin"),
+    btnSound: document.getElementById("btn-begin-sound"),
     btnResume: document.getElementById("btn-resume"),
     btnHiss: document.getElementById("btn-hiss"),
     headerMute: document.getElementById("header-mute"),
@@ -1260,135 +1231,54 @@
 
   var state = {
     node: "gate",
-    path: [],
-    audioOn: false,
-    muted: true
+    path: []
   };
 
-  /* ---------- Optional soft hiss / drone (user-initiated) ---------- */
-  var audioCtx = null;
-  var masterGain = null;
-  var hissNodes = [];
-
-  function rampGain(g, value, seconds) {
-    if (!g || !audioCtx) return;
-    var now = audioCtx.currentTime;
-    var t = Sanctuary.still() ? 0.05 : (seconds || 0.55);
-    g.gain.cancelScheduledValues(now);
-    g.gain.setValueAtTime(g.gain.value, now);
-    g.gain.linearRampToValueAtTime(value, now + t);
-  }
-
-  function ensureAudio() {
-    if (audioCtx) return true;
-    var Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return false;
-    audioCtx = new Ctx();
-    masterGain = audioCtx.createGain();
-    masterGain.gain.value = 0;
-    masterGain.connect(audioCtx.destination);
-
-    /* Soft filtered noise bed */
-    var bufferSize = 2 * audioCtx.sampleRate;
-    var noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-    var data = noiseBuffer.getChannelData(0);
-    for (var i = 0; i < bufferSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * 0.4;
-    }
-    var noise = audioCtx.createBufferSource();
-    noise.buffer = noiseBuffer;
-    noise.loop = true;
-    var noiseFilter = audioCtx.createBiquadFilter();
-    noiseFilter.type = "lowpass";
-    noiseFilter.frequency.value = 900;
-    noiseFilter.Q.value = 0.5;
-    var noiseGain = audioCtx.createGain();
-    noiseGain.gain.value = 0.04;
-    noise.connect(noiseFilter);
-    noiseFilter.connect(noiseGain);
-    noiseGain.connect(masterGain);
-    noise.start();
-
-    /* Very low drone */
-    var osc = audioCtx.createOscillator();
-    osc.type = "sine";
-    osc.frequency.value = 41.2;
-    var oscGain = audioCtx.createGain();
-    oscGain.gain.value = 0.012;
-    var osc2 = audioCtx.createOscillator();
-    osc2.type = "sine";
-    osc2.frequency.value = 82.4;
-    var osc2Gain = audioCtx.createGain();
-    osc2Gain.gain.value = 0.004;
-    osc.connect(oscGain);
-    osc2.connect(osc2Gain);
-    oscGain.connect(masterGain);
-    osc2Gain.connect(masterGain);
-    osc.start();
-    osc2.start();
-
-    hissNodes = [noise, osc, osc2, noiseFilter, noiseGain, oscGain, osc2Gain];
-    return true;
-  }
-
-  function applyAudioLevel() {
-    if (!masterGain) return;
-    var level = 0;
-    if (state.audioOn && !state.muted) {
-      level = 0.7 * Sanctuary.volume();
-    }
-    rampGain(masterGain, level, 0.6);
-    document.body.classList.toggle("is-audio-live", state.audioOn);
-    document.body.classList.toggle("is-muted", state.muted);
-    updateAudioUI();
-  }
+  /* ---------- Sound (only ever started by a click) ---------- */
+  var sound = SanctuarySound.open({ level: 0.8, onChange: updateAudioUI });
 
   function updateAudioUI() {
-    var live = state.audioOn && !state.muted;
-    if (el.audioStatus) {
-      if (!state.audioOn) {
-        el.audioStatus.textContent = "Tape rests silent until invited.";
-      } else if (state.muted) {
-        el.audioStatus.textContent = "Hiss ready · room is muted.";
-      } else {
-        el.audioStatus.textContent = "Soft hiss · low drone · nothing sharp.";
-      }
-    }
-    if (el.btnHiss) {
-      el.btnHiss.classList.toggle("is-on", state.audioOn);
-      el.btnHiss.textContent = state.audioOn ? "Release hiss" : "Invite soft hiss";
-    }
-    el.headerMute.setAttribute("aria-pressed", String(state.muted || !state.audioOn));
+    var node = NODES[state.node];
+    el.audioStatus.textContent = !sound.supported ? "This browser cannot play the tape’s sound."
+      : !sound.on ? "The tape is silent until you invite it."
+      : node ? "You can hear " + SanctuarySound.describe(node.scene) + "."
+      : "The tape is ready.";
+    el.btnHiss.classList.toggle("is-on", sound.on);
+    el.btnHiss.textContent = sound.on ? "Turn sound off" : "Turn sound on";
+    document.body.classList.toggle("is-audio-live", sound.on);
+    document.body.classList.toggle("is-muted", !sound.on);
+    el.headerMute.setAttribute("aria-pressed", String(!sound.on));
   }
 
-  function toggleHiss() {
-    if (!state.audioOn) {
-      if (!ensureAudio()) {
-        if (el.audioStatus) el.audioStatus.textContent = "Audio unavailable in this browser.";
-        return;
-      }
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      state.audioOn = true;
-      state.muted = false;
-    } else {
-      state.audioOn = false;
-      state.muted = true;
-    }
-    applyAudioLevel();
-  }
-
-  function setMuted(m) {
-    state.muted = m;
-    if (!state.muted && state.audioOn && audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume();
-    }
-    applyAudioLevel();
-  }
-
-  function toggleMute() {
-    /* Unmuting before anything was invited is an invitation */
-    if (!state.audioOn) toggleHiss();
-    else setMuted(!state.muted);
+  /* ---------- Humming along ---------- */
+  function humAlong(btn) {
+    var box = btn.parentNode, reply = box.querySelector(".hum__reply");
+    var lines = [
+      "You hum. It comes out quieter than you meant, and it wobbles, and you are glad nobody is here.",
+      "The hiss goes on. The kitchen goes on.",
+      "Then, a long way under the floor, something very large tries your note. It is a little flat. It tries again."
+    ];
+    btn.disabled = true;
+    box.classList.add("is-humming");
+    sound.scene({ tape: 0.35 }, 1.2);
+    sound.play("hum");
+    reply.innerHTML = "";
+    /* The words arrive with the sounds they describe, or together when nothing should move */
+    lines.forEach(function (line, i) {
+      setTimeout(function () {
+        if (!box.isConnected) return;
+        var p = document.createElement("p");
+        p.textContent = line;
+        reply.appendChild(p);
+        if (i === 2) box.classList.add("is-answered");
+      }, Sanctuary.still() ? 0 : [0, 3300, 5200][i]);
+    });
+    setTimeout(function () {
+      if (!box.isConnected) return;
+      btn.disabled = false;
+      btn.textContent = "Hum again";
+      sound.scene({ tape: 0.35, hum: 0.4, pad: 0.25 }, 6, "home");
+    }, 11000);
   }
 
   /* ---------- Render ---------- */
@@ -1444,7 +1334,7 @@
 
     if (isEnding && node.seal) {
       html += '<div class="ending-seal">';
-      html += '<p class="ending-seal__label">Soft ending</p>';
+      html += '<p class="ending-seal__label">Ending</p>';
       html += '<p class="ending-seal__name">' + escapeHtml(node.seal) + "</p>";
       html += "</div>";
     }
@@ -1452,12 +1342,22 @@
     html += '<div class="tape-prose">';
     (node.body || []).forEach(function (line) {
       var cls = line.cls ? ' class="' + line.cls + '"' : "";
-      html += "<" + (line.t || "p") + cls + ">" + formatLine(line.c) + "</" + (line.t || "p") + ">";
+      html += "<p" + cls + ">" + formatLine(line.c) + "</p>";
     });
     html += "</div>";
 
+    if (node.hum) {
+      html += '<div class="hum">' +
+        '<svg class="hum__waves" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">' +
+          '<path class="hum__hers" d="M-40 30 q10 -16 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>' +
+          '<path class="hum__its" d="M-80 30 q20 -30 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>' +
+        "</svg>" +
+        '<button type="button" class="btn btn--ghost" data-action="hum">Hum with her</button>' +
+        '<div class="hum__reply" role="status"></div></div>';
+    }
+
     if (node.choices && node.choices.length) {
-      html += '<div class="choices" role="group" aria-label="Gentle choices">';
+      html += '<div class="choices" role="group" aria-label="What to do next">';
       html += '<p class="choices__label">You might…</p>';
       node.choices.forEach(function (ch, i) {
         var mark = String.fromCharCode(65 + i);
@@ -1480,13 +1380,13 @@
       html += '<hr class="tape-break" />';
       html += '<p class="ending-count">' + (endings.length === ENDINGS_TOTAL
         ? "You have heard all " + ENDINGS_TOTAL + " endings of this tape."
-        : "You have heard " + endings.length + " of " + ENDINGS_TOTAL + " endings. None is the right one.") + "</p>";
+        : "You have heard " + endings.length + " of " + ENDINGS_TOTAL + " endings. They are all true.") + "</p>";
       var next = Sanctuary.next("tape");
       html += '<div class="ending-actions">';
       html +=
-        '<button type="button" class="btn btn--primary" data-action="restart">Begin the tape again</button>';
+        '<a class="btn btn--primary" href="' + next.href + '">' + escapeHtml(next.label) + "</a>";
       html +=
-        '<a class="btn btn--ghost" href="' + next.href + '">' + escapeHtml(next.label) + "</a>";
+        '<button type="button" class="btn btn--ghost" data-action="restart">Play the tape again</button>';
       html +=
         '<a class="btn btn--subtle" href="soft-abyss-experiences.html">All experiences</a>';
       html += "</div>";
@@ -1502,6 +1402,9 @@
     }
 
     el.storyRoot.innerHTML = html;
+    sound.scene(node.scene, 3.5, node.mood);
+    if (node.sound) sound.play(node.sound);
+    updateAudioUI();
 
     /* Focus management */
     window.setTimeout(function () {
@@ -1522,6 +1425,7 @@
         var action = btn.getAttribute("data-action");
         if (action === "restart") restartTape();
         if (action === "back") goToNode(state.path[state.path.length - 2]);
+        if (action === "hum") humAlong(btn);
       });
     });
 
@@ -1544,6 +1448,9 @@
       if (el.exitLabel) el.exitLabel.textContent = "Sanctuary";
       story.classList.remove("is-active", "is-visible");
       story.hidden = true;
+      state.node = "gate";
+      sound.scene({ tape: 0.35, rain: 0.2 }, 3);
+      updateAudioUI();
       updateResume();
       gate.hidden = false;
       gate.classList.add("is-active", "is-visible");
@@ -1584,13 +1491,14 @@
   }
 
   function resumeTape() {
+    if (sound.invited()) sound.start();
     state.path = pausedPath();
     goToNode(state.path[state.path.length - 1]);
   }
 
   function updateResume() {
     el.btnResume.textContent = "Continue where you paused";
-    Sanctuary.offerReturn(el.btnResume, el.btnBegin, pausedPath().length > 1);
+    Sanctuary.offerReturn(el.btnResume, el.btnSound, pausedPath().length > 1);
   }
 
   function beginTape() {
@@ -1606,14 +1514,15 @@
 
   /* ---------- Events ---------- */
   if (el.btnBegin) {
-    el.btnBegin.addEventListener("click", beginTape);
+    el.btnBegin.addEventListener("click", function () { sound.stop(); beginTape(); });
   }
+  el.btnSound.addEventListener("click", function () { sound.start(); beginTape(); });
   el.btnResume.addEventListener("click", resumeTape);
   if (el.btnHiss) {
-    el.btnHiss.addEventListener("click", toggleHiss);
+    el.btnHiss.addEventListener("click", sound.toggle);
   }
   if (el.headerMute) {
-    el.headerMute.addEventListener("click", toggleMute);
+    el.headerMute.addEventListener("click", sound.toggle);
   }
 
   /* Deep link / restore from hash */
@@ -1627,7 +1536,6 @@
       return;
     }
     showPanel("gate");
-    updateAudioUI();
     if (h === "resume" && !el.btnResume.hidden) resumeTape();
   }
 
@@ -1638,18 +1546,6 @@
     else if (!h) showPanel("gate");
   });
 
-  Sanctuary.onVolume(applyAudioLevel);
-  /* The Back button can restore this page after pagehide faded it out */
-  window.addEventListener("pageshow", function (e) { if (e.persisted) applyAudioLevel(); });
-
-  /* Cleanup audio on leave (best effort) */
-  window.addEventListener("pagehide", function () {
-    if (audioCtx && audioCtx.state !== "closed") {
-      try {
-        if (masterGain) rampGain(masterGain, 0, 0.1);
-      } catch (e) { /* ignore */ }
-    }
-  });
 })();
   </script>
 </body>

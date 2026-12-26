@@ -45,6 +45,7 @@ const attr = (value) => String(value).replace(/&/g, "&amp;").replace(/"/g, "&quo
 const read = (name) => readFileSync(join(src, name), "utf8");
 const css = read("sanctuary.css");
 const js = read("sanctuary.js");
+const sound = read("sanctuary-sound.js");
 const icon = "data:image/svg+xml," + encodeURIComponent(read("favicon.svg").trim());
 
 /* Stops the build if a page no longer contains what we expect to replace. */
@@ -61,6 +62,8 @@ for (const page of pages) {
   let html = read(page);
   html = swap(html, page, '<link rel="stylesheet" href="sanctuary.css" />', `<style>\n${css}</style>`);
   html = swap(html, page, '<script src="sanctuary.js"></script>', `<script>\n${js}</script>`);
+  const soundTag = '<script src="sanctuary-sound.js"></script>';
+  if (html.includes(soundTag)) html = swap(html, page, soundTag, `<script>\n${sound}</script>`);
   html = swap(html, page, 'href="favicon.svg"', `href="${icon}"`);
   html = html.replaceAll(`href="${HOME}`, 'href="index.html');
 

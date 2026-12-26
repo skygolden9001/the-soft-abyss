@@ -103,6 +103,10 @@ Small / Meta:       0.8125–0.875rem
 - Clear, persistent mute control.
 - Volume preference remembered in localStorage.
 - Rooms sit at a similar, soft loudness, so moving between them never brings a jump in volume.
+- All sound is generated in the browser by `prototypes/sanctuary-sound.js`; there are no audio files. Every musical layer is tuned to a low E (41.2 Hz) and follows the same chords, so any combination agrees.
+- A scene is a set of layer levels, such as `{ rain: 0.4, piano: 0.3 }`. Scenes follow the story and cross-fade over a few seconds.
+- Say in words what can be heard, for anyone reading rather than listening.
+- “Lower stimulation” also softens the high end of the sound.
 - Mixing is intentional and professional even with a small stem set.
 - The Ambient Sanctuary Mixer is a first-class citizen of the design system — its UI must feel as calm and crafted as the rest of the site.
 
@@ -126,6 +130,15 @@ Small / Meta:       0.8125–0.875rem
 - Avoid: “Unlock”, “Premium”, “Limited time”, countdown language, aggressive CTAs.
 - Support language: “Fuel the Archive”, “Keep the lights low”, “Support the sanctuary”.
 - Error / empty states stay in character and calm.
+
+---
+
+### The story
+- E. is a retired piano tuner, eighty-one, dry and practical. For forty years she lived beside something very large that hums a low E. She has moved in with her sister Nell by the sea. She is well.
+- The heart of it: she once thought the sound meant something was wrong with her, and it did not.
+- The large thing is never named, seen, or explained, and it is never a threat. It is shy, and it likes the chickadee.
+- E. speaks in plain, specific, slightly funny sentences about ordinary objects. Strangeness is stated once, flatly, and left alone.
+- Show the feeling through a thing or an action. Do not tell visitors that they are safe or calm.
 
 ---
 
