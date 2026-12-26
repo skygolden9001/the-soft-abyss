@@ -133,6 +133,15 @@ Small / Meta:       0.8125–0.875rem
 
 ---
 
+### The story
+- E. is a retired piano tuner, eighty-one, dry and practical. For forty years she lived beside something very large that hums a low E. She has moved in with her sister Nell by the sea. She is well.
+- The heart of it: she once thought the sound meant something was wrong with her, and it did not.
+- The large thing is never named, seen, or explained, and it is never a threat. It is shy, and it likes the chickadee.
+- E. speaks in plain, specific, slightly funny sentences about ordinary objects. Strangeness is stated once, flatly, and left alone.
+- Show the feeling through a thing or an action. Do not tell visitors that they are safe or calm.
+
+---
+
 ## 9. Accessibility & Neurodivergent Considerations
 
 - High contrast cream-on-dark by default.

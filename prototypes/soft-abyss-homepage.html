@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0c0c0f" />
-  <meta name="description" content="The Soft Abyss — a digital sanctuary of cozy cosmic experiences. Gentle dread, quiet comfort, low stimulation by default." />
+  <meta name="description" content="A quiet story in three rooms, with sound: a tape, a house, and a letter, left by a woman who lived beside something very large. No jump scares, no timers." />
   <title>The Soft Abyss — Keep the lights low</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Soft Abyss" />
   <meta property="og:title" content="The Soft Abyss — Keep the lights low" />
-  <meta property="og:description" content="The Soft Abyss — a digital sanctuary of cozy cosmic experiences. Gentle dread, quiet comfort, low stimulation by default." />
+  <meta property="og:description" content="A quiet story in three rooms, with sound: a tape, a house, and a letter, left by a woman who lived beside something very large. No jump scares, no timers." />
   <meta name="twitter:card" content="summary" />
   <script src="sanctuary.js"></script>
+  <script src="sanctuary-sound.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" />
@@ -136,6 +137,33 @@
       width: min(100% - 2 * var(--space-5), var(--max-page)); margin-inline: auto;
       padding-block: var(--space-10) var(--space-9); position: relative;
     }
+    /* ---------- The house, which lights up as the story is read ---------- */
+    .house-view { margin: 0; }
+    .house-view svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .house-view figcaption { font-size: 0.875rem; color: var(--muted); text-align: center; font-family: var(--font-display); font-style: italic; }
+    .hv-stars circle { opacity: 0.4; }
+    .hv-light { opacity: 0; transition: opacity 3s var(--ease-out); }
+    .hv-pane { fill: #0c0c0f; transition: fill 3s var(--ease-out); }
+    .is-lit-tape .hv-light--tape, .is-lit-house .hv-light--house, .is-lit-letter .hv-light--letter { opacity: 1; }
+    .is-lit-tape .hv-pane--tape, .is-lit-house .hv-pane--house, .is-lit-letter .hv-pane--letter { fill: #d9b678; }
+    .hv-below ellipse { opacity: 0.16; }
+    .is-lit-poem .hv-below ellipse { opacity: 0.4; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hv-lamp { animation: hv-lamp 7s ease-in-out infinite; }
+      .hv-below ellipse { animation: hv-below 11s ease-in-out infinite; transform-origin: 520px 486px; }
+      .hv-below ellipse:nth-child(2) { animation-delay: -1.6s; }
+      .hv-below ellipse:nth-child(3) { animation-delay: -3.2s; }
+      .hv-below ellipse:nth-child(4) { animation-delay: -4.8s; }
+      @keyframes hv-lamp { 50% { opacity: 0.72; } }
+      @keyframes hv-below { 50% { transform: scale(1.05); } }
+    }
+    @media (max-width: 899px) { .house-view { margin-top: var(--space-6); max-width: 420px; } }
+    @media (min-width: 900px) {
+      .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: 1fr auto; column-gap: var(--space-8); align-items: center; }
+      .hero__title { max-width: none; font-size: clamp(3rem, 5.6vw, 4.25rem); text-wrap: balance; }
+      .hero__scroll { grid-column: 1 / -1; }
+    }
+
     .hero__kicker {
       font-family: var(--font-body); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;
       text-transform: uppercase; color: var(--gold); margin-bottom: var(--space-5);
@@ -382,34 +410,74 @@
     </nav>
     <main id="main" data-od-id="main">
       <section class="hero" id="top" data-od-id="hero" aria-labelledby="hero-title">
-        <p class="hero__kicker" data-od-id="hero-kicker">A digital sanctuary</p>
+        <div class="hero__words">
+        <p class="hero__kicker" data-od-id="hero-kicker">A story in three rooms</p>
         <h1 class="hero__title" id="hero-title" data-od-id="hero-title">The Soft Abyss</h1>
-        <p class="hero__line" data-od-id="hero-line">Where gentle dread and quiet comfort share the same room. Keep the lights low.</p>
+        <p class="hero__line" data-od-id="hero-line">For forty years E. lived beside something very large and very quiet. Now she has gone to stay with her sister, and the house is yours for the evening.</p>
         <div class="hero__actions" data-od-id="hero-actions">
           <a class="btn btn--primary" id="hero-return" href="soft-abyss-experiences.html" hidden></a>
-          <a class="btn btn--primary" id="hero-enter" href="soft-abyss-experiences.html" data-od-id="cta-enter-experiences">Enter the archive</a>
-          <button type="button" class="btn btn--subtle" id="ambient-toggle" data-od-id="ambient-toggle">Invite ambient sound</button>
+          <a class="btn btn--primary" id="hero-enter" href="soft-abyss-tape-07.html" data-od-id="cta-enter-experiences">Begin with the tape</a>
+          <button type="button" class="btn btn--subtle" id="ambient-toggle" data-od-id="ambient-toggle">Listen to the night</button>
         </div>
         <div class="ambient-status" id="ambient-status" data-od-id="ambient-status" role="status" aria-live="polite">
           <span class="ambient-status__dot" aria-hidden="true"></span>
-          <span class="ambient-status__text">Ambient rests until you invite it.</span>
-          <span class="ambient-status__hint">Nothing plays on its own</span>
+          <span class="ambient-status__text">Silent until you ask.</span>
+          <span class="ambient-status__hint">About twenty minutes in all. Stop anywhere.</span>
         </div>
+        </div>
+        <figure class="house-view" id="house-view">
+          <svg viewBox="0 0 600 560" role="img" aria-label="A small house on a hill at night, at the edge of a drop.">
+            <defs>
+              <linearGradient id="hv-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1b24"/><stop offset="1" stop-color="#0c0c0f"/></linearGradient>
+              <radialGradient id="hv-glow"><stop offset="0" stop-color="#c9a66b" stop-opacity="0.55"/><stop offset="1" stop-color="#c9a66b" stop-opacity="0"/></radialGradient>
+              <linearGradient id="hv-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.18" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+              <linearGradient id="hv-sink" x1="0" y1="0" x2="0" y2="1"><stop offset="0.7" stop-color="#0c0c0f" stop-opacity="0"/><stop offset="1" stop-color="#0c0c0f"/></linearGradient>
+              <mask id="hv-mask"><rect width="600" height="562" fill="url(#hv-fade)"/><rect width="600" height="562" fill="url(#hv-sink)"/></mask>
+            </defs>
+            <g class="hv-stars" fill="#e8e4df"><circle cx="60" cy="70" r="1.1"/><circle cx="130" cy="40" r="0.8"/><circle cx="210" cy="96" r="1"/><circle cx="300" cy="46" r="1.2"/><circle cx="352" cy="120" r="0.8"/><circle cx="410" cy="60" r="1"/><circle cx="470" cy="104" r="1.2"/><circle cx="520" cy="40" r="0.8"/><circle cx="95" cy="150" r="0.8"/><circle cx="560" cy="150" r="1"/><circle cx="250" cy="150" r="0.7"/><circle cx="440" cy="170" r="0.8"/></g>
+            <g class="hv-below" fill="none" stroke="#8b7aa8">
+              <ellipse cx="520" cy="486" rx="70" ry="13"/><ellipse cx="520" cy="486" rx="130" ry="27"/><ellipse cx="520" cy="486" rx="200" ry="43"/><ellipse cx="520" cy="486" rx="280" ry="62"/>
+            </g>
+            <g mask="url(#hv-mask)">
+              <path d="M0 400 C90 372 180 356 270 354 C330 353 376 358 402 366 C424 374 430 392 426 420 C420 462 432 500 418 560 L0 560 Z" fill="url(#hv-hill)" stroke="#3d3a4a"/>
+              <path d="M402 366 C424 374 430 392 426 420 C420 462 432 500 418 560" fill="none" stroke="#5a5568"/>
+            </g>
+            <ellipse class="hv-light hv-light--tape" cx="236" cy="322" rx="70" ry="52" fill="url(#hv-glow)"/>
+            <ellipse class="hv-light hv-light--house" cx="318" cy="322" rx="70" ry="52" fill="url(#hv-glow)"/>
+            <ellipse class="hv-light hv-light--letter" cx="277" cy="246" rx="64" ry="50" fill="url(#hv-glow)"/>
+            <ellipse class="hv-lamp" cx="366" cy="338" rx="52" ry="40" fill="url(#hv-glow)"/>
+            <g stroke="#4a4658" stroke-width="1.5" fill="#121216">
+              <path d="M322 246 V188 H338 V258"/>
+              <path d="M202 354 V268 L277 204 L352 268 V354 Z"/>
+              <path d="M190 278 L277 204 L364 278" fill="none" stroke="#6d6480" stroke-width="2"/>
+              <path d="M266 355 V312 H288 V355" fill="#0c0c0f"/>
+            </g>
+            <g class="hv-panes" stroke="#4a4658">
+              <rect class="hv-pane hv-pane--tape" x="222" y="306" width="28" height="30"/>
+              <rect class="hv-pane hv-pane--house" x="304" y="306" width="28" height="30"/>
+              <rect class="hv-pane hv-pane--letter" x="264" y="236" width="26" height="28"/>
+              <path d="M236 306 V336 M222 321 H250 M318 306 V336 M304 321 H332 M277 236 V264 M264 250 H290" fill="none"/>
+            </g>
+            <path d="M358 354 V330 H372" fill="none" stroke="#4a4658" stroke-width="1.5"/>
+            <circle cx="372" cy="336" r="3.4" fill="#e6c68d"/>
+          </svg>
+          <figcaption id="house-caption">The lamp is on.</figcaption>
+        </figure>
         <div class="hero__scroll" aria-hidden="true"><span class="hero__scroll-line"></span><span>Descend quietly</span></div>
       </section>
       <hr class="section-rule" />
       <section class="section reveal" id="experiences" data-od-id="experiences" aria-labelledby="experiences-title">
         <p class="section__eyebrow">Experiences</p>
-        <h2 class="section__title" id="experiences-title" data-od-id="experiences-title">Three quiet rooms</h2>
-        <p class="section__lede" data-od-id="experiences-lede">Finished atmospheric pieces — no timers, no jump scares, no pressure to finish. Session lengths and sensory notes sit in plain sight.</p>
+        <h2 class="section__title" id="experiences-title" data-od-id="experiences-title">A tape, a house, a letter</h2>
+        <p class="section__lede" data-od-id="experiences-lede">In this order they tell one story, and each stands on its own. There are no timers and no jump scares, and you can leave in the middle.</p>
         <div class="exp-grid" data-od-id="exp-grid">
           <article class="exp-card" data-od-id="exp-card-tape-07">
             <div class="exp-card__visual exp-card__visual--tape" aria-hidden="true"><div class="exp-card__visual-inner"><div class="exp-card__mark"><svg viewBox="0 0 48 48"><rect x="8" y="14" width="32" height="20" rx="3"/><circle cx="18" cy="24" r="4"/><circle cx="30" cy="24" r="4"/><path d="M8 18h32"/></svg></div></div></div>
             <div class="exp-card__body">
-              <div class="exp-card__meta"><span class="chip chip--gold">~6–9 min</span><span class="chip">Audio · text</span></div>
+              <div class="exp-card__meta"><span class="chip chip--gold">~5 min</span><span class="chip">Audio · text</span></div>
               <h3 class="exp-card__title"><a href="soft-abyss-tape-07.html" data-od-id="exp-link-tape-07">Tape 07 — The Quiet Frequency</a></h3>
-              <p class="exp-card__desc">A short branching found-tape. Soft choices. Something hums just under hearing.</p>
-              <p class="exp-card__sensory">Sensory: soft audio layers, low contrast visuals, gentle branches. Reduced-motion friendly.</p>
+              <p class="exp-card__desc">A retired piano tuner, two in the morning, and a sound nobody else can hear. You choose where it goes.</p>
+              <p class="exp-card__sensory">Sensory: soft hiss, rain, and a low hum if you want sound. Five endings, all kind.</p>
               <p class="trace" data-journey="tape" hidden></p>
               <span class="exp-card__link" data-od-id="exp-enter-tape-07"><span class="exp-card__cta">Begin the tape</span> <span aria-hidden="true">→</span></span>
             </div>
@@ -417,10 +485,10 @@
           <article class="exp-card" data-od-id="exp-card-house">
             <div class="exp-card__visual exp-card__visual--house" aria-hidden="true"><div class="exp-card__visual-inner"><div class="exp-card__mark"><svg viewBox="0 0 48 48"><path d="M8 22 L24 10 L40 22 V38 H8 Z"/><path d="M20 38 V28 H28 V38"/><path d="M16 22h16"/></svg></div></div></div>
             <div class="exp-card__body">
-              <div class="exp-card__meta"><span class="chip chip--gold">Exploratory</span><span class="chip">No timer</span></div>
+              <div class="exp-card__meta"><span class="chip chip--gold">~10 min</span><span class="chip">Explore</span></div>
               <h3 class="exp-card__title"><a href="soft-abyss-house-that-remembers.html" data-od-id="exp-link-house">The House That Remembers</a></h3>
-              <p class="exp-card__desc">One navigable interior. Warm practical light in a house that keeps its own counsel.</p>
-              <p class="exp-card__sensory">Sensory: clickable details, optional ambient layers, self-paced exploration.</p>
+              <p class="exp-card__desc">E. has moved out and left a tag on everything worth knowing. Some of the tags are about the plumbing.</p>
+              <p class="exp-card__sensory">Sensory: fifteen things to look at, each with a small sound of its own. Quietly strange, never sudden.</p>
               <p class="trace" data-journey="house" hidden></p>
               <span class="exp-card__link" data-od-id="exp-enter-house"><span class="exp-card__cta">Step inside</span> <span aria-hidden="true">→</span></span>
             </div>
@@ -428,10 +496,10 @@
           <article class="exp-card" data-od-id="exp-card-letter">
             <div class="exp-card__visual exp-card__visual--letter" aria-hidden="true"><div class="exp-card__visual-inner"><div class="exp-card__mark"><svg viewBox="0 0 48 48"><rect x="10" y="12" width="28" height="24" rx="2"/><path d="M10 16l14 10 14-10"/></svg></div></div></div>
             <div class="exp-card__body">
-              <div class="exp-card__meta"><span class="chip chip--gold">~8–12 min</span><span class="chip">Reader-paced</span></div>
+              <div class="exp-card__meta"><span class="chip chip--gold">~5 min</span><span class="chip">At your pace</span></div>
               <h3 class="exp-card__title"><a href="soft-abyss-letter-from-the-edge.html" data-od-id="exp-link-letter">A Letter from the Edge</a></h3>
-              <p class="exp-card__desc">Layered text that reveals at your pace. A letter written from farther than maps go.</p>
-              <p class="exp-card__sensory">Sensory: reading-forward, low motion, quiet typography. Replayable, never rushed.</p>
+              <p class="exp-card__desc">For whoever has the house next. It opens one passage at a time, and the room changes as you read.</p>
+              <p class="exp-card__sensory">Sensory: a fire, a piano, and one long quiet if you want sound. Mentions illness, briefly, and nobody dies.</p>
               <p class="trace" data-journey="letter" hidden></p>
               <span class="exp-card__link" data-od-id="exp-enter-letter"><span class="exp-card__cta">Open the letter</span> <span aria-hidden="true">→</span></span>
             </div>
@@ -447,7 +515,7 @@
           <div>
             <p class="section__eyebrow">Ambient sound</p>
             <h2 class="section__title" id="mixer-title" data-od-id="mixer-title">Ambient Sanctuary Mixer</h2>
-            <p class="section__lede" data-od-id="mixer-lede">Five quiet layers to blend for reading, resting, or falling asleep. Start from a ready-made mix or shape your own. It is remembered for next time.</p>
+            <p class="section__lede" data-od-id="mixer-lede">Rain, fire, piano, a slow beat, and the low note itself: seven layers to blend for reading, resting, or falling asleep. They are all in the same key, so any mix agrees with itself.</p>
             <div class="hero__actions" style="margin-bottom:0">
               <a class="btn btn--ghost" href="soft-abyss-mixer.html" data-od-id="cta-open-mixer">Open the mixer</a>
             </div>
@@ -458,7 +526,7 @@
               <div class="stem"><span class="stem__name">LoFi bed</span><div class="stem__track"><div class="stem__fill" style="--level:42%"></div></div><span class="stem__val">42</span></div>
               <div class="stem"><span class="stem__name">Soft drone</span><div class="stem__track"><div class="stem__fill" style="--level:28%"></div></div><span class="stem__val">28</span></div>
               <div class="stem"><span class="stem__name">Synth haze</span><div class="stem__track"><div class="stem__fill" style="--level:18%"></div></div><span class="stem__val">18</span></div>
-              <div class="stem"><span class="stem__name">Rain room</span><div class="stem__track"><div class="stem__fill" style="--level:35%"></div></div><span class="stem__val">35</span></div>
+              <div class="stem"><span class="stem__name">Rain</span><div class="stem__track"><div class="stem__fill" style="--level:35%"></div></div><span class="stem__val">35</span></div>
               <div class="stem"><span class="stem__name">Cosmic edge</span><div class="stem__track"><div class="stem__fill" style="--level:12%"></div></div><span class="stem__val">12</span></div>
               <p class="mixer__note">Share it with a link · set a timer to let it fade</p>
             </div>
@@ -471,13 +539,13 @@
           <div>
             <p class="section__eyebrow" style="margin-bottom:var(--space-3)">About</p>
             <h2 class="note-card__title" id="sanctuary-notes-title" data-od-id="sanctuary-notes-title">How this sanctuary behaves</h2>
-            <p data-od-id="about-copy">Built for neurodivergent attention, and for anyone who wants beauty without sensory assault. It is finished work, not a feed. Come back in a week or a year, and it will be as you left it.</p>
-            <p id="library" style="margin-top:var(--space-4)" data-od-id="library-copy">The Library keeps three public-domain poems by Poe and a small shelf of soft-horror recommendations, each with honest sensory notes.</p>
+            <p data-od-id="about-copy">Built for neurodivergent attention, and for anyone who has ever lain awake thinking it was just them. It is finished work. Come back in a week or a year, and it will be as you left it.</p>
+            <p id="library" style="margin-top:var(--space-4)" data-od-id="library-copy">The Library holds a poem E. left in three places, five by Poe, Rossetti and Teasdale to read by lamplight, and a few soft-horror recommendations with honest sensory notes.</p>
             <a class="text-link" href="soft-abyss-library.html" data-od-id="link-library">Visit the Library <span aria-hidden="true">→</span></a>
           </div>
           <div>
             <ul class="note-list" data-od-id="sensory-notes">
-              <li>Softer colour, stillness, and larger text are under the moon button on every page</li>
+              <li>Softer color and sound, stillness, and larger text are under the moon button on every page</li>
               <li>Nothing plays until you ask, and the speaker button at the top silences it</li>
               <li>Each experience says how long it takes and what to expect</li>
               <li>Your place is kept on this device, so you can stop anywhere</li>
@@ -519,90 +587,25 @@
   <script>
   (function () {
     "use strict";
-    var ambientOn = false, muted = true, audioCtx = null, masterGain = null, nodes = [];
-    var ambientToggle = document.getElementById("ambient-toggle");
+    var toggle = document.getElementById("ambient-toggle");
     var headerMute = document.getElementById("header-mute");
-    var ambientStatus = document.getElementById("ambient-status");
-    var statusText = ambientStatus.querySelector(".ambient-status__text");
+    var status = document.getElementById("ambient-status");
+    var statusText = status.querySelector(".ambient-status__text");
+    var NIGHT = { wind: 0.4, hum: 0.25, pad: 0.25, piano: 0.4 };
 
-    function ensureAudio() {
-      if (audioCtx) return;
-      var Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      audioCtx = new Ctx();
-      masterGain = audioCtx.createGain();
-      masterGain.gain.value = 0;
-      masterGain.connect(audioCtx.destination);
-      function makeDrone(freq, type, gainVal, detune) {
-        var osc = audioCtx.createOscillator();
-        var g = audioCtx.createGain();
-        var filter = audioCtx.createBiquadFilter();
-        osc.type = type; osc.frequency.value = freq;
-        if (detune) osc.detune.value = detune;
-        filter.type = "lowpass"; filter.frequency.value = 420; filter.Q.value = 0.6;
-        g.gain.value = gainVal;
-        osc.connect(filter); filter.connect(g); g.connect(masterGain);
-        osc.start(); nodes.push(osc, g, filter);
-      }
-      makeDrone(55, "sine", 0.09, 0);
-      makeDrone(82.5, "sine", 0.05, 7);
-      makeDrone(110, "triangle", 0.025, -5);
-      try {
-        var bufferSize = 2 * audioCtx.sampleRate;
-        var noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        var data = noiseBuffer.getChannelData(0);
-        for (var i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * 0.15;
-        var noise = audioCtx.createBufferSource();
-        noise.buffer = noiseBuffer; noise.loop = true;
-        var noiseFilter = audioCtx.createBiquadFilter();
-        noiseFilter.type = "lowpass"; noiseFilter.frequency.value = 280;
-        var noiseGain = audioCtx.createGain(); noiseGain.gain.value = 0.035;
-        noise.connect(noiseFilter); noiseFilter.connect(noiseGain); noiseGain.connect(masterGain);
-        noise.start(); nodes.push(noise, noiseFilter, noiseGain);
-      } catch (e) {}
-    }
-    function setMasterLevel() {
-      if (!masterGain || !audioCtx) return;
-      var target = ambientOn && !muted ? 0.28 * Sanctuary.volume() : 0;
-      var now = audioCtx.currentTime;
-      masterGain.gain.cancelScheduledValues(now);
-      masterGain.gain.setValueAtTime(masterGain.gain.value, now);
-      masterGain.gain.linearRampToValueAtTime(target, now + (Sanctuary.still() ? 0.05 : 0.55));
-    }
-    function updateMuteUI() {
-      var silent = muted || !ambientOn;
-      headerMute.setAttribute("aria-pressed", String(silent));
-      document.querySelectorAll("#header-mute svg path:nth-child(2)").forEach(function (path) {
-        path.style.opacity = silent ? "1" : "0";
-      });
-    }
-    function updateAmbientUI() {
-      if (ambientToggle) {
-        ambientToggle.classList.toggle("is-on", ambientOn);
-        ambientToggle.textContent = ambientOn ? "Release ambient sound" : "Invite ambient sound";
-      }
-      if (ambientStatus) {
-        ambientStatus.classList.toggle("is-live", ambientOn && !muted);
-        if (!ambientOn) statusText.textContent = "Ambient rests until you invite it.";
-        else if (muted) statusText.textContent = "Ambient is ready, but muted.";
-        else statusText.textContent = "A soft drone keeps you company.";
-      }
-      updateMuteUI();
-    }
-    function inviteAmbient() {
-      ensureAudio();
-      if (!audioCtx) { statusText.textContent = "This browser cannot open the audio room."; return; }
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      ambientOn = true; muted = false; setMasterLevel(); updateAmbientUI();
-    }
-    function releaseAmbient() { ambientOn = false; muted = true; setMasterLevel(); updateAmbientUI(); }
-    function toggleAmbient() { if (ambientOn) releaseAmbient(); else inviteAmbient(); }
-    function toggleMute() {
-      if (!ambientOn) { inviteAmbient(); return; }
-      muted = !muted; setMasterLevel(); updateAmbientUI();
-    }
-    if (ambientToggle) ambientToggle.addEventListener("click", toggleAmbient);
-    if (headerMute) headerMute.addEventListener("click", toggleMute);
+    var sound = SanctuarySound.open({ level: 0.8, onChange: function () {
+      toggle.classList.toggle("is-on", sound.on);
+      toggle.textContent = sound.on ? "Let the night go quiet" : "Listen to the night";
+      status.classList.toggle("is-live", sound.on);
+      statusText.textContent = !sound.supported ? "This browser cannot play sound."
+        : sound.on ? "You can hear " + SanctuarySound.describe(NIGHT) + "." : "Silent until you ask.";
+      headerMute.setAttribute("aria-pressed", String(!sound.on));
+      headerMute.querySelector("path:nth-child(2)").style.opacity = sound.on ? "0" : "1";
+    } });
+    sound.scene(NIGHT);
+    toggle.addEventListener("click", sound.toggle);
+    headerMute.addEventListener("click", sound.toggle);
+
     if (!Sanctuary.still() && "IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
@@ -624,8 +627,6 @@
         shareFeedback.textContent = "Copying is not available here. The address is " + link;
       });
     });
-    Sanctuary.onVolume(setMasterLevel);
-    updateAmbientUI();
   })();
   </script>
 </body>

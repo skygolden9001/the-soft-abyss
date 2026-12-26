@@ -260,11 +260,38 @@
     var latest = Object.keys(ROOMS).filter(isPaused).sort(function (a, b) {
       return (journey(b).at || 0) - (journey(a).at || 0);
     })[0];
-    window.Sanctuary.offerReturn(link, document.getElementById("hero-enter"), !!latest);
+    var enter = document.getElementById("hero-enter"), seen = window.Sanctuary.seen();
+    var order = ["tape", "house", "letter"].filter(function (r) { return !seen[r]; });
+    if (!enter.dataset.start) { enter.dataset.start = enter.textContent; enter.dataset.href = enter.getAttribute("href"); }
+    /* Nothing seen yet: the button keeps the words in the page */
+    if (order.length === 3) {
+      enter.href = enter.dataset.href;
+      enter.textContent = enter.dataset.start;
+    } else {
+      var next = order[0]
+        ? { href: ROOMS[order[0]].href, label: "Next: " + ROOMS[order[0]].name }
+        : { href: "soft-abyss-library.html#the-poem", label: seen.poem ? "Read the poem again" : "Read what E. left in the Library" };
+      enter.href = next.href;
+      enter.textContent = next.label;
+    }
+    enter.hidden = !!latest && latest === order[0];
+    window.Sanctuary.offerReturn(link, enter, !!latest);
     if (latest) {
       link.href = ROOMS[latest].href + "#resume";
       link.textContent = "Continue " + ROOMS[latest].name;
     }
+  }
+
+  /* The house on the homepage keeps a window lit for every part of the story seen. */
+  function lightHouse() {
+    var house = document.getElementById("house-view");
+    if (!house) return;
+    var seen = window.Sanctuary.seen(), lit = ["tape", "house", "letter"].filter(function (r) { return seen[r]; }).length;
+    Object.keys(seen).forEach(function (part) { house.classList.toggle("is-lit-" + part, seen[part]); });
+    var said = seen.poem ? "Every window is lit. Something very large is asleep beside the house."
+      : ["The lamp is on.", "One window lit. There are three.", "Two windows lit. There are three.", "Every window is lit."][lit];
+    document.getElementById("house-caption").textContent = said;
+    house.querySelector("svg").setAttribute("aria-label", "A small house on a hill at night, at the edge of a drop. " + said);
   }
 
   function showTraces() {
@@ -277,6 +304,7 @@
       offerCard(node.closest(".exp-card"), node.getAttribute("data-journey"));
     });
     offerHero();
+    lightHouse();
     var forget = document.getElementById("forget-journey");
     if (forget) forget.hidden = !any;
   }
